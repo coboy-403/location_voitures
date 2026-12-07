@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon profil | GESTCAR</title>
+
+    <link rel="stylesheet" href="../css/design-system.css">
+
+    <style>
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .profile-cover {
+            height: 120px;
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #1d4ed8
+            );
+        }
+
+        .profile-info {
+            padding: 0 25px 25px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            margin: -50px auto 15px;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+            color: white;
+
+            border: 5px solid white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+            font-weight: 800;
+
+            box-shadow:
+                0 8px 25px rgba(15,23,42,.15);
+        }
+
+        .profile-name {
+            margin: 0;
+            color: #0f172a;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .profile-email {
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .profile-meta {
+            margin-top: 22px;
+            text-align: left;
+        }
+
+        .profile-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .profile-meta-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-meta-icon {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 10px;
+
+            background: #f8fafc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-meta-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-meta-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .profile-meta-value {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        /* FORM CARD */
+
+        .settings-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+        }
+
+        .settings-header {
+            padding: 22px 25px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .settings-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #0f172a;
+        }
+
+        .settings-header p {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .settings-body {
+            padding: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 45px;
+
+            box-sizing: border-box;
+
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+
+            padding: 0 13px;
+
+            background: #f8fafc;
+
+            outline: none;
+
+            transition: .2s ease;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 4px rgba(59,130,246,.08);
+        }
+
+        .form-control:disabled {
+            cursor: not-allowed;
+            opacity: .7;
+        }
+
+
+        /* PASSWORD */
+
+        .password-section {
+            margin-top: 30px;
+            padding-top: 25px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .password-section h3 {
+            margin: 0 0 5px;
+
+            color: #0f172a;
+            font-size: 17px;
+        }
+
+        .password-section p {
+            margin: 0 0 18px;
+
+            color: #64748b;
+            font-size: 12px;
+        }
+
+
+        /* FOOTER */
+
+        .settings-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+
+            padding: 18px 25px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        /* ERROR */
+
+        .error-box {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #fef2f2;
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+
+        /* SUCCESS */
+
+        .success-box {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #f0fdf4;
+            color: #15803d;
+
+            font-size: 13px;
+        }
+
+
+        /* ACCOUNT STATUS */
+
+        .status-active {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .status-inactive {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            min-width: 280px;
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition: .25s;
+
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+
+        /* LOADING */
+
+        .profile-loading {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .settings-footer {
+                flex-direction: column;
+            }
+
+            .settings-footer button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    GESTCAR
+                </strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+
+        <a href="dashboard.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🏠
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+
+        <a href="vehicules.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🚗
+            </span>
+
+            <span>
+                Véhicules
+            </span>
+
+        </a>
+
+
+        <a href="categories.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🏷️
+            </span>
+
+            <span>
+                Catégories
+            </span>
+
+        </a>
+
+
+        <a href="clients.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                👥
+            </span>
+
+            <span>
+                Clients
+            </span>
+
+        </a>
+
+
+        <a href="reservations.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                📅
+            </span>
+
+            <span>
+                Réservations
+            </span>
+
+        </a>
+
+
+        <a href="locations.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🔑
+            </span>
+
+            <span>
+                Locations
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+
+        <a href="paiements.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                💳
+            </span>
+
+            <span>
+                Paiements
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+
+        <a href="entretiens.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🔧
+            </span>
+
+            <span>
+                Entretiens
+            </span>
+
+        </a>
+
+
+        <a href="assurances.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🛡️
+            </span>
+
+            <span>
+                Assurances
+            </span>
+
+        </a>
+
+
+        <a href="degats.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                ⚠️
+            </span>
+
+            <span>
+                Dégâts
+            </span>
+
+        </a>
+
+
+        <a href="photos.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                📷
+            </span>
+
+            <span>
+                Photos
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+
+        <a href="analyses.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🤖
+            </span>
+
+            <span>
+                Analyses IA
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+
+        <a href="utilisateurs.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                👤
+            </span>
+
+            <span>
+                Utilisateurs
+            </span>
+
+        </a>
+
+
+        <a href="profil.html"
+           class="nav-link active">
+
+            <span class="nav-icon">
+                ⚙️
+            </span>
+
+            <span>
+                Mon profil
+            </span>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+
+            <div>
+
+                <div class="page-title">
+                    Mon profil
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion de vos informations personnelles
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+
+            <button
+                class="icon-button"
+                onclick="loadProfile()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="topAvatar"
+                >
+                    AD
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong id="topUserName">
+                        Administrateur
+                    </strong>
+
+                    <span id="topUserRole">
+                        Administrateur
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         CONTENT
+    ===================================================== -->
+
+    <section class="content">
+
+
+        <div class="welcome">
+
+            <h1>
+                Mon profil ⚙️
+            </h1>
+
+            <p>
+                Consultez et modifiez vos informations personnelles.
+            </p>
+
+        </div>
+
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="profile-loading"
+        >
+
+            <span class="spinner"></span>
+
+            <p>
+                Chargement du profil...
+            </p>
+
+        </div>
+
+
+
+        <!-- PROFILE -->
+
+        <div
+            id="profileContent"
+            style="display:none;"
+        >
+
+
+            <div class="profile-layout">
+
+
+                <!-- =================================================
+                     PROFILE CARD
+                ================================================= -->
+
+                <div class="profile-card">
+
+
+                    <div class="profile-cover"></div>
+
+
+                    <div class="profile-info">
+
+
+                        <div
+                            class="profile-avatar"
+                            id="profileAvatar"
+                        >
+                            AD
+                        </div>
+
+
+                        <h2
+                            class="profile-name"
+                            id="profileName"
+                        >
+                            Administrateur
+                        </h2>
+
+
+                        <div
+                            class="profile-email"
+                            id="profileEmail"
+                        >
+                            admin@gmail.com
+                        </div>
+
+
+                        <span
+                            class="profile-badge"
+                            id="profileRole"
+                        >
+                            ADMIN
+                        </span>
+
+
+                        <div class="profile-meta">
+
+
+                            <div class="profile-meta-item">
+
+                                <div class="profile-meta-icon">
+                                    📞
+                                </div>
+
+                                <div class="profile-meta-content">
+
+                                    <span class="profile-meta-label">
+                                        Téléphone
+                                    </span>
+
+                                    <span
+                                        class="profile-meta-value"
+                                        id="profileTelephone"
+                                    >
+                                        —
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-meta-item">
+
+                                <div class="profile-meta-icon">
+                                    🟢
+                                </div>
+
+                                <div class="profile-meta-content">
+
+                                    <span class="profile-meta-label">
+                                        Statut
+                                    </span>
+
+                                    <span
+                                        class="profile-meta-value"
+                                        id="profileStatus"
+                                    >
+                                        Actif
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-meta-item">
+
+                                <div class="profile-meta-icon">
+                                    📅
+                                </div>
+
+                                <div class="profile-meta-content">
+
+                                    <span class="profile-meta-label">
+                                        Date de création
+                                    </span>
+
+                                    <span
+                                        class="profile-meta-value"
+                                        id="profileDateCreation"
+                                    >
+                                        —
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-meta-item">
+
+                                <div class="profile-meta-icon">
+                                    🆔
+                                </div>
+
+                                <div class="profile-meta-content">
+
+                                    <span class="profile-meta-label">
+                                        ID utilisateur
+                                    </span>
+
+                                    <span
+                                        class="profile-meta-value"
+                                        id="profileId"
+                                    >
+                                        —
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SETTINGS
+                ================================================= -->
+
+                <div class="settings-card">
+
+
+                    <div class="settings-header">
+
+                        <h2>
+                            Informations personnelles
+                        </h2>
+
+                        <p>
+                            Modifiez vos informations de compte.
+                        </p>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+
+                        <div class="settings-body">
+
+
+                            <div
+                                id="errorBox"
+                                class="error-box"
+                            ></div>
+
+
+                            <div
+                                id="successBox"
+                                class="success-box"
+                            ></div>
+
+
+                            <div class="form-grid">
+
+
+                                <div class="form-group">
+
+                                    <label for="prenom">
+                                        Prénom *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        class="form-control"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="nom">
+                                        Nom *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        class="form-control"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group full">
+
+                                    <label for="email">
+                                        Email *
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        class="form-control"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="telephone">
+                                        Téléphone
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="telephone"
+                                        name="telephone"
+                                        class="form-control"
+                                        placeholder="+212..."
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="role">
+                                        Rôle
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="role"
+                                        class="form-control"
+                                        disabled
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="statut">
+                                        Statut
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="statut"
+                                        class="form-control"
+                                        disabled
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="date_creation">
+                                        Date de création
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="date_creation"
+                                        class="form-control"
+                                        disabled
+                                    >
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <!-- PASSWORD -->
+
+                            <div class="password-section">
+
+                                <h3>
+                                    🔐 Sécurité
+                                </h3>
+
+                                <p>
+                                    La modification du mot de passe sera ajoutée séparément pour ne pas exposer le mot de passe actuel.
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="settings-footer">
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                onclick="loadProfile()"
+                            >
+                                Annuler
+                            </button>
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                id="saveButton"
+                            >
+                                💾 Enregistrer
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ERROR GLOBAL -->
+
+        <div
+            id="globalError"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+    </section>
+
+</main>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE =
+    "../../backend/api";
+
+const USERS_API =
+    API_BASE + "/utilisateurs";
+
+const SESSION_API =
+    API_BASE + "/auth/check_session.php";
+
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let currentUser = null;
+
+let toastTimer;
+
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+
+                credentials: "include",
+
+                ...options,
+
+                headers: {
+
+                    "Accept":
+                        "application/json",
+
+                    ...(options.headers || {})
+
+                }
+
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+
+/* =====================================================
+   LOAD PROFILE
+===================================================== */
+
+async function loadProfile() {
+
+    const loading =
+        document.getElementById("loading");
+
+    const content =
+        document.getElementById("profileContent");
+
+    loading.style.display = "block";
+    content.style.display = "none";
+
+    hideMessages();
+
+    try {
+
+        // 1. Récupérer la session
+        const result =
+            await apiRequest(SESSION_API);
+
+        console.log("SESSION:", result);
+
+        currentUser = result.data;
+
+        if (!currentUser) {
+            throw new Error(
+                "Session utilisateur introuvable."
+            );
+        }
+
+        // 2. Récupérer TOUJOURS les données complètes
+        if (currentUser.id_utilisateur) {
+
+            const userResult =
+                await apiRequest(
+                    USERS_API +
+                    "/?id=" +
+                    encodeURIComponent(
+                        currentUser.id_utilisateur
+                    )
+                );
+
+            console.log(
+                "USER COMPLET:",
+                userResult
+            );
+
+            currentUser =
+                userResult.data;
+        }
+
+        // 3. Remplir le profil
+        fillProfile(currentUser);
+
+        loading.style.display = "none";
+        content.style.display = "block";
+
+    } catch (error) {
+
+        console.error(
+            "LOAD PROFILE:",
+            error
+        );
+
+        loading.style.display = "none";
+
+        showGlobalError(
+            error.message
+        );
+    }
+}
+
+
+
+/* =====================================================
+   FILL PROFILE
+===================================================== */
+
+function fillProfile(user) {
+
+    const fullName =
+        [
+            user.prenom,
+            user.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim()
+        ||
+        "Administrateur";
+
+
+    const initials =
+        getInitials(
+            fullName
+        );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LEFT CARD
+    |--------------------------------------------------------------------------
+    */
+
+    document.getElementById(
+        "profileAvatar"
+    ).textContent =
+        initials;
+
+
+    document.getElementById(
+        "profileName"
+    ).textContent =
+        fullName;
+
+
+    document.getElementById(
+        "profileEmail"
+    ).textContent =
+        user.email ||
+        "—";
+
+
+    document.getElementById(
+        "profileRole"
+    ).textContent =
+        formatRole(
+            user.role
+        );
+
+
+    document.getElementById(
+        "profileTelephone"
+    ).textContent =
+        user.telephone ||
+        "—";
+
+
+    document.getElementById(
+        "profileStatus"
+    ).textContent =
+        formatStatus(
+            user.statut
+        );
+
+
+    document.getElementById(
+        "profileDateCreation"
+    ).textContent =
+        formatDateTime(
+            user.date_creation
+        );
+
+
+    document.getElementById(
+        "profileId"
+    ).textContent =
+        user.id_utilisateur ||
+        "—";
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | FORM
+    |--------------------------------------------------------------------------
+    */
+
+    setValue(
+        "prenom",
+        user.prenom
+    );
+
+
+    setValue(
+        "nom",
+        user.nom
+    );
+
+
+    setValue(
+        "email",
+        user.email
+    );
+
+
+    setValue(
+        "telephone",
+        user.telephone
+    );
+
+
+    setValue(
+        "role",
+        formatRole(
+            user.role
+        )
+    );
+
+
+    setValue(
+        "statut",
+        formatStatus(
+            user.statut
+        )
+    );
+
+
+    setValue(
+        "date_creation",
+        formatDateTime(
+            user.date_creation
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   UPDATE PROFILE
+===================================================== */
+
+document
+    .getElementById(
+        "profileForm"
+    )
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            if (!currentUser) {
+
+                showToast(
+                    "Utilisateur introuvable.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            const saveButton =
+                document.getElementById(
+                    "saveButton"
+                );
+
+
+            saveButton.disabled =
+                true;
+
+
+            saveButton.textContent =
+                "Enregistrement...";
+
+
+            hideMessages();
+
+
+            try {
+
+                const formData = new FormData();
+
+formData.append("action", "update");
+formData.append("id", currentUser.id_utilisateur);
+formData.append("nom", document.getElementById("nom").value.trim());
+formData.append("prenom", document.getElementById("prenom").value.trim());
+formData.append("email", document.getElementById("email").value.trim());
+formData.append("telephone", document.getElementById("telephone").value.trim());
+formData.append("statut", currentUser.statut || "actif");
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | API Utilisateur
+                |--------------------------------------------------------------------------
+                */
+
+                const result =
+                    await apiRequest(
+                        USERS_API + "/",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                console.log(
+                    "UPDATE PROFILE:",
+                    result
+                );
+
+
+                showSuccess(
+                    result.message ||
+                    "Profil modifié avec succès."
+                );
+
+
+                showToast(
+                    result.message ||
+                    "Profil modifié avec succès.",
+                    "success"
+                );
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Reload
+                |--------------------------------------------------------------------------
+                */
+
+                await loadProfile();
+
+
+            } catch (error) {
+
+                console.error(
+                    "UPDATE PROFILE:",
+                    error
+                );
+
+
+                showError(
+                    error.message
+                );
+
+
+                showToast(
+                    error.message,
+                    "error"
+                );
+
+
+            } finally {
+
+                saveButton.disabled =
+                    false;
+
+
+                saveButton.textContent =
+                    "💾 Enregistrer";
+
+            }
+
+        }
+    );
+
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function setValue(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (element) {
+
+        element.value =
+            value ??
+            "";
+
+    }
+
+}
+
+
+
+function getInitials(
+    name
+) {
+
+    if (!name) {
+
+        return "AD";
+
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+
+function formatRole(
+    role
+) {
+
+    if (!role) {
+
+        return "Utilisateur";
+
+    }
+
+
+    const value =
+        String(role)
+            .toLowerCase();
+
+
+    if (value === "admin") {
+
+        return "Administrateur";
+
+    }
+
+
+    if (value === "client") {
+
+        return "Client";
+
+    }
+
+
+    return role;
+
+}
+
+
+
+function formatStatus(
+    status
+) {
+
+    if (!status) {
+
+        return "—";
+
+    }
+
+
+    const value =
+        String(status)
+            .toLowerCase();
+
+
+    if (
+        value === "actif" ||
+        value === "active"
+    ) {
+
+        return "Actif";
+
+    }
+
+
+    if (
+        value === "inactif" ||
+        value === "inactive"
+    ) {
+
+        return "Inactif";
+
+    }
+
+
+    return status;
+
+}
+
+
+
+function formatDateTime(
+    date
+) {
+
+    if (!date) {
+
+        return "—";
+
+    }
+
+
+    const parsed =
+        new Date(
+            date
+        );
+
+
+    if (
+        Number.isNaN(
+            parsed.getTime()
+        )
+    ) {
+
+        return date;
+
+    }
+
+
+    return parsed.toLocaleDateString(
+        "fr-FR",
+        {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+function showError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "errorBox"
+        );
+
+
+    box.textContent =
+        message ||
+        "Une erreur est survenue.";
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+
+function showSuccess(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "successBox"
+        );
+
+
+    box.textContent =
+        message ||
+        "Opération réussie.";
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+
+function hideMessages() {
+
+    document.getElementById(
+        "errorBox"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "successBox"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "globalError"
+    ).style.display =
+        "none";
+
+}
+
+
+
+function showGlobalError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "globalError"
+        );
+
+
+    box.textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        + type
+        + " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function() {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE
+            + "/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "LOGOUT:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadProfile();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

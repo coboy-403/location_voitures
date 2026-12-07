@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Connexion | GESTCAR</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a 0%,
+                    #1e293b 50%,
+                    #2563eb 100%
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+
+            background: #fff;
+
+            border-radius: 28px;
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.30);
+        }
+
+        /* =========================
+           LEFT
+           ========================= */
+
+        .login-visual {
+            position: relative;
+
+            padding: 55px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15, 23, 42, 0.96),
+                    rgba(30, 64, 175, 0.90)
+                );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            overflow: hidden;
+        }
+
+        .login-visual::before {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            border-radius: 50%;
+
+            background: rgba(59, 130, 246, 0.18);
+
+            top: -150px;
+            right: -150px;
+        }
+
+        .login-visual::after {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            background: rgba(96, 165, 250, 0.12);
+
+            bottom: -120px;
+            left: -100px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+
+            border-radius: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255, 255, 255, 0.14);
+
+            font-size: 28px;
+
+            border:
+                1px solid rgba(255,255,255,0.18);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text strong {
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        .brand-text span {
+            font-size: 12px;
+            color: #bfdbfe;
+            margin-top: 3px;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-content h1 {
+            font-size: 46px;
+            line-height: 1.1;
+
+            max-width: 500px;
+
+            margin-bottom: 20px;
+        }
+
+        .visual-content p {
+            max-width: 500px;
+
+            color: #cbd5e1;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+        .features {
+            position: relative;
+            z-index: 2;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 35px;
+        }
+
+        .feature {
+            padding: 16px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                1px solid rgba(255,255,255,0.10);
+        }
+
+        .feature-icon {
+            font-size: 22px;
+            margin-bottom: 9px;
+        }
+
+        .feature strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .feature span {
+            display: block;
+
+            margin-top: 5px;
+
+            font-size: 11px;
+
+            color: #cbd5e1;
+        }
+
+        /* =========================
+           RIGHT
+           ========================= */
+
+        .login-form-area {
+            padding: 55px 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .form-header {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+
+            padding: 7px 12px;
+
+            border-radius: 999px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+        .form-header h2 {
+            font-size: 32px;
+
+            color: #0f172a;
+
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #334155;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 17px;
+
+            opacity: 0.7;
+
+            z-index: 2;
+        }
+
+        .form-control {
+            width: 100%;
+
+            height: 52px;
+
+            border:
+                1px solid #dbe3ee;
+
+            border-radius: 13px;
+
+            padding:
+                0 16px 0 45px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            color: #0f172a;
+
+            background: #f8fafc;
+
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            background: #fff;
+
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(59,130,246,0.10);
+        }
+
+        .password-input {
+            padding-right: 48px;
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 13px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 17px;
+        }
+
+        .form-options {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin: 7px 0 22px;
+        }
+
+        .remember {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        .forgot {
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+
+            height: 53px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s,
+                opacity 0.2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(37,99,235,0.25);
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+        .error-message,
+        .success-message {
+            display: none;
+
+            padding: 13px 15px;
+
+            border-radius: 11px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+        .error-message {
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            border: 1px solid #fecaca;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+
+            color: #15803d;
+
+            border: 1px solid #bbf7d0;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+        /* =========================
+           RESPONSIVE
+           ========================= */
+
+        @media (max-width: 850px) {
+
+            .login-container {
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+            }
+
+            .login-visual {
+                display: none;
+            }
+
+            .login-form-area {
+                padding: 45px 30px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .login-container {
+                border-radius: 20px;
+            }
+
+            .login-form-area {
+                padding: 35px 22px;
+            }
+
+            .form-header h2 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <!-- =================================================
+         VISUAL
+         ================================================= -->
+
+    <div class="login-visual">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>GESTCAR</strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="visual-content">
+
+            <h1>
+                Gérez votre flotte
+                intelligemment.
+            </h1>
+
+            <p>
+                Une plateforme moderne pour gérer
+                vos véhicules, clients, réservations,
+                locations, paiements et inspections
+                intelligentes par IA.
+            </p>
+
+
+            <div class="features">
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🚗
+                    </div>
+
+                    <strong>
+                        Flotte
+                    </strong>
+
+                    <span>
+                        Gestion véhicules
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        📅
+                    </div>
+
+                    <strong>
+                        Réservations
+                    </strong>
+
+                    <span>
+                        Suivi en temps réel
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🤖
+                    </div>
+
+                    <strong>
+                        IA
+                    </strong>
+
+                    <span>
+                        Détection dommages
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <span
+                style="
+                    position:relative;
+                    z-index:2;
+                    color:#94a3b8;
+                    font-size:11px;
+                "
+            >
+                © 2026 GESTCAR — Smart Car Rental
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         LOGIN
+         ================================================= -->
+
+    <div class="login-form-area">
+
+
+        <form
+            class="login-form"
+            id="loginForm"
+        >
+
+
+            <div class="form-header">
+
+                <span class="eyebrow">
+                    ESPACE ADMINISTRATION
+                </span>
+
+                <h2>
+                    Bienvenue 👋
+                </h2>
+
+                <p>
+                    Connectez-vous à votre espace
+                    de gestion GESTCAR.
+                </p>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="errorMessage"
+                class="error-message"
+            ></div>
+
+
+            <!-- SUCCESS -->
+
+            <div
+                id="successMessage"
+                class="success-message"
+            ></div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Adresse email
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        ✉️
+                    </span>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="exemple@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Mot de passe
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        🔒
+                    </span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control password-input"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        aria-label="Afficher le mot de passe"
+                    >
+                        👁️
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-options">
+
+                <label class="remember">
+
+                    <input
+                        type="checkbox"
+                        id="remember"
+                    >
+
+                    Se souvenir de moi
+
+                </label>
+
+
+                <a
+                    href="forgot-password.html"
+                    class="forgot"
+                >
+                    Mot de passe oublié ?
+                </a>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-button"
+                id="loginButton"
+            >
+                Se connecter
+            </button>
+
+
+            <div class="footer-text">
+                Accès sécurisé à GESTCAR Administration
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CONFIGURATION API
+   ===================================================== */
+
+const API_LOGIN =
+    "http://localhost/location_voitures/backend/api/auth/login.php";
+
+const ADMIN_DASHBOARD_URL =
+    "http://localhost/location_voitures/frontend/admin/dashboard.html";
+
+const CLIENT_DASHBOARD_URL =
+    "http://localhost/location_voitures/frontend/client/dashboard.html";
+
+
+/* =====================================================
+   ELEMENTS
+   ===================================================== */
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const emailInput =
+    document.getElementById("email");
+
+const passwordInput =
+    document.getElementById("password");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+const successMessage =
+    document.getElementById("successMessage");
+
+const togglePassword =
+    document.getElementById("togglePassword");
+
+
+/* =====================================================
+   PASSWORD TOGGLE
+   ===================================================== */
+
+togglePassword.addEventListener("click", function () {
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        togglePassword.textContent = "🙈";
+
+    } else {
+
+        passwordInput.type = "password";
+
+        togglePassword.textContent = "👁️";
+
+    }
+
+});
+
+
+/* =====================================================
+   MESSAGE HELPERS
+   ===================================================== */
+
+function showError(message) {
+
+    successMessage.style.display = "none";
+
+    errorMessage.textContent = message;
+
+    errorMessage.style.display = "block";
+}
+
+
+function showSuccess(message) {
+
+    errorMessage.style.display = "none";
+
+    successMessage.textContent = message;
+
+    successMessage.style.display = "block";
+}
+
+
+function clearMessages() {
+
+    errorMessage.style.display = "none";
+
+    successMessage.style.display = "none";
+
+}
+
+
+/* =====================================================
+   LOGIN
+   ===================================================== */
+
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    clearMessages();
+
+
+    const email =
+        emailInput.value.trim();
+
+    const password =
+        passwordInput.value;
+
+
+    if (!email || !password) {
+
+        showError(
+            "Veuillez remplir tous les champs."
+        );
+
+        return;
+    }
+
+
+    loginButton.disabled = true;
+
+    loginButton.textContent =
+        "Connexion en cours...";
+
+
+    try {
+
+
+        /*
+         * IMPORTANT :
+         * FormData correspond exactement
+         * à $_POST['email'] et $_POST['password']
+         */
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "email",
+            email
+        );
+
+        formData.append(
+            "password",
+            password
+        );
+
+
+        const response =
+            await fetch(
+                API_LOGIN,
+                {
+                    method: "POST",
+
+                    body: formData,
+
+                    credentials: "include"
+                }
+            );
+
+
+        let result;
+
+        try {
+
+            result =
+                await response.json();
+
+        } catch (jsonError) {
+
+            throw new Error(
+                "Le serveur a retourné une réponse invalide."
+            );
+
+        }
+
+
+        console.log(
+            "Réponse login :",
+            result
+        );
+
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message ||
+                "Email ou mot de passe incorrect."
+            );
+
+        }
+
+
+        showSuccess(
+            "Connexion réussie. Redirection..."
+        );
+
+
+        /*
+         * Petite pause pour afficher
+         * le message de succès.
+         */
+
+        setTimeout(function () {
+
+    const user =
+        result.data?.user || result.data;
+
+    const role =
+        String(user?.role || "")
+            .trim()
+            .toUpperCase();
+
+    console.log("LOGIN ROLE:", role);
+
+    if (role === "ADMIN") {
+
+        window.location.href =
+            ADMIN_DASHBOARD_URL;
+
+    } else if (role === "CLIENT") {
+
+        window.location.href =
+            CLIENT_DASHBOARD_URL;
+
+    } else {
+
+        showError(
+            "Rôle utilisateur non reconnu."
+        );
+
+        loginButton.disabled = false;
+        loginButton.textContent =
+            "Se connecter";
+    }
+
+}, 700);
+
+
+    } catch (error) {
+
+        console.error(
+            "Erreur login :",
+            error
+        );
+
+
+        showError(
+            error.message ||
+            "Impossible de contacter le serveur."
+        );
+
+
+        loginButton.disabled = false;
+
+        loginButton.textContent =
+            "Se connecter";
+    }
+
+});
+
+
+/* =====================================================
+   ENTERPRISE UX
+   ===================================================== */
+
+emailInput.focus();
+
+
+</script>
+
+</body>
+
+</html>
+

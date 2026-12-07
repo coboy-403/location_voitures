@@ -1,0 +1,3405 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Entretiens | GESTCAR</title>
+
+    <link rel="stylesheet"
+          href="../css/design-system.css">
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ===================================================== */
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px 0 42px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            height: 45px;
+            min-width: 170px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            padding: 0 12px;
+            background: white;
+            outline: none;
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .entretien-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .entretien-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+        .entretien-card:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 15px 35px rgba(15,23,42,.10);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .entretien-header {
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #f8fafc
+                );
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .entretien-icon {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 15px;
+
+            background: #2563eb;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            flex-shrink: 0;
+        }
+
+        .entretien-main-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .entretien-main-info h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .vehicle-name {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .entretien-status {
+            display: inline-block;
+
+            margin-top: 7px;
+
+            padding: 5px 9px;
+
+            border-radius: 999px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .status-planifie {
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        .status-en-cours {
+            color: #b45309;
+            background: #fffbeb;
+        }
+
+        .status-termine {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .status-annule {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .status-autre {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        .entretien-body {
+            padding: 18px;
+        }
+
+        .entretien-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .meta-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           COST
+        ===================================================== */
+
+        .cost-box {
+            margin-top: 12px;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .cost-label {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .cost-value {
+            color: #2563eb;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .description-box {
+            margin-top: 12px;
+
+            padding: 11px;
+
+            border-radius: 10px;
+
+            background: #f8fafc;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            max-height: 55px;
+
+            overflow: hidden;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .entretien-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .entretien-actions button {
+            flex: 1;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            background:
+                rgba(15,23,42,.60);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 680px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background: white;
+
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 25px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #f1f5f9;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 17px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+
+            height: 45px;
+
+            box-sizing: border-box;
+
+            border: 1px solid #dbe3ee;
+
+            border-radius: 10px;
+
+            padding: 0 13px;
+
+            background: #f8fafc;
+
+            outline: none;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+        }
+
+        textarea.form-control {
+            height: 90px;
+            padding-top: 12px;
+            resize: vertical;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .modal-footer {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            padding: 18px 25px;
+
+            border-top:
+                1px solid #e5e7eb;
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-box {
+            display: none;
+
+            margin-bottom: 15px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            min-width: 280px;
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            opacity: 0;
+
+            transform:
+                translateY(30px);
+
+            transition: .25s;
+
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+
+        /* =====================================================
+           DETAILS
+        ===================================================== */
+
+        .detail-title {
+            margin: 0 0 5px;
+            font-size: 24px;
+            color: #0f172a;
+        }
+
+        .detail-subtitle {
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+
+            .entretien-actions {
+                flex-wrap: wrap;
+            }
+
+            .entretien-actions button {
+                min-width: 80px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    GESTCAR
+                </strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+        <a href="dashboard.html"
+           class="nav-link">
+
+            <span class="nav-icon">🏠</span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+
+        <a href="vehicules.html"
+           class="nav-link">
+
+            <span class="nav-icon">🚗</span>
+
+            <span>
+                Véhicules
+            </span>
+
+        </a>
+
+
+        <a href="categories.html"
+           class="nav-link">
+
+            <span class="nav-icon">🏷️</span>
+
+            <span>
+                Catégories
+            </span>
+
+        </a>
+
+
+        <a href="clients.html"
+           class="nav-link">
+
+            <span class="nav-icon">👥</span>
+
+            <span>
+                Clients
+            </span>
+
+        </a>
+
+
+        <a href="reservations.html"
+           class="nav-link">
+
+            <span class="nav-icon">📅</span>
+
+            <span>
+                Réservations
+            </span>
+
+        </a>
+
+
+        <a href="locations.html"
+           class="nav-link">
+
+            <span class="nav-icon">🔑</span>
+
+            <span>
+                Locations
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+
+        <a href="paiements.html"
+           class="nav-link">
+
+            <span class="nav-icon">💳</span>
+
+            <span>
+                Paiements
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+
+        <a href="entretiens.html"
+           class="nav-link active">
+
+            <span class="nav-icon">🔧</span>
+
+            <span>
+                Entretiens
+            </span>
+
+        </a>
+
+
+        <a href="assurances.html"
+           class="nav-link">
+
+            <span class="nav-icon">🛡️</span>
+
+            <span>
+                Assurances
+            </span>
+
+        </a>
+
+
+        <a href="degats.html"
+           class="nav-link">
+
+            <span class="nav-icon">⚠️</span>
+
+            <span>
+                Dégâts
+            </span>
+
+        </a>
+
+
+        <a href="photos.html"
+           class="nav-link">
+
+            <span class="nav-icon">📷</span>
+
+            <span>
+                Photos
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+
+        <a href="analyses.html"
+           class="nav-link">
+
+            <span class="nav-icon">🤖</span>
+
+            <span>
+                Analyses IA
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+
+        <a href="utilisateurs.html"
+           class="nav-link">
+
+            <span class="nav-icon">👤</span>
+
+            <span>
+                Utilisateurs
+            </span>
+
+        </a>
+
+
+        <a href="profil.html"
+           class="nav-link">
+
+            <span class="nav-icon">⚙️</span>
+
+            <span>
+                Mon profil
+            </span>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+
+            <div>
+
+                <div class="page-title">
+                    Entretiens
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion de la maintenance des véhicules
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadEntretiens()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    AD
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Administrateur
+                    </strong>
+
+                    <span id="userRole">
+                        Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+
+        <div class="welcome">
+
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h1>
+                        Entretiens 🔧
+                    </h1>
+
+                    <p>
+                        Gérez les opérations de maintenance
+                        de vos véhicules.
+                    </p>
+
+                </div>
+
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openAddModal()"
+                    >
+                        ➕ Ajouter un entretien
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher type, véhicule, garage..."
+                    oninput="filterEntretiens()"
+                >
+
+            </div>
+
+
+            <select
+                id="statusFilter"
+                class="filter-select"
+                onchange="filterEntretiens()"
+            >
+
+                <option value="">
+                    Tous les statuts
+                </option>
+
+                <option value="planifie">
+                    Planifié
+                </option>
+
+                <option value="en_cours">
+                    En cours
+                </option>
+
+                <option value="termine">
+                    Terminé
+                </option>
+
+                <option value="annule">
+                    Annulé
+                </option>
+
+            </select>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()"
+            >
+                Réinitialiser
+            </button>
+
+        </div>
+
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+
+            <span class="spinner"></span>
+
+            Chargement des entretiens...
+
+        </div>
+
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+
+        <!-- GRID -->
+
+        <div
+            id="entretienGrid"
+            class="entretien-grid"
+        ></div>
+
+
+
+        <!-- EMPTY -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;"
+        >
+
+            <div class="empty-icon">
+                🔧
+            </div>
+
+            <h3>
+                Aucun entretien trouvé
+            </h3>
+
+            <p>
+                Aucun entretien ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     ADD / EDIT MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="entretienModal"
+>
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Ajouter un entretien
+            </h2>
+
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+
+        <form id="entretienForm">
+
+            <div class="modal-body">
+
+
+                <div
+                    id="formError"
+                    class="error-box"
+                ></div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- TYPE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Type d'entretien *
+                        </label>
+
+                        <select
+                            id="type_entretien"
+                            name="type_entretien"
+                            class="form-control"
+                            required
+                        >
+
+                            <option value="">
+                                Sélectionner
+                            </option>
+
+                            <option value="Vidange">
+                                Vidange
+                            </option>
+
+                            <option value="Révision">
+                                Révision
+                            </option>
+
+                            <option value="Freins">
+                                Freins
+                            </option>
+
+                            <option value="Pneus">
+                                Pneus
+                            </option>
+
+                            <option value="Climatisation">
+                                Climatisation
+                            </option>
+
+                            <option value="Batterie">
+                                Batterie
+                            </option>
+
+                            <option value="Réparation">
+                                Réparation
+                            </option>
+
+                            <option value="Autre">
+                                Autre
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- VEHICULE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Véhicule *
+                        </label>
+
+                        <select
+                            id="id_vehicule"
+                            name="id_vehicule"
+                            class="form-control"
+                            required
+                        >
+
+                            <option value="">
+                                Sélectionner un véhicule
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DATE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Date d'entretien *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date_entretien"
+                            name="date_entretien"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- COUT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Coût (DH)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="cout"
+                            name="cout"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+
+                    </div>
+
+
+
+                    <!-- GARAGE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Garage
+                        </label>
+
+                        <input
+                            type="text"
+                            id="garage"
+                            name="garage"
+                            class="form-control"
+                            placeholder="Nom du garage"
+                        >
+
+                    </div>
+
+
+
+                    <!-- KILOMETRAGE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Kilométrage
+                        </label>
+
+                        <input
+                            type="number"
+                            id="kilometrage"
+                            name="kilometrage"
+                            class="form-control"
+                            min="0"
+                            value="0"
+                        >
+
+                    </div>
+
+
+
+                    <!-- STATUT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Statut
+                        </label>
+
+                        <select
+                            id="statut"
+                            name="statut"
+                            class="form-control"
+                        >
+
+                            <!-- VALEURS EXACTES DE MYSQL -->
+
+                            <option value="planifie">
+                                Planifié
+                            </option>
+
+                            <option value="en_cours">
+                                En cours
+                            </option>
+
+                            <option value="termine">
+                                Terminé
+                            </option>
+
+                            <option value="annule">
+                                Annulé
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            class="form-control"
+                            placeholder="Description de l'entretien..."
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()"
+                >
+                    Annuler
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveButton"
+                >
+                    Ajouter
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="detailsModal"
+>
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Détails de l'entretien
+            </h2>
+
+
+            <button
+                class="modal-close"
+                onclick="closeDetails()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="detailsContent"
+        ></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE =
+    "../../backend/api";
+
+const ENTRETIENS_API =
+    API_BASE + "/entretiens";
+
+const VEHICULES_API =
+    API_BASE + "/vehicules";
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let entretiens = [];
+
+let vehicules = [];
+
+let editingId = null;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const entretienGrid =
+    document.getElementById("entretienGrid");
+
+const loading =
+    document.getElementById("loading");
+
+const errorBox =
+    document.getElementById("error");
+
+const emptyState =
+    document.getElementById("emptyState");
+
+const entretienModal =
+    document.getElementById("entretienModal");
+
+const detailsModal =
+    document.getElementById("detailsModal");
+
+const entretienForm =
+    document.getElementById("entretienForm");
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(url, options = {}) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                credentials: "include",
+
+                ...options,
+
+                headers: {
+                    "Accept": "application/json",
+
+                    ...(options.headers || {})
+                }
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   LOAD ENTRETIENS
+===================================================== */
+
+async function loadEntretiens() {
+
+    loading.style.display = "block";
+
+    errorBox.style.display = "none";
+
+    entretienGrid.innerHTML = "";
+
+    emptyState.style.display = "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                ENTRETIENS_API + "/"
+            );
+
+
+        console.log(
+            "ENTRETIENS API:",
+            result
+        );
+
+
+        entretiens =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display = "none";
+
+
+        filterEntretiens();
+
+
+    } catch (error) {
+
+        console.error(
+            "LOAD ENTRETIENS:",
+            error
+        );
+
+
+        loading.style.display = "none";
+
+
+        errorBox.textContent =
+            error.message;
+
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD VEHICULES
+===================================================== */
+
+async function loadVehicules() {
+
+    const select =
+        document.getElementById(
+            "id_vehicule"
+        );
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                VEHICULES_API + "/"
+            );
+
+
+        vehicules =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        select.innerHTML = `
+
+            <option value="">
+                Sélectionner un véhicule
+            </option>
+
+        `;
+
+
+        vehicules.forEach(vehicle => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                vehicle.id_vehicule;
+
+
+            const label = [
+
+                vehicle.marque,
+
+                vehicle.modele,
+
+                vehicle.immatriculation
+
+            ]
+            .filter(Boolean)
+            .join(" — ");
+
+
+            option.textContent =
+                label ||
+                "Véhicule #" +
+                vehicle.id_vehicule;
+
+
+            select.appendChild(
+                option
+            );
+
+        });
+
+
+    } catch (error) {
+
+        console.warn(
+            "VEHICULES:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderEntretiens(list) {
+
+    entretienGrid.innerHTML = "";
+
+
+    if (!list.length) {
+
+        emptyState.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    emptyState.style.display =
+        "none";
+
+
+    list.forEach(entretien => {
+
+        entretienGrid.appendChild(
+            createEntretienCard(
+                entretien
+            )
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   CREATE CARD
+===================================================== */
+
+function createEntretienCard(entretien) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "entretien-card";
+
+
+    const id =
+        Number(
+            entretien.id_entretien
+        );
+
+
+    const type =
+        entretien.type_entretien ||
+        "Entretien";
+
+
+    const vehicleName = [
+
+        entretien.marque,
+
+        entretien.modele
+
+    ]
+    .filter(Boolean)
+    .join(" ");
+
+
+    const vehicle =
+        vehicleName ||
+
+        (
+            entretien.id_vehicule
+                ? "Véhicule #" +
+                  entretien.id_vehicule
+                : "Véhicule"
+        );
+
+
+    /*
+     * Support des deux formats :
+     *
+     * statut
+     * statut_entretien
+     */
+
+    const rawStatus =
+        entretien.statut ??
+        entretien.statut_entretien ??
+        "";
+
+
+    const status =
+        normalizeStatus(
+            rawStatus
+        );
+
+
+    card.innerHTML = `
+
+        <div class="entretien-header">
+
+            <div class="entretien-icon">
+                🔧
+            </div>
+
+
+            <div class="entretien-main-info">
+
+                <h3>
+                    ${escapeHtml(type)}
+                </h3>
+
+
+                <div class="vehicle-name">
+                    🚗
+                    ${escapeHtml(vehicle)}
+                </div>
+
+
+                <span class="
+                    entretien-status
+                    ${getStatusClass(status)}
+                ">
+
+                    ${escapeHtml(
+                        formatStatus(
+                            rawStatus
+                        )
+                    )}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="entretien-body">
+
+
+            <div class="entretien-meta">
+
+                ${metaItem(
+                    "Date",
+                    formatDate(
+                        entretien.date_entretien
+                    )
+                )}
+
+
+                ${metaItem(
+                    "Kilométrage",
+                    entretien.kilometrage
+                        ? Number(
+                            entretien.kilometrage
+                          ).toLocaleString("fr-FR")
+                          + " km"
+                        : "—"
+                )}
+
+
+                ${metaItem(
+                    "Garage",
+                    entretien.garage
+                )}
+
+
+                ${metaItem(
+                    "Véhicule",
+                    entretien.id_vehicule
+                        ? "#" +
+                          entretien.id_vehicule
+                        : "—"
+                )}
+
+            </div>
+
+
+
+            <div class="cost-box">
+
+                <span class="cost-label">
+                    💰 Coût
+                </span>
+
+
+                <span class="cost-value">
+
+                    ${formatMoney(
+                        entretien.cout
+                    )}
+
+                </span>
+
+            </div>
+
+
+
+            ${
+                entretien.description
+                    ? `
+                        <div class="description-box">
+                            ${escapeHtml(
+                                entretien.description
+                            )}
+                        </div>
+                    `
+                    : ""
+            }
+
+
+
+            <div class="entretien-actions">
+
+                <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="showDetails(${id})"
+                >
+                    👁️ Détails
+                </button>
+
+
+                <button
+                    class="btn btn-primary btn-sm"
+                    onclick="editEntretien(${id})"
+                >
+                    ✏️ Modifier
+                </button>
+
+
+                <button
+                    class="btn btn-danger btn-sm"
+                    onclick="deleteEntretien(${id})"
+                    title="Supprimer"
+                >
+                    🗑️
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   META
+===================================================== */
+
+function metaItem(label, value) {
+
+    return `
+
+        <div class="meta-item">
+
+            <span class="meta-label">
+                ${escapeHtml(label)}
+            </span>
+
+
+            <span class="meta-value">
+
+                ${
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : escapeHtml(value)
+                }
+
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SEARCH / FILTER
+===================================================== */
+
+function filterEntretiens() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const selectedStatus =
+        document.getElementById(
+            "statusFilter"
+        ).value;
+
+
+    const status =
+        normalizeStatus(
+            selectedStatus
+        );
+
+
+    const filtered =
+        entretiens.filter(entretien => {
+
+
+            const vehicle = [
+
+                entretien.marque,
+
+                entretien.modele,
+
+                entretien.immatriculation
+
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+            const text = [
+
+                entretien.type_entretien,
+
+                entretien.description,
+
+                entretien.garage,
+
+                vehicle,
+
+                entretien.id_vehicule
+
+            ]
+            .filter(
+                value =>
+                    value !== null &&
+                    value !== undefined
+            )
+            .join(" ")
+            .toLowerCase();
+
+
+            const rawStatus =
+                entretien.statut ??
+                entretien.statut_entretien ??
+                "";
+
+
+            const entretienStatus =
+                normalizeStatus(
+                    rawStatus
+                );
+
+
+            return (
+
+                text.includes(search)
+
+                &&
+
+                (
+                    !status ||
+                    entretienStatus === status
+                )
+
+            );
+
+        });
+
+
+    renderEntretiens(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetFilters() {
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "statusFilter"
+    ).value = "";
+
+
+    renderEntretiens(
+        entretiens
+    );
+
+}
+
+
+/* =====================================================
+   ADD MODAL
+===================================================== */
+
+async function openAddModal() {
+
+    editingId = null;
+
+
+    entretienForm.reset();
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Ajouter un entretien";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Ajouter";
+
+
+    document.getElementById(
+        "statut"
+    ).value =
+        "planifie";
+
+
+    hideFormError();
+
+
+    await loadVehicules();
+
+
+    entretienModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   EDIT
+===================================================== */
+
+async function editEntretien(id) {
+
+    const entretien =
+        entretiens.find(
+            item =>
+                Number(
+                    item.id_entretien
+                ) === Number(id)
+        );
+
+
+    if (!entretien) {
+
+        showToast(
+            "Entretien introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    editingId =
+        Number(id);
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Modifier l'entretien";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Enregistrer";
+
+
+    hideFormError();
+
+
+    await loadVehicules();
+
+
+    setValue(
+        "type_entretien",
+        entretien.type_entretien
+    );
+
+
+    setValue(
+        "id_vehicule",
+        entretien.id_vehicule
+    );
+
+
+    setValue(
+        "date_entretien",
+        entretien.date_entretien
+    );
+
+
+    setValue(
+        "cout",
+        entretien.cout
+    );
+
+
+    setValue(
+        "garage",
+        entretien.garage
+    );
+
+
+    setValue(
+        "kilometrage",
+        entretien.kilometrage
+    );
+
+
+    setValue(
+        "statut",
+        normalizeStatusForDatabase(
+            entretien.statut ??
+            entretien.statut_entretien
+        )
+    );
+
+
+    setValue(
+        "description",
+        entretien.description
+    );
+
+
+    entretienModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+entretienForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const saveButton =
+            document.getElementById(
+                "saveButton"
+            );
+
+
+        saveButton.disabled =
+            true;
+
+
+        saveButton.textContent =
+            "Enregistrement...";
+
+
+        hideFormError();
+
+
+        try {
+
+            const formData =
+                new FormData(
+                    entretienForm
+                );
+
+
+            /*
+             * On garantit que le statut
+             * envoyé correspond exactement
+             * à l'ENUM MySQL.
+             */
+
+            const statut =
+                normalizeStatusForDatabase(
+                    formData.get("statut")
+                );
+
+
+            formData.set(
+                "statut",
+                statut
+            );
+
+
+            let url =
+                ENTRETIENS_API + "/";
+
+
+            /* =============================
+               AJOUT
+            ============================= */
+
+            if (
+                editingId === null
+            ) {
+
+                const result =
+                    await apiRequest(
+                        url,
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                showToast(
+                    result.message ||
+                    "Entretien ajouté avec succès.",
+                    "success"
+                );
+
+            }
+
+
+            /* =============================
+               MODIFICATION
+            ============================= */
+
+            else {
+
+                formData.append(
+                    "_method",
+                    "PUT"
+                );
+
+
+                formData.append(
+                    "id",
+                    editingId
+                );
+
+
+                const result =
+                    await apiRequest(
+                        url,
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                showToast(
+                    result.message ||
+                    "Entretien modifié avec succès.",
+                    "success"
+                );
+
+            }
+
+
+            closeModal();
+
+
+            await loadEntretiens();
+
+
+        } catch (error) {
+
+            console.error(
+                "SAVE ENTRETIEN:",
+                error
+            );
+
+
+            showFormError(
+                error.message
+            );
+
+        } finally {
+
+            saveButton.disabled =
+                false;
+
+
+            saveButton.textContent =
+                editingId !== null
+                    ? "Enregistrer"
+                    : "Ajouter";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+async function deleteEntretien(id) {
+
+    const entretien =
+        entretiens.find(
+            item =>
+                Number(
+                    item.id_entretien
+                ) === Number(id)
+        );
+
+
+    if (!entretien) {
+
+        showToast(
+            "Entretien introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Voulez-vous vraiment supprimer "
+            +
+            (
+                entretien.type_entretien ||
+                "cet entretien"
+            )
+            +
+            " ?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "_method",
+            "DELETE"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                ENTRETIENS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Entretien supprimé avec succès.",
+            "success"
+        );
+
+
+        await loadEntretiens();
+
+
+    } catch (error) {
+
+        console.error(
+            "DELETE ENTRETIEN:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+function showDetails(id) {
+
+    const entretien =
+        entretiens.find(
+            item =>
+                Number(
+                    item.id_entretien
+                ) === Number(id)
+        );
+
+
+    if (!entretien) {
+
+        showToast(
+            "Entretien introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const vehicle = [
+
+        entretien.marque,
+
+        entretien.modele
+
+    ]
+    .filter(Boolean)
+    .join(" ");
+
+
+    const rawStatus =
+        entretien.statut ??
+        entretien.statut_entretien ??
+        "";
+
+
+    document.getElementById(
+        "detailsContent"
+    ).innerHTML = `
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:25px;
+        ">
+
+
+            <div
+                class="entretien-icon"
+                style="
+                    width:70px;
+                    height:70px;
+                    font-size:30px;
+                "
+            >
+                🔧
+            </div>
+
+
+            <div>
+
+                <h2 class="detail-title">
+
+                    ${escapeHtml(
+                        entretien.type_entretien ||
+                        "Entretien"
+                    )}
+
+                </h2>
+
+
+                <div class="detail-subtitle">
+
+                    🚗
+
+                    ${escapeHtml(
+                        vehicle ||
+                        (
+                            entretien.id_vehicule
+                                ? "Véhicule #" +
+                                  entretien.id_vehicule
+                                : "Véhicule"
+                        )
+                    )}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="entretien-meta">
+
+            ${metaItem(
+                "ID entretien",
+                entretien.id_entretien
+            )}
+
+
+            ${metaItem(
+                "Véhicule",
+                entretien.id_vehicule
+                    ? "#" +
+                      entretien.id_vehicule
+                    : "—"
+            )}
+
+
+            ${metaItem(
+                "Date",
+                formatDate(
+                    entretien.date_entretien
+                )
+            )}
+
+
+            ${metaItem(
+                "Kilométrage",
+                entretien.kilometrage
+                    ? Number(
+                        entretien.kilometrage
+                      ).toLocaleString(
+                          "fr-FR"
+                      ) + " km"
+                    : "—"
+            )}
+
+
+            ${metaItem(
+                "Garage",
+                entretien.garage
+            )}
+
+
+            ${metaItem(
+                "Statut",
+                formatStatus(
+                    rawStatus
+                )
+            )}
+
+        </div>
+
+
+
+        <div
+            class="cost-box"
+            style="margin-top:15px;"
+        >
+
+            <span class="cost-label">
+
+                💰 Coût de l'entretien
+
+            </span>
+
+
+            <span class="cost-value">
+
+                ${formatMoney(
+                    entretien.cout
+                )}
+
+            </span>
+
+        </div>
+
+
+
+        <div
+            class="meta-item"
+            style="margin-top:12px;"
+        >
+
+            <span class="meta-label">
+                Description
+            </span>
+
+
+            <span class="meta-value">
+
+                ${escapeHtml(
+                    entretien.description ||
+                    "Aucune description."
+                )}
+
+            </span>
+
+        </div>
+
+    `;
+
+
+    detailsModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE MODALS
+===================================================== */
+
+function closeModal() {
+
+    entretienModal.classList.remove(
+        "show"
+    );
+
+
+    hideFormError();
+
+}
+
+
+function closeDetails() {
+
+    detailsModal.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   SET VALUE
+===================================================== */
+
+function setValue(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (element) {
+
+        element.value =
+            value ?? "";
+
+    }
+
+}
+
+
+/* =====================================================
+   NORMALIZE STATUS
+===================================================== */
+
+function normalizeStatus(status) {
+
+    if (!status) {
+        return "";
+    }
+
+
+    return String(status)
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .replace(
+            /_/g,
+            " "
+        );
+
+}
+
+
+/* =====================================================
+   DATABASE STATUS
+===================================================== */
+
+function normalizeStatusForDatabase(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    const map = {
+
+        "planifie":
+            "planifie",
+
+        "planifiee":
+            "planifie",
+
+        "en cours":
+            "en_cours",
+
+        "termine":
+            "termine",
+
+        "terminee":
+            "termine",
+
+        "annule":
+            "annule",
+
+        "annulee":
+            "annule"
+
+    };
+
+
+    return map[value] || value;
+
+}
+
+
+/* =====================================================
+   FORMAT STATUS
+===================================================== */
+
+function formatStatus(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    const map = {
+
+        "planifie":
+            "Planifié",
+
+        "planifiee":
+            "Planifié",
+
+        "en cours":
+            "En cours",
+
+        "termine":
+            "Terminé",
+
+        "terminee":
+            "Terminé",
+
+        "annule":
+            "Annulé",
+
+        "annulee":
+            "Annulé"
+
+    };
+
+
+    return map[value] ||
+        status ||
+        "—";
+
+}
+
+
+/* =====================================================
+   STATUS CLASS
+===================================================== */
+
+function getStatusClass(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    if (
+        value === "planifie" ||
+        value === "planifiee"
+    ) {
+
+        return "status-planifie";
+
+    }
+
+
+    if (
+        value === "en cours"
+    ) {
+
+        return "status-en-cours";
+
+    }
+
+
+    if (
+        value === "termine" ||
+        value === "terminee"
+    ) {
+
+        return "status-termine";
+
+    }
+
+
+    if (
+        value === "annule" ||
+        value === "annulee"
+    ) {
+
+        return "status-annule";
+
+    }
+
+
+    return "status-autre";
+
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+function formatDate(date) {
+
+    if (!date) {
+        return "—";
+    }
+
+
+    const parts =
+        String(date).split("-");
+
+
+    if (
+        parts.length !== 3
+    ) {
+
+        return date;
+
+    }
+
+
+    return (
+
+        parts[2]
+        + "/"
+        + parts[1]
+        + "/"
+        + parts[0]
+
+    );
+
+}
+
+
+/* =====================================================
+   MONEY
+===================================================== */
+
+function formatMoney(value) {
+
+    const amount =
+        Number(value || 0);
+
+
+    return amount.toLocaleString(
+        "fr-FR",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    )
+    + " DH";
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   FORM ERROR
+===================================================== */
+
+function showFormError(message) {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        message ||
+        "Une erreur est survenue.";
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function hideFormError() {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        "";
+
+
+    box.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        +
+        type
+        +
+        " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+
+            API_BASE +
+            "/auth/logout.php",
+
+            {
+                method: "POST",
+
+                credentials: "include"
+            }
+
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =====================================================
+   SESSION
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+
+                API_BASE +
+                "/auth/check_session.php"
+
+            );
+
+
+        const user =
+            result.data;
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName = [
+
+            user.prenom,
+
+            user.nom
+
+        ]
+        .filter(Boolean)
+        .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+
+            user.role === "ADMIN"
+
+                ? "Administrateur"
+
+                : (
+                    user.role ||
+                    "Utilisateur"
+                );
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+
+    } catch (error) {
+
+        console.warn(
+            "SESSION:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(name) {
+
+    if (!name) {
+        return "AD";
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   OUTSIDE CLICK
+===================================================== */
+
+entretienModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            entretienModal
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+detailsModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            detailsModal
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ESC
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeModal();
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadVehicules();
+
+        await loadEntretiens();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

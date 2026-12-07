@@ -1,0 +1,3468 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Locations | GESTCAR</title>
+
+    <link rel="stylesheet"
+          href="../css/design-system.css">
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ===================================================== */
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px 0 42px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            height: 45px;
+            min-width: 180px;
+
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+
+            padding: 0 12px;
+
+            background: white;
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .location-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(310px, 1fr)
+                );
+
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .location-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            transition: .2s ease;
+        }
+
+        .location-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(15,23,42,.10);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .location-header {
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #f8fafc
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .location-icon {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 16px;
+
+            background: #2563eb;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            flex-shrink: 0;
+        }
+
+        .location-main-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .location-main-info h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .location-client {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .location-status {
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding: 5px 10px;
+
+            border-radius: 999px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .status-en-cours {
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        .status-terminee {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .status-entretien {
+            color: #92400e;
+            background: #fffbeb;
+        }
+
+        .status-annulee {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .status-autre {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        .location-body {
+            padding: 18px;
+        }
+
+        .location-meta {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+
+            border-radius: 10px;
+
+            padding: 10px;
+        }
+
+        .meta-label {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #334155;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           RETURN TIME
+        ===================================================== */
+
+        .return-box {
+            margin-top: 12px;
+
+            padding: 13px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .return-box.ready {
+            background: #f0fdf4;
+        }
+
+        .return-box.warning {
+            background: #fffbeb;
+        }
+
+        .return-label {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .return-value {
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            text-align: right;
+        }
+
+        .return-box.ready .return-value {
+            color: #15803d;
+        }
+
+        .return-box.warning .return-value {
+            color: #d97706;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .location-actions {
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 17px;
+
+            flex-wrap: wrap;
+        }
+
+        .location-actions button {
+            flex: 1;
+            min-width: 90px;
+        }
+
+
+        /* =====================================================
+           DISABLED ACTION INFO
+        ===================================================== */
+
+        .not-ready {
+            margin-top: 12px;
+
+            padding: 10px 12px;
+
+            background: #f8fafc;
+
+            border-radius: 10px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(15,23,42,.60);
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+
+            max-width: 680px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background: white;
+
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 22px 25px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #f1f5f9;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .detail-title {
+            margin: 0 0 5px;
+
+            font-size: 24px;
+
+            color: #0f172a;
+        }
+
+        .detail-subtitle {
+            color: #64748b;
+
+            margin-bottom: 22px;
+        }
+
+        .detail-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+
+            border-radius: 12px;
+
+            padding: 13px;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #334155;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            word-break: break-word;
+        }
+
+        .modal-footer {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            padding: 18px 25px;
+
+            border-top:
+                1px solid #e5e7eb;
+        }
+
+
+        /* =====================================================
+           RETURN / MAINTENANCE WARNING
+        ===================================================== */
+
+        .action-warning {
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #fffbeb;
+
+            border: 1px solid #fde68a;
+
+            border-radius: 12px;
+        }
+
+        .action-warning-title {
+            color: #92400e;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .action-warning-text {
+            color: #78350f;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-bottom: 12px;
+        }
+
+        .action-warning-buttons {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+        .action-warning-buttons button {
+            flex: 1;
+            min-width: 150px;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            min-width: 280px;
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            opacity: 0;
+
+            transform:
+                translateY(30px);
+
+            transition: .25s;
+
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .toast.warning {
+            background: #d97706;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item.full {
+                grid-column: auto;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+
+            .location-actions {
+                flex-direction: column;
+            }
+
+            .location-actions button {
+                width: 100%;
+            }
+
+            .action-warning-buttons {
+                flex-direction: column;
+            }
+
+            .action-warning-buttons button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>GESTCAR</strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+        <a href="dashboard.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🏠
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+
+        <a href="vehicules.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🚗
+            </span>
+
+            <span>
+                Véhicules
+            </span>
+
+        </a>
+
+
+        <a href="categories.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🏷️
+            </span>
+
+            <span>
+                Catégories
+            </span>
+
+        </a>
+
+
+        <a href="clients.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                👥
+            </span>
+
+            <span>
+                Clients
+            </span>
+
+        </a>
+
+
+        <a href="reservations.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                📅
+            </span>
+
+            <span>
+                Réservations
+            </span>
+
+        </a>
+
+
+        <a href="locations.html"
+           class="nav-link active">
+
+            <span class="nav-icon">
+                🔑
+            </span>
+
+            <span>
+                Locations
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+
+        <a href="paiements.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                💳
+            </span>
+
+            <span>
+                Paiements
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+
+        <a href="entretiens.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🔧
+            </span>
+
+            <span>
+                Entretiens
+            </span>
+
+        </a>
+
+
+        <a href="assurances.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🛡️
+            </span>
+
+            <span>
+                Assurances
+            </span>
+
+        </a>
+
+
+        <a href="degats.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                ⚠️
+            </span>
+
+            <span>
+                Dégâts
+            </span>
+
+        </a>
+
+
+        <a href="photos.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                📷
+            </span>
+
+            <span>
+                Photos
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+
+        <a href="analyses.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🤖
+            </span>
+
+            <span>
+                Analyses IA
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+
+        <a href="utilisateurs.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                👤
+            </span>
+
+            <span>
+                Utilisateurs
+            </span>
+
+        </a>
+
+
+        <a href="profil.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                ⚙️
+            </span>
+
+            <span>
+                Mon profil
+            </span>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+
+            <div>
+
+                <div class="page-title">
+                    Locations
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion des locations
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadLocations()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    AD
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Administrateur
+                    </strong>
+
+                    <span id="userRole">
+                        Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+
+        <div class="welcome">
+
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h1>
+                        Locations 🔑
+                    </h1>
+
+                    <p>
+                        Consultez et gérez les locations des véhicules.
+                    </p>
+
+                </div>
+
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="loadLocations()"
+                    >
+                        🔄 Actualiser
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher client, véhicule..."
+                    oninput="filterLocations()"
+                >
+
+            </div>
+
+
+            <select
+                id="statusFilter"
+                class="filter-select"
+                onchange="filterLocations()"
+            >
+
+                <option value="">
+                    Tous les statuts
+                </option>
+
+                <option value="en_cours">
+                    En cours
+                </option>
+
+                <option value="terminee">
+                    Terminée
+                </option>
+
+                <option value="entretien">
+                    Entretien
+                </option>
+
+                <option value="annulee">
+                    Annulée
+                </option>
+
+            </select>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()"
+            >
+                Réinitialiser
+            </button>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+
+            <span class="spinner"></span>
+
+            Chargement des locations...
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+        <!-- GRID -->
+
+        <div
+            id="locationGrid"
+            class="location-grid"
+        ></div>
+
+
+        <!-- EMPTY -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;"
+        >
+
+            <div class="empty-icon">
+                🔑
+            </div>
+
+            <h3>
+                Aucune location trouvée
+            </h3>
+
+            <p>
+                Aucune location ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- DETAILS MODAL -->
+
+<div
+    class="modal-overlay"
+    id="detailsModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Détails de la location
+            </h2>
+
+
+            <button
+                class="modal-close"
+                onclick="closeDetails()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="detailsContent"
+        ></div>
+
+
+        <div class="modal-footer">
+
+            <button
+                class="btn btn-secondary"
+                onclick="closeDetails()"
+            >
+                Fermer
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE =
+    "../../backend/api";
+
+const LOCATIONS_API =
+    API_BASE + "/locations";
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let locations = [];
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const locationGrid =
+    document.getElementById(
+        "locationGrid"
+    );
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+const errorBox =
+    document.getElementById(
+        "error"
+    );
+
+const emptyState =
+    document.getElementById(
+        "emptyState"
+    );
+
+const detailsModal =
+    document.getElementById(
+        "detailsModal"
+    );
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                credentials: "include",
+
+                ...options,
+
+                headers: {
+                    "Accept":
+                        "application/json",
+
+                    ...(options.headers || {})
+                }
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch (error) {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   LOAD LOCATIONS
+===================================================== */
+
+async function loadLocations() {
+
+    loading.style.display =
+        "block";
+
+    errorBox.style.display =
+        "none";
+
+    emptyState.style.display =
+        "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                LOCATIONS_API + "/"
+            );
+
+
+        console.log(
+            "LOCATIONS API:",
+            result
+        );
+
+
+        locations =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display =
+            "none";
+
+
+        filterLocations();
+
+
+    } catch (error) {
+
+        console.error(
+            "LOAD LOCATIONS:",
+            error
+        );
+
+
+        loading.style.display =
+            "none";
+
+
+        errorBox.textContent =
+            error.message;
+
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderLocations(list) {
+
+    locationGrid.innerHTML =
+        "";
+
+
+    if (!list.length) {
+
+        emptyState.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    emptyState.style.display =
+        "none";
+
+
+    list.forEach(
+        location => {
+
+            locationGrid.appendChild(
+                createLocationCard(
+                    location
+                )
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CREATE CARD
+===================================================== */
+
+function createLocationCard(
+    location
+) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "location-card";
+
+
+    const id =
+        Number(
+            location.id_location
+        );
+
+
+    const clientName =
+        getClientName(
+            location
+        );
+
+
+    const vehicleName =
+        getVehicleName(
+            location
+        );
+
+
+    const status =
+        normalizeStatus(
+            location.statut
+        );
+
+
+    const returnDate =
+        getReturnDate(
+            location
+        );
+
+
+    const ready =
+        isReturnTimeReached(
+            returnDate
+        );
+
+
+    const isActive =
+        status === "en_cours";
+
+
+    card.innerHTML = `
+
+        <div class="location-header">
+
+            <div class="location-icon">
+                🔑
+            </div>
+
+
+            <div class="location-main-info">
+
+                <h3>
+                    ${escapeHtml(
+                        vehicleName
+                    )}
+                </h3>
+
+
+                <div class="location-client">
+
+                    👤
+                    ${escapeHtml(
+                        clientName
+                    )}
+
+                </div>
+
+
+                <span class="
+                    location-status
+                    ${getStatusClass(status)}
+                ">
+
+                    ${escapeHtml(
+                        formatStatus(
+                            location.statut
+                        )
+                    )}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="location-body">
+
+
+            <div class="location-meta">
+
+                ${metaItem(
+                    "Départ",
+                    formatDateTime(
+                        location.date_depart
+                    )
+                )}
+
+
+                ${metaItem(
+                    "Retour prévu",
+                    formatDateTime(
+                        returnDate
+                    )
+                )}
+
+
+                ${metaItem(
+                    "Kilométrage départ",
+                    location.kilometrage_depart
+                        !== null &&
+                    location.kilometrage_depart
+                        !== undefined &&
+                    location.kilometrage_depart
+                        !== ""
+                        ?
+                        formatNumber(
+                            location.kilometrage_depart
+                        ) + " km"
+                        :
+                        "—"
+                )}
+
+
+                ${metaItem(
+                    "Kilométrage retour",
+                    location.kilometrage_retour
+                        !== null &&
+                    location.kilometrage_retour
+                        !== undefined &&
+                    location.kilometrage_retour
+                        !== ""
+                        ?
+                        formatNumber(
+                            location.kilometrage_retour
+                        ) + " km"
+                        :
+                        "—"
+                )}
+
+            </div>
+
+
+            <div class="
+                return-box
+                ${ready ? "ready" : ""}
+            ">
+
+                <span class="return-label">
+
+                    ${
+                        ready
+                        ?
+                        "🟢 Retour disponible"
+                        :
+                        "⏳ Retour prévu"
+                    }
+
+                </span>
+
+
+                <span class="return-value">
+
+                    ${
+                        returnDate
+                        ?
+                        formatDateTime(
+                            returnDate
+                        )
+                        :
+                        "—"
+                    }
+
+                </span>
+
+            </div>
+
+
+            ${
+                isActive
+                ?
+
+                    ready
+
+                    ?
+
+                    `
+
+                    <div class="location-actions">
+
+                        <button
+                            class="btn btn-primary btn-sm"
+                            onclick="showDetails(${id})"
+                        >
+                            👁️ Détails
+                        </button>
+
+
+                        <button
+                            class="btn btn-success btn-sm"
+                            onclick="returnLocation(${id})"
+                        >
+                            ↩️ Retour
+                        </button>
+
+
+                        <button
+                            class="btn btn-secondary btn-sm"
+                            onclick="maintenanceLocation(${id})"
+                        >
+                            🔧 Entretien
+                        </button>
+
+                    </div>
+
+                    `
+
+                    :
+
+                    `
+
+                    <div class="location-actions">
+
+                        <button
+                            class="btn btn-secondary btn-sm"
+                            onclick="showDetails(${id})"
+                        >
+                            👁️ Détails
+                        </button>
+
+                    </div>
+
+
+                    <div class="not-ready">
+
+                        ⏳ Les actions
+                        <strong>Retour</strong>
+                        et
+                        <strong>Entretien</strong>
+                        seront disponibles à partir de la
+                        date prévue de retour.
+
+                    </div>
+
+                    `
+
+                :
+
+                `
+
+                <div class="location-actions">
+
+                    <button
+                        class="btn btn-secondary btn-sm"
+                        onclick="showDetails(${id})"
+                    >
+                        👁️ Détails
+                    </button>
+
+                </div>
+
+                `
+
+            }
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   CLIENT NAME
+===================================================== */
+
+function getClientName(location) {
+
+    const fullName =
+        [
+            location.prenom,
+            location.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+
+
+    return (
+        fullName ||
+        location.client ||
+        location.nom_client ||
+        "Client"
+    );
+
+}
+
+
+/* =====================================================
+   VEHICLE NAME
+===================================================== */
+
+function getVehicleName(location) {
+
+    const name =
+        [
+            location.marque,
+            location.modele
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+
+
+    return (
+        name ||
+        location.vehicule ||
+        location.nom_vehicule ||
+        "Véhicule"
+    );
+
+}
+
+
+/* =====================================================
+   RETURN DATE
+===================================================== */
+
+function getReturnDate(location) {
+
+    return (
+        location.date_retour ||
+        location.date_retour_prevue ||
+        location.date_fin ||
+        location.date_fin_location ||
+        null
+    );
+
+}
+
+
+/* =====================================================
+   META ITEM
+===================================================== */
+
+function metaItem(
+    label,
+    value
+) {
+
+    return `
+
+        <div class="meta-item">
+
+            <span class="meta-label">
+
+                ${escapeHtml(
+                    label
+                )}
+
+            </span>
+
+
+            <span class="meta-value">
+
+                ${escapeHtml(
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function filterLocations() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const selectedValue =
+        document.getElementById(
+            "statusFilter"
+        ).value;
+
+
+    const selectedStatus =
+        selectedValue
+            ?
+            normalizeStatus(
+                selectedValue
+            )
+            :
+            "";
+
+
+    const filtered =
+        locations.filter(
+            location => {
+
+                const clientName =
+                    getClientName(
+                        location
+                    );
+
+
+                const vehicleName =
+                    getVehicleName(
+                        location
+                    );
+
+
+                const searchable =
+                    [
+
+                        location.id_location,
+
+                        location.id_reservation,
+
+                        clientName,
+
+                        vehicleName,
+
+                        location.statut,
+
+                        location.date_depart,
+
+                        getReturnDate(
+                            location
+                        ),
+
+                        location.kilometrage_depart,
+
+                        location.kilometrage_retour
+
+                    ]
+                    .filter(
+                        value =>
+                            value !== null &&
+                            value !== undefined &&
+                            value !== ""
+                    )
+                    .join(" ")
+                    .toLowerCase();
+
+
+                const status =
+                    normalizeStatus(
+                        location.statut
+                    );
+
+
+                return (
+
+                    searchable.includes(
+                        search
+                    )
+
+                    &&
+
+                    (
+                        !selectedStatus
+                        ||
+                        status === selectedStatus
+                    )
+
+                );
+
+            }
+        );
+
+
+    renderLocations(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   RESET FILTERS
+===================================================== */
+
+function resetFilters() {
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "statusFilter"
+    ).value = "";
+
+
+    renderLocations(
+        locations
+    );
+
+}
+
+
+/* =====================================================
+   RETURN LOCATION
+===================================================== */
+
+async function returnLocation(id) {
+
+    const location =
+        locations.find(
+            item =>
+                Number(
+                    item.id_location
+                ) === Number(id)
+        );
+
+
+    if (!location) {
+
+        showToast(
+            "Location introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const status =
+        normalizeStatus(
+            location.statut
+        );
+
+
+    if (
+        status !== "en_cours"
+    ) {
+
+        showToast(
+            "Cette location n'est plus en cours.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+
+    const returnDate =
+        getReturnDate(
+            location
+        );
+
+
+    if (
+        !isReturnTimeReached(
+            returnDate
+        )
+    ) {
+
+        showToast(
+            "Le retour n'est pas encore disponible.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+
+    const vehicleName =
+        getVehicleName(
+            location
+        );
+
+
+    const message =
+        `Confirmer le retour de ${vehicleName} ?
+
+La location sera terminée et le véhicule pourra être remis disponible si aucun entretien n'est nécessaire.`;
+
+
+    if (
+        !confirm(
+            message
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "action",
+            "retour"
+        );
+
+
+        formData.append(
+            "id_location",
+            String(id)
+        );
+
+
+        formData.append(
+            "id",
+            String(id)
+        );
+
+
+        const result =
+            await apiRequest(
+                LOCATIONS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Retour enregistré avec succès.",
+            "success"
+        );
+
+
+        closeDetails();
+
+
+        await loadLocations();
+
+
+    } catch (error) {
+
+        console.error(
+            "RETOUR:",
+            error
+        );
+
+
+        showToast(
+            error.message ||
+            "Erreur lors du retour.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   MAINTENANCE
+===================================================== */
+
+async function maintenanceLocation(id) {
+
+    const location =
+        locations.find(
+            item =>
+                Number(item.id_location) === Number(id)
+        );
+
+
+    if (!location) {
+
+        showToast(
+            "Location introuvable.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const status =
+        normalizeStatus(
+            location.statut
+        );
+
+
+    if (status !== "en_cours") {
+
+        showToast(
+            "Cette location n'est plus en cours.",
+            "warning"
+        );
+
+        return;
+    }
+
+
+    const returnDate =
+        getReturnDate(location);
+
+
+    if (!isReturnTimeReached(returnDate)) {
+
+        showToast(
+            "L'entretien ne peut être enregistré qu'après la date prévue de retour.",
+            "warning"
+        );
+
+        return;
+    }
+
+
+    const vehicleName =
+        getVehicleName(location);
+
+
+    const confirmed =
+        confirm(
+            `Le véhicule ${vehicleName} va être envoyé en entretien.
+
+Le statut du véhicule sera changé en "Entretien".
+
+Voulez-vous continuer ?`
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "action",
+            "entretien"
+        );
+
+
+        formData.append(
+            "id_location",
+            String(id)
+        );
+
+
+        formData.append(
+            "id",
+            String(id)
+        );
+
+
+        /*
+         * Envoi vers API
+         */
+        const result =
+            await apiRequest(
+                LOCATIONS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        console.log(
+            "ENTRETIEN SUCCESS:",
+            result
+        );
+
+
+        /*
+         * Message
+         */
+        showToast(
+            "Véhicule envoyé en entretien.",
+            "success"
+        );
+
+
+        /*
+         * Attendre un petit peu
+         * puis ouvrir la page Entretiens
+         */
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "entretiens.html";
+
+            },
+            700
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "ENTRETIEN:",
+            error
+        );
+
+
+        showToast(
+            error.message ||
+            "Erreur lors de l'envoi en entretien.",
+            "error"
+        );
+
+    }
+}
+
+/* =====================================================
+   SHOW DETAILS
+===================================================== */
+
+function showDetails(id) {
+
+    const location =
+        locations.find(
+            item =>
+                Number(
+                    item.id_location
+                ) === Number(id)
+        );
+
+
+    if (!location) {
+
+        showToast(
+            "Location introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const clientName =
+        getClientName(
+            location
+        );
+
+
+    const vehicleName =
+        getVehicleName(
+            location
+        );
+
+
+    const status =
+        normalizeStatus(
+            location.statut
+        );
+
+
+    const returnDate =
+        getReturnDate(
+            location
+        );
+
+
+    const ready =
+        isReturnTimeReached(
+            returnDate
+        );
+
+
+    document.getElementById(
+        "detailsContent"
+    ).innerHTML = `
+
+        <h2 class="detail-title">
+
+            Location #
+
+            ${escapeHtml(
+                location.id_location
+            )}
+
+        </h2>
+
+
+        <div class="detail-subtitle">
+
+            ${escapeHtml(
+                vehicleName
+            )}
+
+            —
+
+            ${escapeHtml(
+                clientName
+            )}
+
+        </div>
+
+
+        <div class="detail-grid">
+
+            ${detailItem(
+                "Client",
+                clientName
+            )}
+
+
+            ${detailItem(
+                "Véhicule",
+                vehicleName
+            )}
+
+
+            ${detailItem(
+                "Date de départ",
+                formatDateTime(
+                    location.date_depart
+                )
+            )}
+
+
+            ${detailItem(
+                "Retour prévu",
+                formatDateTime(
+                    returnDate
+                )
+            )}
+
+
+            ${detailItem(
+                "Kilométrage départ",
+                location.kilometrage_depart !== null &&
+                location.kilometrage_depart !== undefined &&
+                location.kilometrage_depart !== ""
+                    ?
+                    formatNumber(
+                        location.kilometrage_depart
+                    ) + " km"
+                    :
+                    "—"
+            )}
+
+
+            ${detailItem(
+                "Kilométrage retour",
+                location.kilometrage_retour !== null &&
+                location.kilometrage_retour !== undefined &&
+                location.kilometrage_retour !== ""
+                    ?
+                    formatNumber(
+                        location.kilometrage_retour
+                    ) + " km"
+                    :
+                    "—"
+            )}
+
+
+            ${detailItem(
+                "Statut",
+                formatStatus(
+                    location.statut
+                )
+            )}
+
+
+            ${detailItem(
+                "ID réservation",
+                location.id_reservation
+            )}
+
+
+            ${detailItem(
+                "ID véhicule",
+                location.id_vehicule
+            )}
+
+
+            ${detailItem(
+                "ID client",
+                location.id_client
+            )}
+
+
+            ${detailItem(
+                "Date retour réel",
+                formatDateTime(
+                    location.date_retour_reel ||
+                    location.date_retour_effective
+                )
+            )}
+
+
+            ${detailItem(
+                "Notes",
+                location.notes ||
+                "Aucune note",
+                true
+            )}
+
+        </div>
+
+
+        ${
+            status === "en_cours"
+            ?
+
+            `
+
+            <div class="action-warning">
+
+                <div class="action-warning-title">
+
+                    ${
+                        ready
+                        ?
+                        "🟢 Actions de retour disponibles"
+                        :
+                        "⏳ Actions verrouillées"
+                    }
+
+                </div>
+
+
+                <div class="action-warning-text">
+
+                    ${
+                        ready
+
+                        ?
+
+                        `
+                        La date prévue de retour est atteinte.
+
+                        Vous pouvez maintenant enregistrer
+                        le retour normal ou envoyer le véhicule
+                        en entretien.
+                        `
+
+                        :
+
+                        `
+                        Le retour et l'entretien seront disponibles
+                        à partir du
+
+                        <strong>
+                            ${escapeHtml(
+                                formatDateTime(
+                                    returnDate
+                                )
+                            )}
+                        </strong>.
+                        `
+
+                    }
+
+                </div>
+
+
+                ${
+                    ready
+
+                    ?
+
+                    `
+
+                    <div class="action-warning-buttons">
+
+                        <button
+                            class="btn btn-success"
+                            onclick="returnLocation(${Number(
+                                location.id_location
+                            )})"
+                        >
+                            ↩️ Retour
+                        </button>
+
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="maintenanceLocation(${Number(
+                                location.id_location
+                            )})"
+                        >
+                            🔧 Entretien
+                        </button>
+
+                    </div>
+
+                    `
+
+                    :
+
+                    ""
+
+                }
+
+            </div>
+
+            `
+
+            :
+
+            ""
+
+        }
+
+    `;
+
+
+    detailsModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   DETAIL ITEM
+===================================================== */
+
+function detailItem(
+    label,
+    value,
+    full = false
+) {
+
+    return `
+
+        <div class="
+            detail-item
+            ${full ? "full" : ""}
+        ">
+
+            <span class="detail-label">
+
+                ${escapeHtml(
+                    label
+                )}
+
+            </span>
+
+
+            <span class="detail-value">
+
+                ${escapeHtml(
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   RETURN TIME CHECK
+===================================================== */
+
+function isReturnTimeReached(
+    returnDate
+) {
+
+    if (!returnDate) {
+
+        return false;
+
+    }
+
+
+    const parsed =
+        parseServerDate(
+            returnDate
+        );
+
+
+    if (!parsed) {
+
+        return false;
+
+    }
+
+
+    const now =
+        new Date();
+
+
+    return now.getTime()
+        >= parsed.getTime();
+
+}
+
+
+/* =====================================================
+   PARSE SERVER DATE
+===================================================== */
+
+function parseServerDate(
+    value
+) {
+
+    if (!value) {
+
+        return null;
+
+    }
+
+
+    let stringValue =
+        String(value)
+            .trim();
+
+
+    /*
+     * IMPORTANT:
+     *
+     * MySQL peut retourner:
+     *
+     * 2026-08-19
+     *
+     * Pour une date de retour,
+     * cette date est considérée disponible
+     * dès 00:00:00.
+     */
+
+    if (
+        /^\d{4}-\d{2}-\d{2}$/
+            .test(stringValue)
+    ) {
+
+        stringValue +=
+            " 00:00:00";
+
+    }
+
+
+    /*
+     * MySQL datetime:
+     *
+     * 2026-08-19 08:40:35
+     */
+
+    const match =
+        stringValue.match(
+            /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/
+        );
+
+
+    if (!match) {
+
+        const fallback =
+            new Date(
+                stringValue
+                    .replace(
+                        " ",
+                        "T"
+                    )
+            );
+
+
+        return isNaN(
+            fallback.getTime()
+        )
+            ? null
+            : fallback;
+
+    }
+
+
+    return new Date(
+        Number(match[1]),
+        Number(match[2]) - 1,
+        Number(match[3]),
+        Number(match[4]),
+        Number(match[5]),
+        Number(match[6] || 0)
+    );
+
+}
+
+
+/* =====================================================
+   NORMALIZE STATUS
+===================================================== */
+
+function normalizeStatus(
+    status
+) {
+
+    if (!status) {
+
+        return "";
+
+    }
+
+
+    return String(status)
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .replace(
+            /\s+/g,
+            "_"
+        );
+
+}
+
+
+/* =====================================================
+   FORMAT STATUS
+===================================================== */
+
+function formatStatus(
+    status
+) {
+
+    const value =
+        normalizeStatus(
+            status
+        );
+
+
+    const map = {
+
+        en_cours:
+            "En cours",
+
+        terminee:
+            "Terminée",
+
+        entretien:
+            "En entretien",
+
+        en_entretien:
+            "En entretien",
+
+        annulee:
+            "Annulée",
+
+        annule:
+            "Annulée"
+
+    };
+
+
+    return (
+        map[value]
+        ||
+        status
+        ||
+        "—"
+    );
+
+}
+
+
+/* =====================================================
+   STATUS CLASS
+===================================================== */
+
+function getStatusClass(
+    status
+) {
+
+    const value =
+        normalizeStatus(
+            status
+        );
+
+
+    if (
+        value === "en_cours"
+    ) {
+
+        return "status-en-cours";
+
+    }
+
+
+    if (
+        value === "terminee"
+    ) {
+
+        return "status-terminee";
+
+    }
+
+
+    if (
+        value === "entretien" ||
+        value === "en_entretien"
+    ) {
+
+        return "status-entretien";
+
+    }
+
+
+    if (
+        value === "annulee" ||
+        value === "annule"
+    ) {
+
+        return "status-annulee";
+
+    }
+
+
+    return "status-autre";
+
+}
+
+
+/* =====================================================
+   FORMAT DATE
+===================================================== */
+
+function formatDate(
+    date
+) {
+
+    if (!date) {
+
+        return "—";
+
+    }
+
+
+    const value =
+        String(date);
+
+
+    const parts =
+        value.split("-");
+
+
+    if (
+        parts.length >= 3
+    ) {
+
+        return (
+            parts[2].substring(0, 2)
+            +
+            "/"
+            +
+            parts[1]
+            +
+            "/"
+            +
+            parts[0]
+        );
+
+    }
+
+
+    return value;
+
+}
+
+
+/* =====================================================
+   FORMAT DATETIME
+===================================================== */
+
+function formatDateTime(
+    date
+) {
+
+    if (!date) {
+
+        return "—";
+
+    }
+
+
+    const value =
+        String(date);
+
+
+    const parts =
+        value.split(" ");
+
+
+    if (
+        parts.length >= 2
+    ) {
+
+        return (
+            formatDate(
+                parts[0]
+            )
+            +
+            " "
+            +
+            parts[1].substring(
+                0,
+                5
+            )
+        );
+
+    }
+
+
+    return formatDate(
+        value
+    );
+
+}
+
+
+/* =====================================================
+   FORMAT NUMBER
+===================================================== */
+
+function formatNumber(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+
+        return "—";
+
+    }
+
+
+    const number =
+        Number(value);
+
+
+    if (
+        isNaN(number)
+    ) {
+
+        return String(value);
+
+    }
+
+
+    return number.toLocaleString(
+        "fr-FR"
+    );
+
+}
+
+
+/* =====================================================
+   FORMAT MONEY
+===================================================== */
+
+function formatMoney(
+    value
+) {
+
+    const number =
+        Number(
+            value || 0
+        );
+
+
+    return number.toLocaleString(
+        "fr-FR",
+        {
+            minimumFractionDigits:
+                2,
+
+            maximumFractionDigits:
+                2
+        }
+    )
+    +
+    " DH";
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   CLOSE DETAILS
+===================================================== */
+
+function closeDetails() {
+
+    detailsModal.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        +
+        type
+        +
+        " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE +
+            "/auth/logout.php",
+            {
+                method: "POST",
+
+                credentials:
+                    "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =====================================================
+   LOAD USER
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                API_BASE +
+                "/auth/check_session.php"
+            );
+
+
+        const user =
+            result.data;
+
+
+        if (!user) {
+
+            return;
+
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role === "ADMIN"
+                ?
+                "Administrateur"
+                :
+                (
+                    user.role ||
+                    "Utilisateur"
+                );
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+    } catch (error) {
+
+        console.warn(
+            "SESSION:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(
+    name
+) {
+
+    if (!name) {
+
+        return "AD";
+
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   OUTSIDE CLICK
+===================================================== */
+
+detailsModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            detailsModal
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ESCAPE KEY
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   AUTO REFRESH
+===================================================== */
+
+setInterval(
+    function() {
+
+        if (
+            locations.length
+        ) {
+
+            filterLocations();
+
+        }
+
+    },
+    30000
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadLocations();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

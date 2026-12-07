@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Dashboard Admin - Location Voitures
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="admin-dashboard.css"
+    >
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-content">
+
+        <div>
+
+            <h1>Dashboard Admin</h1>
+
+            <p>Gestion de votre agence de location</p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <a href="admin-reservations.html" class="btn-nav">
+                📅 Réservations
+            </a>
+
+            <a href="clients.html" class="btn-nav">
+                👥 Clients
+            </a>
+
+            <a href="vehicules.html" class="btn-nav">
+                🚗 Véhicules
+            </a>
+
+            <button class="btn-refresh" onclick="chargerDashboard()">
+                🔄 Actualiser
+            </button>
+
+            <button class="btn-logout" onclick="logout()">
+                🚪 Déconnexion
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <div class="header-content">
+
+        <div>
+
+            <h1>
+                Dashboard Admin
+            </h1>
+
+            <p>
+                Gestion de votre agence de location
+            </p>
+
+        </div>
+
+        <button
+            class="btn-refresh"
+            onclick="chargerDashboard()"
+        >
+            🔄 Actualiser
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <!-- ============================= -->
+    <!-- STATISTIQUES PRINCIPALES -->
+    <!-- ============================= -->
+
+    <section class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🚗
+            </div>
+
+            <div>
+
+                <h3>
+                    Véhicules
+                </h3>
+
+                <strong id="totalVehicules">
+                    0
+                </strong>
+
+                <p>
+                    <span id="vehiculesDisponibles">
+                        0
+                    </span>
+                    disponibles
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👥
+            </div>
+
+            <div>
+
+                <h3>
+                    Clients
+                </h3>
+
+                <strong id="totalClients">
+                    0
+                </strong>
+
+                <p>
+                    clients inscrits
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <div>
+
+                <h3>
+                    Réservations
+                </h3>
+
+                <strong id="totalReservations">
+                    0
+                </strong>
+
+                <p>
+                    <span id="reservationsAttente">
+                        0
+                    </span>
+                    en attente
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                💰
+            </div>
+
+            <div>
+
+                <h3>
+                    Revenus estimés
+                </h3>
+
+                <strong id="montantTotal">
+                    0 €
+                </strong>
+
+                <p>
+                    réservations confirmées
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- DEUXIÈME LIGNE -->
+    <!-- ============================= -->
+
+    <section class="mini-stats">
+
+
+        <div class="mini-card">
+
+            <span>
+                🚘 Véhicules loués
+            </span>
+
+            <strong id="vehiculesLouees">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>
+                ✅ Réservations confirmées
+            </span>
+
+            <strong id="reservationsConfirmees">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>
+                ❌ Réservations refusées
+            </span>
+
+            <strong id="reservationsRefusees">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>
+                🔧 Dégâts
+            </span>
+
+            <strong id="totalDegats">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="mini-card">
+
+            <span>
+                💳 Paiements
+            </span>
+
+            <strong id="totalPaiements">
+                0 €
+            </strong>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- CONTENU -->
+    <!-- ============================= -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- Réservations récentes -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    📅 Dernières réservations
+                </h2>
+
+                <a
+                    href="admin-reservations.html"
+                >
+                    Voir tout
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Client
+                            </th>
+
+                            <th>
+                                Voiture
+                            </th>
+
+                            <th>
+                                Dates
+                            </th>
+
+                            <th>
+                                Statut
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="recentReservations"
+                    >
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="loading"
+                            >
+                                Chargement...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- Statistiques -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    📊 Statistiques
+                </h2>
+
+            </div>
+
+
+            <div class="chart-section">
+
+                <h3>
+                    Réservations
+                </h3>
+
+                <div
+                    id="reservationStats"
+                    class="bars"
+                ></div>
+
+            </div>
+
+
+            <div class="chart-section">
+
+                <h3>
+                    Véhicules
+                </h3>
+
+                <div
+                    id="vehicleStats"
+                    class="bars"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<script src="admin-dashboard.js"></script>
+
+</body>
+
+</html>

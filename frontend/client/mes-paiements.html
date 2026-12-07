@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mes paiements | GESTCAR</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/variables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/layout.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/buttons.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/tables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/responsive.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background: #f6f8fc;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* =====================================================
+           LAYOUT
+        ====================================================== */
+
+        .dashboard-wrapper {
+            min-height: 100vh;
+            background: #f6f8fc;
+        }
+
+        /* =====================================================
+           SIDEBAR
+        ====================================================== */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            width: 250px;
+
+            display: flex;
+            flex-direction: column;
+
+            background: #111827;
+            color: #fff;
+
+            z-index: 1000;
+
+            transition: transform .25s ease;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+            background: #2563eb;
+
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand-text h2 {
+            margin: 0;
+
+            color: #fff;
+
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           NAVIGATION
+        ====================================================== */
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 12px;
+            overflow-y: auto;
+        }
+
+        .nav-title {
+            padding: 6px 12px 10px;
+
+            color: #6b7280;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            padding: 11px 13px;
+
+            margin-bottom: 4px;
+
+            border-radius: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+            font-weight: 500;
+
+            transition:
+                background .2s ease,
+                color .2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,.06);
+            color: #fff;
+        }
+
+        .nav-link.active {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+        }
+
+        /* =====================================================
+           SIDEBAR FOOTER
+        ====================================================== */
+
+        .sidebar-footer {
+            padding: 15px;
+
+            border-top:
+                1px solid rgba(255,255,255,.07);
+        }
+
+        .logout-btn {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 10px 12px;
+
+            border: 1px solid rgba(239,68,68,.18);
+
+            border-radius: 8px;
+
+            background: rgba(239,68,68,.08);
+
+            color: #fca5a5;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #fff;
+        }
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .main-content {
+            min-height: 100vh;
+            margin-left: 250px;
+        }
+
+        /* =====================================================
+           TOPBAR
+        ====================================================== */
+
+        .topbar {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            background: #fff;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 900;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-btn {
+            display: none;
+
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            background: #fff;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .page-title {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .page-subtitle {
+            margin: 3px 0 0;
+
+            color: #6b7280;
+
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           USER
+        ====================================================== */
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #111827;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .user-role {
+            margin-top: 2px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            border: 1px solid #dbeafe;
+
+            color: #2563eb;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           CONTENT
+        ====================================================== */
+
+        .content {
+            padding: 28px 30px 40px;
+        }
+
+        /* =====================================================
+           WELCOME
+        ====================================================== */
+
+        .welcome-card {
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 22px;
+
+            padding: 26px 28px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb 0%,
+                    #1d4ed8 100%
+                );
+
+            color: #fff;
+
+            box-shadow:
+                0 8px 25px rgba(37,99,235,.14);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-label {
+            display: inline-block;
+
+            margin-bottom: 8px;
+
+            color: rgba(255,255,255,.78);
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+
+        .welcome-card h1 {
+            margin: 0 0 7px;
+
+            font-size: 25px;
+            font-weight: 750;
+        }
+
+        .welcome-card p {
+            max-width: 700px;
+
+            margin: 0;
+
+            color: rgba(255,255,255,.86);
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* =====================================================
+           ERROR
+        ====================================================== */
+
+        #paymentsError {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px 15px;
+
+            border: 1px solid #fecaca;
+
+            border-radius: 9px;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           STATS
+        ====================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 18px;
+
+            background: #fff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            font-size: 20px;
+        }
+
+        .stat-blue {
+            background: #eff6ff;
+        }
+
+        .stat-green {
+            background: #dcfce7;
+        }
+
+        .stat-orange {
+            background: #fff7ed;
+        }
+
+        .stat-purple {
+            background: #f5f3ff;
+        }
+
+        .stat-label {
+            margin-bottom: 4px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .stat-value {
+            color: #111827;
+
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           TOOLBAR
+        ====================================================== */
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 14px;
+
+            margin-bottom: 18px;
+
+            padding: 14px;
+
+            background: #fff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 360px;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 11px 14px 11px 39px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            color: #111827;
+
+            font-size: 12px;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37,99,235,.08);
+        }
+
+        .search-icon {
+            position: absolute;
+
+            left: 13px;
+            top: 9px;
+
+            font-size: 15px;
+        }
+
+        .status-filter {
+            min-width: 180px;
+
+            padding: 10px 12px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 9px;
+
+            background: #fff;
+
+            color: #374151;
+
+            outline: none;
+
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           PAYMENTS
+        ====================================================== */
+
+        .payments-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        /* =====================================================
+           PAYMENT CARD
+        ====================================================== */
+
+        .payment-card {
+            overflow: hidden;
+
+            background: #fff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(15,23,42,.025);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 22px rgba(15,23,42,.07);
+        }
+
+        /* =====================================================
+           PAYMENT HEADER
+        ====================================================== */
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 17px 19px;
+
+            border-bottom:
+                1px solid #eef0f3;
+        }
+
+        .payment-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-icon {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            font-size: 20px;
+        }
+
+        .payment-title h2 {
+            margin: 0 0 3px;
+
+            color: #111827;
+
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        .payment-reference {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .status-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-neutral {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* =====================================================
+           PAYMENT BODY
+        ====================================================== */
+
+        .payment-body {
+            padding: 18px 19px;
+        }
+
+        .amount-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .amount-label {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .amount-value {
+            color: #111827;
+
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .details-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 10px;
+        }
+
+        .detail-item {
+            padding: 11px;
+
+            border: 1px solid #eef0f3;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+        }
+
+        .detail-label {
+            margin-bottom: 4px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+            font-weight: 700;
+
+            letter-spacing: .4px;
+        }
+
+        .detail-value {
+            color: #374151;
+
+            font-size: 11px;
+            font-weight: 650;
+
+            word-break: break-word;
+        }
+
+        /* =====================================================
+           VEHICLE
+        ====================================================== */
+
+        .vehicle-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-top: 15px;
+            padding-top: 15px;
+
+            border-top:
+                1px solid #eef0f3;
+        }
+
+        .vehicle-info {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            min-width: 0;
+        }
+
+        .vehicle-icon {
+            width: 42px;
+            height: 42px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #dbeafe
+                );
+
+            font-size: 20px;
+        }
+
+        .vehicle-name {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .vehicle-registration {
+            margin-top: 3px;
+
+            color: #64748b;
+
+            font-size: 10px;
+        }
+
+        /* =====================================================
+           ACTION
+        ====================================================== */
+
+        .details-btn {
+            flex-shrink: 0;
+
+            padding: 8px 11px;
+
+            border: 1px solid #dbeafe;
+
+            border-radius: 8px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .details-btn:hover {
+            background: #dbeafe;
+        }
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+            grid-column: 1 / -1;
+
+            padding: 55px 20px;
+
+            background: #fff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            color: #94a3b8;
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            margin-bottom: 10px;
+            font-size: 35px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 6px;
+
+            color: #374151;
+
+            font-size: 16px;
+        }
+
+        .empty-state p {
+            margin: 0;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           LOADING
+        ====================================================== */
+
+        .loading-state {
+            grid-column: 1 / -1;
+
+            padding: 50px 20px;
+
+            background: #fff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .spinner {
+            width: 35px;
+            height: 35px;
+
+            margin: 0 auto 12px;
+
+            border: 4px solid #dbeafe;
+
+            border-top-color: #2563eb;
+
+            border-radius: 50%;
+
+            animation:
+                spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(15,23,42,.55);
+
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 520px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            padding: 24px;
+
+            border-radius: 15px;
+
+            background: #fff;
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,.20);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 19px;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .modal-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 12px 0;
+
+            border-bottom:
+                1px solid #eef0f3;
+
+            font-size: 12px;
+        }
+
+        .modal-row span {
+            color: #64748b;
+        }
+
+        .modal-row strong {
+            color: #111827;
+            text-align: right;
+        }
+
+        /* =====================================================
+           SIDEBAR OVERLAY
+        ====================================================== */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(15,23,42,.45);
+
+            z-index: 999;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1100px) {
+
+            .payments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                transform:
+                    translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform:
+                    translateX(0);
+            }
+
+            .sidebar.open + .sidebar-overlay {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: 65px;
+                padding: 0 16px;
+            }
+
+            .menu-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .page-subtitle {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .content {
+                padding:
+                    18px 15px 30px;
+            }
+
+            .welcome-card {
+                padding: 21px;
+            }
+
+            .welcome-card h1 {
+                font-size: 21px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .status-filter {
+                width: 100%;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-header {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .vehicle-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .details-btn {
+                width: 100%;
+            }
+
+            .modal-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .modal-row strong {
+                text-align: left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    🚗
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>GESTCAR</h2>
+
+                    <span>Espace Client</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-title">
+                Navigation
+            </div>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <span class="nav-icon">🏠</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="vehicules.html"
+               class="nav-link">
+
+                <span class="nav-icon">🚗</span>
+
+                <span>Véhicules</span>
+
+            </a>
+
+
+            <a href="reservation.html"
+               class="nav-link">
+
+                <span class="nav-icon">📅</span>
+
+                <span>Nouvelle réservation</span>
+
+            </a>
+
+
+            <a href="mes-reservations.html"
+               class="nav-link">
+
+                <span class="nav-icon">📋</span>
+
+                <span>Mes réservations</span>
+
+            </a>
+
+
+            <a href="mes-locations.html"
+               class="nav-link">
+
+                <span class="nav-icon">🚘</span>
+
+                <span>Mes locations</span>
+
+            </a>
+
+
+            <a href="mes-paiements.html"
+               class="nav-link active">
+
+                <span class="nav-icon">💳</span>
+
+                <span>Mes paiements</span>
+
+            </a>
+
+
+            <a href="profil.html"
+               class="nav-link">
+
+                <span class="nav-icon">👤</span>
+
+                <span>Mon profil</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <button
+                type="button"
+                class="logout-btn"
+                onclick="logout()">
+
+                <span>🚪</span>
+
+                <span>Déconnexion</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <div
+        class="sidebar-overlay"
+        onclick="toggleSidebar()">
+    </div>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-btn"
+                    onclick="toggleSidebar()">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <h1 class="page-title">
+                        Mes paiements
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Consultez et suivez vos paiements
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="user-box">
+
+                <div class="user-info">
+
+                    <div
+                        id="userName"
+                        class="user-name">
+
+                        Client
+
+                    </div>
+
+                    <div class="user-role">
+                        Client
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="avatar"
+                    class="avatar">
+
+                    CL
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section class="content">
+
+
+            <div class="welcome-card">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">
+                        Espace client
+                    </span>
+
+                    <h1>
+                        Mes paiements 💳
+                    </h1>
+
+                    <p>
+                        Retrouvez ici l'historique de vos paiements,
+                        les montants, les références et les informations
+                        liées à vos locations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div id="paymentsError"></div>
+
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-blue">
+                        💳
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Total paiements
+                        </div>
+
+                        <div
+                            id="totalPayments"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-green">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Total payé
+                        </div>
+
+                        <div
+                            id="totalPaid"
+                            class="stat-value">
+
+                            0.00 DH
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-purple">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Paiements réussis
+                        </div>
+
+                        <div
+                            id="successfulPayments"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-orange">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            En attente
+                        </div>
+
+                        <div
+                            id="pendingPayments"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        🔎
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Rechercher une référence, voiture..."
+                    >
+
+                </div>
+
+
+                <select
+                    id="statusFilter"
+                    class="status-filter">
+
+                    <option value="all">
+                        Tous les statuts
+                    </option>
+
+                    <option value="success">
+                        Payé
+                    </option>
+
+                    <option value="pending">
+                        En attente
+                    </option>
+
+                    <option value="danger">
+                        Échoué
+                    </option>
+
+                    <option value="neutral">
+                        Autre
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PAYMENTS -->
+
+            <div
+                id="paymentsContainer"
+                class="payments-grid">
+
+                <div class="loading-state">
+
+                    <div class="spinner"></div>
+
+                    Chargement de vos paiements...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL
+====================================================== -->
+
+<div
+    class="modal"
+    id="paymentModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Détails du paiement
+            </h2>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SCRIPTS
+====================================================== -->
+
+<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/auth.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       API
+    ====================================================== */
+
+    const PAYMENTS_API =
+        "../../backend/api/paiements/my_paiement.php";
+
+
+    let payments = [];
+
+
+    /* =====================================================
+       SIDEBAR
+    ====================================================== */
+
+    function toggleSidebar() {
+
+        const sidebar =
+            document.querySelector(".sidebar");
+
+        if (sidebar) {
+
+            sidebar.classList.toggle("open");
+
+        }
+
+    }
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    function logout() {
+
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
+
+        sessionStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+
+        window.location.href =
+            "../auth/login.html";
+
+    }
+
+
+    /* =====================================================
+       USER INFO
+    ====================================================== */
+
+    function loadUserInfo() {
+
+        let user = null;
+
+
+        try {
+
+            const storedUser =
+                localStorage.getItem("user");
+
+            if (storedUser) {
+
+                user =
+                    JSON.parse(storedUser);
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Erreur localStorage:",
+                error
+            );
+
+        }
+
+
+        if (!user) {
+
+            try {
+
+                const storedUser =
+                    sessionStorage.getItem("user");
+
+                if (storedUser) {
+
+                    user =
+                        JSON.parse(storedUser);
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Erreur sessionStorage:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        const name =
+            fullName ||
+            user.name ||
+            user.nom ||
+            "Client";
+
+
+        const userName =
+            document.getElementById(
+                "userName"
+            );
+
+
+        const avatar =
+            document.getElementById(
+                "avatar"
+            );
+
+
+        if (userName) {
+
+            userName.textContent =
+                name;
+
+        }
+
+
+        if (avatar) {
+
+            const initials =
+                name
+                    .split(" ")
+                    .filter(Boolean)
+                    .map(
+                        function(part) {
+
+                            return part
+                                .charAt(0);
+
+                        }
+                    )
+                    .join("")
+                    .substring(0, 2)
+                    .toUpperCase();
+
+
+            avatar.textContent =
+                initials || "CL";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       FORMAT MONEY
+    ====================================================== */
+
+    function formatMoney(value) {
+
+        const number =
+            parseFloat(value || 0);
+
+
+        return number.toLocaleString(
+            "fr-FR",
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        ) + " DH";
+
+    }
+
+
+    /* =====================================================
+       FORMAT DATE
+    ====================================================== */
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "-";
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            isNaN(
+                date.getTime()
+            )
+        ) {
+
+            return value;
+
+        }
+
+
+        return date.toLocaleDateString(
+            "fr-FR",
+            {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       NORMALIZE STATUS
+    ====================================================== */
+
+    function normalizeStatus(status) {
+
+        const value =
+            String(status || "")
+                .toLowerCase()
+                .trim();
+
+
+        if (
+            value.includes("pay") ||
+            value.includes("success") ||
+            value.includes("réussi") ||
+            value.includes("reussi") ||
+            value.includes("valid") ||
+            value === "effectué" ||
+            value === "effectue"
+        ) {
+
+            return "success";
+
+        }
+
+
+        if (
+            value.includes("attente") ||
+            value.includes("pending") ||
+            value.includes("cours")
+        ) {
+
+            return "pending";
+
+        }
+
+
+        if (
+            value.includes("échou") ||
+            value.includes("echou") ||
+            value.includes("failed") ||
+            value.includes("refus") ||
+            value.includes("annul")
+        ) {
+
+            return "danger";
+
+        }
+
+
+        return "neutral";
+
+    }
+
+
+    /* =====================================================
+       STATUS LABEL
+    ====================================================== */
+
+    function getStatusLabel(
+        normalized,
+        original
+    ) {
+
+        if (
+            normalized === "success"
+        ) {
+
+            return "Payé";
+
+        }
+
+
+        if (
+            normalized === "pending"
+        ) {
+
+            return "En attente";
+
+        }
+
+
+        if (
+            normalized === "danger"
+        ) {
+
+            return "Échoué";
+
+        }
+
+
+        return original ||
+            "Inconnu";
+
+    }
+
+
+    /* =====================================================
+       LOAD PAYMENTS
+    ====================================================== */
+
+    async function loadPayments() {
+
+        const container =
+            document.getElementById(
+                "paymentsContainer"
+            );
+
+
+        const error =
+            document.getElementById(
+                "paymentsError"
+            );
+
+
+        if (!container) {
+
+            console.error(
+                "paymentsContainer introuvable"
+            );
+
+            return;
+
+        }
+
+
+        if (error) {
+
+            error.style.display =
+                "none";
+
+            error.textContent =
+                "";
+
+        }
+
+
+        container.innerHTML = `
+
+            <div class="loading-state">
+
+                <div class="spinner"></div>
+
+                Chargement de vos paiements...
+
+            </div>
+
+        `;
+
+
+        try {
+
+            console.log(
+                "GET PAYMENTS:",
+                PAYMENTS_API
+            );
+
+
+            const response =
+                await fetch(
+                    PAYMENTS_API,
+                    {
+                        method: "GET",
+
+                        credentials: "include",
+
+                        headers: {
+                            "Accept":
+                                "application/json"
+                        }
+                    }
+                );
+
+
+            const text =
+                await response.text();
+
+
+            console.log(
+                "HTTP STATUS:",
+                response.status
+            );
+
+
+            console.log(
+                "Réponse my_paiement.php:",
+                text
+            );
+
+
+            let result;
+
+
+            try {
+
+                result =
+                    JSON.parse(text);
+
+            } catch (jsonError) {
+
+                console.error(
+                    "Réponse API non JSON:",
+                    text
+                );
+
+
+                throw new Error(
+                    "L'API des paiements ne retourne pas un JSON valide."
+                );
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    `Erreur HTTP ${response.status}`
+                );
+
+            }
+
+
+            if (!result.success) {
+
+                throw new Error(
+                    result.message ||
+                    "Impossible de récupérer vos paiements."
+                );
+
+            }
+
+
+            payments =
+                Array.isArray(result.data)
+                    ? result.data
+                    : [];
+
+
+            console.log(
+                "Paiements récupérés:",
+                payments
+            );
+
+
+            updateStats();
+
+            renderPayments();
+
+
+        } catch (err) {
+
+            console.error(
+                "Erreur paiements:",
+                err
+            );
+
+
+            if (error) {
+
+                error.textContent =
+                    "⚠️ " + err.message;
+
+                error.style.display =
+                    "block";
+
+            }
+
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ⚠️
+                    </div>
+
+                    <h3>
+                        Impossible de charger vos paiements
+                    </h3>
+
+                    <p>
+                        Vérifiez la connexion avec le serveur.
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       UPDATE STATS
+    ====================================================== */
+
+    function updateStats() {
+
+        const total =
+            payments.length;
+
+
+        let totalPaid = 0;
+
+        let successful = 0;
+
+        let pending = 0;
+
+
+        payments.forEach(
+            function(payment) {
+
+                const status =
+                    normalizeStatus(
+                        payment.statut
+                    );
+
+
+                const amount =
+                    parseFloat(
+                        payment.montant || 0
+                    );
+
+
+                if (
+                    status === "success"
+                ) {
+
+                    totalPaid += amount;
+
+                    successful++;
+
+                }
+
+
+                if (
+                    status === "pending"
+                ) {
+
+                    pending++;
+
+                }
+
+            }
+        );
+
+
+        const totalPayments =
+            document.getElementById(
+                "totalPayments"
+            );
+
+
+        const totalPaidElement =
+            document.getElementById(
+                "totalPaid"
+            );
+
+
+        const successfulElement =
+            document.getElementById(
+                "successfulPayments"
+            );
+
+
+        const pendingElement =
+            document.getElementById(
+                "pendingPayments"
+            );
+
+
+        if (totalPayments) {
+
+            totalPayments.textContent =
+                total;
+
+        }
+
+
+        if (totalPaidElement) {
+
+            totalPaidElement.textContent =
+                formatMoney(totalPaid);
+
+        }
+
+
+        if (successfulElement) {
+
+            successfulElement.textContent =
+                successful;
+
+        }
+
+
+        if (pendingElement) {
+
+            pendingElement.textContent =
+                pending;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       RENDER PAYMENTS
+    ====================================================== */
+
+    function renderPayments() {
+
+        const container =
+            document.getElementById(
+                "paymentsContainer"
+            );
+
+
+        const searchInput =
+            document.getElementById(
+                "searchInput"
+            );
+
+
+        const statusFilter =
+            document.getElementById(
+                "statusFilter"
+            );
+
+
+        const search =
+            searchInput
+                ? searchInput.value
+                    .toLowerCase()
+                    .trim()
+                : "";
+
+
+        const filter =
+            statusFilter
+                ? statusFilter.value
+                : "all";
+
+
+        const filtered =
+            payments.filter(
+                function(payment) {
+
+                    const reference =
+                        String(
+                            payment.reference || ""
+                        )
+                        .toLowerCase();
+
+
+                    const marque =
+                        String(
+                            payment.marque || ""
+                        )
+                        .toLowerCase();
+
+
+                    const modele =
+                        String(
+                            payment.modele || ""
+                        )
+                        .toLowerCase();
+
+
+                    const immatriculation =
+                        String(
+                            payment.immatriculation || ""
+                        )
+                        .toLowerCase();
+
+
+                    const matchesSearch =
+                        !search ||
+                        reference.includes(search) ||
+                        marque.includes(search) ||
+                        modele.includes(search) ||
+                        immatriculation.includes(search);
+
+
+                    const status =
+                        normalizeStatus(
+                            payment.statut
+                        );
+
+
+                    const matchesFilter =
+                        filter === "all" ||
+                        status === filter;
+
+
+                    return (
+                        matchesSearch &&
+                        matchesFilter
+                    );
+
+                }
+            );
+
+
+        if (
+            filtered.length === 0
+        ) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        💳
+                    </div>
+
+                    <h3>
+                        Aucun paiement trouvé
+                    </h3>
+
+                    <p>
+                        Vous n'avez aucun paiement correspondant à votre recherche.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML =
+            filtered
+                .map(
+                    function(payment) {
+
+                        return createPaymentCard(
+                            payment
+                        );
+
+                    }
+                )
+                .join("");
+
+    }
+
+
+    /* =====================================================
+       CREATE PAYMENT CARD
+    ====================================================== */
+
+    function createPaymentCard(payment) {
+
+        const status =
+            normalizeStatus(
+                payment.statut
+            );
+
+
+        const statusLabel =
+            getStatusLabel(
+                status,
+                payment.statut
+            );
+
+
+        const vehicleName =
+            [
+                payment.marque,
+                payment.modele
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        return `
+
+            <article class="payment-card">
+
+                <div class="payment-header">
+
+                    <div class="payment-main">
+
+                        <div class="payment-icon">
+                            💳
+                        </div>
+
+
+                        <div class="payment-title">
+
+                            <h2>
+                                Paiement #${escapeHtml(
+                                    payment.id_paiement
+                                )}
+                            </h2>
+
+                            <div class="payment-reference">
+
+                                Référence :
+                                ${escapeHtml(
+                                    payment.reference || "-"
+                                )}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <span
+                        class="
+                            status-badge
+                            status-${status}
+                        ">
+
+                        ${escapeHtml(
+                            statusLabel
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div class="payment-body">
+
+                    <div class="amount-row">
+
+                        <span class="amount-label">
+                            Montant payé
+                        </span>
+
+                        <strong class="amount-value">
+
+                            ${formatMoney(
+                                payment.montant
+                            )}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="details-grid">
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Date
+                            </div>
+
+                            <div class="detail-value">
+
+                                ${formatDate(
+                                    payment.date_paiement
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Mode paiement
+                            </div>
+
+                            <div class="detail-value">
+
+                                ${escapeHtml(
+                                    payment.mode_paiement ||
+                                    "-"
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Type paiement
+                            </div>
+
+                            <div class="detail-value">
+
+                                ${escapeHtml(
+                                    payment.type_paiement ||
+                                    "-"
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Location
+                            </div>
+
+                            <div class="detail-value">
+
+                                #${escapeHtml(
+                                    payment.id_location ||
+                                    "-"
+                                )}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="vehicle-section">
+
+                        <div class="vehicle-info">
+
+                            <div class="vehicle-icon">
+                                🚗
+                            </div>
+
+
+                            <div>
+
+                                <h3 class="vehicle-name">
+
+                                    ${escapeHtml(
+                                        vehicleName ||
+                                        "Véhicule"
+                                    )}
+
+                                </h3>
+
+
+                                <div class="vehicle-registration">
+
+                                    Immatriculation :
+                                    ${escapeHtml(
+                                        payment.immatriculation ||
+                                        "-"
+                                    )}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="details-btn"
+                            onclick="showPaymentDetails(${Number(
+                                payment.id_paiement || 0
+                            )})">
+
+                            👁 Voir détails
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       SHOW PAYMENT DETAILS
+    ====================================================== */
+
+    function showPaymentDetails(id) {
+
+        const payment =
+            payments.find(
+                function(item) {
+
+                    return String(
+                        item.id_paiement
+                    ) === String(id);
+
+                }
+            );
+
+
+        if (!payment) {
+            return;
+        }
+
+
+        const status =
+            normalizeStatus(
+                payment.statut
+            );
+
+
+        const statusLabel =
+            getStatusLabel(
+                status,
+                payment.statut
+            );
+
+
+        const vehicleName =
+            [
+                payment.marque,
+                payment.modele
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        const modalContent =
+            document.getElementById(
+                "modalContent"
+            );
+
+
+        if (!modalContent) {
+            return;
+        }
+
+
+        modalContent.innerHTML = `
+
+            <div class="modal-row">
+
+                <span>
+                    Paiement
+                </span>
+
+                <strong>
+                    #${escapeHtml(
+                        payment.id_paiement
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Référence
+                </span>
+
+                <strong>
+                    ${escapeHtml(
+                        payment.reference || "-"
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Montant
+                </span>
+
+                <strong>
+                    ${formatMoney(
+                        payment.montant
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Date
+                </span>
+
+                <strong>
+                    ${formatDate(
+                        payment.date_paiement
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Mode de paiement
+                </span>
+
+                <strong>
+                    ${escapeHtml(
+                        payment.mode_paiement || "-"
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Type de paiement
+                </span>
+
+                <strong>
+                    ${escapeHtml(
+                        payment.type_paiement || "-"
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Statut
+                </span>
+
+                <strong>
+                    ${escapeHtml(
+                        statusLabel
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Véhicule
+                </span>
+
+                <strong>
+                    ${escapeHtml(
+                        vehicleName || "-"
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Immatriculation
+                </span>
+
+                <strong>
+                    ${escapeHtml(
+                        payment.immatriculation || "-"
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-row">
+
+                <span>
+                    Location
+                </span>
+
+                <strong>
+                    #${escapeHtml(
+                        payment.id_location || "-"
+                    )}
+                </strong>
+
+            </div>
+
+        `;
+
+
+        const modal =
+            document.getElementById(
+                "paymentModal"
+            );
+
+
+        if (modal) {
+
+            modal.classList.add("show");
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CLOSE MODAL
+    ====================================================== */
+
+    function closeModal() {
+
+        const modal =
+            document.getElementById(
+                "paymentModal"
+            );
+
+
+        if (modal) {
+
+            modal.classList.remove("show");
+
+        }
+
+    }
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(value) {
+
+        return String(
+            value ?? ""
+        )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+    }
+
+
+    /* =====================================================
+       EVENTS
+    ====================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadUserInfo();
+
+            loadPayments();
+
+
+            const searchInput =
+                document.getElementById(
+                    "searchInput"
+                );
+
+
+            const statusFilter =
+                document.getElementById(
+                    "statusFilter"
+                );
+
+
+            if (searchInput) {
+
+                searchInput.addEventListener(
+                    "input",
+                    renderPayments
+                );
+
+            }
+
+
+            if (statusFilter) {
+
+                statusFilter.addEventListener(
+                    "change",
+                    renderPayments
+                );
+
+            }
+
+
+            const paymentModal =
+                document.getElementById(
+                    "paymentModal"
+                );
+
+
+            if (paymentModal) {
+
+                paymentModal.addEventListener(
+                    "click",
+                    function(event) {
+
+                        if (
+                            event.target === this
+                        ) {
+
+                            closeModal();
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+            document
+                .querySelectorAll(".nav-link")
+                .forEach(
+                    function(link) {
+
+                        link.addEventListener(
+                            "click",
+                            function() {
+
+                                if (
+                                    window.innerWidth <= 768
+                                ) {
+
+                                    const sidebar =
+                                        document.querySelector(
+                                            ".sidebar"
+                                        );
+
+
+                                    if (sidebar) {
+
+                                        sidebar.classList.remove(
+                                            "open"
+                                        );
+
+                                    }
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+    );
+
+
+    /* =====================================================
+       ESC KEY
+    ====================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

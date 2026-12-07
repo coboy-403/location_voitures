@@ -1,0 +1,7 @@
+﻿ai/venv/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+ai/runs/

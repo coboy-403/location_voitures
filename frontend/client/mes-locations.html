@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mes Locations | GESTCAR</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/variables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/layout.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/buttons.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/tables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/responsive.css">
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background: #f6f8fc;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           LAYOUT
+        ====================================================== */
+
+        .dashboard-wrapper {
+            min-height: 100vh;
+            background: #f6f8fc;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ====================================================== */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            width: 250px;
+
+            display: flex;
+            flex-direction: column;
+
+            background: #111827;
+            color: #ffffff;
+
+            z-index: 1000;
+
+            transition: transform 0.25s ease;
+        }
+
+
+        .sidebar-header {
+            padding: 24px 20px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand-text h2 {
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ====================================================== */
+
+        .sidebar-nav {
+            flex: 1;
+
+            padding: 20px 12px;
+
+            overflow-y: auto;
+        }
+
+        .nav-title {
+            padding: 6px 12px 10px;
+
+            color: #6b7280;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            padding: 11px 13px;
+
+            margin-bottom: 4px;
+
+            border-radius: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+            font-weight: 500;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.06);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           SIDEBAR FOOTER
+        ====================================================== */
+
+        .sidebar-footer {
+            padding: 15px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .logout-btn {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 10px 12px;
+
+            border: 1px solid
+                rgba(239,68,68,0.18);
+
+            border-radius: 8px;
+
+            background:
+                rgba(239,68,68,0.08);
+
+            color: #fca5a5;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .main-content {
+            min-height: 100vh;
+
+            margin-left: 250px;
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ====================================================== */
+
+        .topbar {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 900;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .menu-btn {
+            display: none;
+
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .page-title {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .page-subtitle {
+            margin: 3px 0 0;
+
+            color: #6b7280;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           USER
+        ====================================================== */
+
+        .user-box {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #111827;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .user-role {
+            margin-top: 2px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            border:
+                1px solid #dbeafe;
+
+            color: #2563eb;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ====================================================== */
+
+        .content {
+            padding: 28px 30px 40px;
+        }
+
+
+        /* =====================================================
+           WELCOME
+        ====================================================== */
+
+        .welcome-card {
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 22px;
+
+            padding: 26px 28px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb 0%,
+                    #1d4ed8 100%
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 25px
+                rgba(37,99,235,0.14);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-label {
+            display: inline-block;
+
+            margin-bottom: 8px;
+
+            color:
+                rgba(255,255,255,0.78);
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+        }
+
+        .welcome-card h1 {
+            margin: 0 0 7px;
+
+            font-size: 25px;
+            font-weight: 750;
+        }
+
+        .welcome-card p {
+            max-width: 650px;
+
+            margin: 0;
+
+            color:
+                rgba(255,255,255,0.86);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           ERROR / LOADING
+        ====================================================== */
+
+        #locationsError {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px 15px;
+
+            border: 1px solid #fecaca;
+
+            border-radius: 9px;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+        #locationsLoading {
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 18px;
+
+            padding: 15px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 9px;
+
+            background: #ffffff;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           STATS
+        ====================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 18px;
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            font-size: 20px;
+        }
+
+        .stat-label {
+            margin-bottom: 4px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .stat-value {
+            color: #111827;
+
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           LOCATIONS GRID
+        ====================================================== */
+
+        .locations-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+
+        /* =====================================================
+           LOCATION CARD
+        ====================================================== */
+
+        .location-card {
+            overflow: hidden;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(15,23,42,0.025);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .location-card:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 22px
+                rgba(15,23,42,0.07);
+        }
+
+
+        /* =====================================================
+           CARD HEADER
+        ====================================================== */
+
+        .location-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 17px 19px;
+
+            border-bottom:
+                1px solid #eef0f3;
+        }
+
+        .location-id {
+            color: #64748b;
+
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: capitalize;
+        }
+
+        .status-terminee {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-en-cours {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-en-attente {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-annulee {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-default {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+
+        /* =====================================================
+           VEHICLE
+        ====================================================== */
+
+        .vehicle-section {
+            display: flex;
+
+            gap: 16px;
+
+            padding: 19px;
+        }
+
+        .vehicle-icon {
+            width: 72px;
+            height: 72px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #dbeafe
+                );
+
+            font-size: 34px;
+        }
+
+        .vehicle-info {
+            min-width: 0;
+        }
+
+        .vehicle-name {
+            margin: 0 0 5px;
+
+            color: #111827;
+
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .vehicle-immatriculation {
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           DETAILS
+        ====================================================== */
+
+        .details-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 10px;
+
+            padding:
+                0 19px 19px;
+        }
+
+        .detail-item {
+            padding: 11px;
+
+            border:
+                1px solid #eef0f3;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+        }
+
+        .detail-label {
+            margin-bottom: 4px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+
+            letter-spacing: 0.4px;
+        }
+
+        .detail-value {
+            color: #374151;
+
+            font-size: 11px;
+
+            font-weight: 650;
+        }
+
+
+        /* =====================================================
+           AMOUNT
+        ====================================================== */
+
+        .amount-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding:
+                14px 19px;
+
+            border-top:
+                1px solid #eef0f3;
+
+            background: #fafbfc;
+        }
+
+        .amount-label {
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+        .amount-value {
+            color: #111827;
+
+            font-size: 17px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-state {
+            grid-column: 1 / -1;
+
+            padding: 55px 20px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            color: #94a3b8;
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            margin-bottom: 10px;
+
+            font-size: 35px;
+        }
+
+
+        /* =====================================================
+           MOBILE OVERLAY
+        ====================================================== */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(15,23,42,0.45);
+
+            z-index: 999;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1100px) {
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                transform:
+                    translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform:
+                    translateX(0);
+            }
+
+            .sidebar.open + .sidebar-overlay {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: 65px;
+
+                padding: 0 16px;
+            }
+
+            .menu-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .page-subtitle {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .content {
+                padding:
+                    18px 15px 30px;
+            }
+
+            .welcome-card {
+                padding: 21px;
+            }
+
+            .welcome-card h1 {
+                font-size: 21px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicle-section {
+                padding: 15px;
+            }
+
+            .location-header {
+                padding: 15px;
+            }
+
+            .amount-section {
+                padding:
+                    13px 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-wrapper">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    🚗
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>GESTCAR</h2>
+
+                    <span>Espace Client</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-title">
+                Navigation
+            </div>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <span class="nav-icon">🏠</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="vehicules.html"
+               class="nav-link">
+
+                <span class="nav-icon">🚗</span>
+
+                <span>Véhicules</span>
+
+            </a>
+
+
+            <a href="reservation.html"
+               class="nav-link">
+
+                <span class="nav-icon">📅</span>
+
+                <span>Nouvelle réservation</span>
+
+            </a>
+
+
+            <a href="mes-reservations.html"
+               class="nav-link">
+
+                <span class="nav-icon">📋</span>
+
+                <span>Mes réservations</span>
+
+            </a>
+
+
+            <a href="mes-locations.html"
+               class="nav-link active">
+
+                <span class="nav-icon">🚘</span>
+
+                <span>Mes locations</span>
+
+            </a>
+
+
+            <a href="mes-paiements.html"
+               class="nav-link">
+
+                <span class="nav-icon">💳</span>
+
+                <span>Mes paiements</span>
+
+            </a>
+
+
+            <a href="profil.html"
+               class="nav-link">
+
+                <span class="nav-icon">👤</span>
+
+                <span>Mon profil</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <button
+                type="button"
+                class="logout-btn"
+                onclick="logout()">
+
+                <span>🚪</span>
+
+                <span>Déconnexion</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <div
+        class="sidebar-overlay"
+        onclick="toggleSidebar()">
+    </div>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-btn"
+                    onclick="toggleSidebar()">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <h1 class="page-title">
+                        Mes locations
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Consultez et suivez vos locations de véhicules
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="user-box">
+
+                <div class="user-info">
+
+                    <div
+                        id="userName"
+                        class="user-name">
+
+                        Client
+
+                    </div>
+
+                    <div
+                        id="userRole"
+                        class="user-role">
+
+                        Client
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="avatar"
+                    class="avatar">
+
+                    CL
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <section class="content">
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome-card">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">
+                        Espace client
+                    </span>
+
+                    <h1>
+                        Mes locations 🚘
+                    </h1>
+
+                    <p>
+                        Retrouvez ici toutes vos locations,
+                        les informations des véhicules utilisés,
+                        les dates et les montants associés.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div id="locationsError"></div>
+
+
+            <!-- LOADING -->
+
+            <div id="locationsLoading">
+
+                ⏳
+                Chargement de vos locations...
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🚘
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Total locations
+                        </div>
+
+                        <div
+                            id="totalLocations"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🔵
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            En cours
+                        </div>
+
+                        <div
+                            id="activeLocations"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Total payé
+                        </div>
+
+                        <div
+                            id="totalAmount"
+                            class="stat-value">
+
+                            0.00 DH
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATIONS -->
+
+            <div
+                id="locationsContainer"
+                class="locations-grid">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ⏳
+                    </div>
+
+                    Chargement...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     SCRIPTS
+====================================================== -->
+
+<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/auth.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       API
+    ====================================================== */
+
+    const LOCATIONS_API =
+    "../../backend/api/locations/my_locations.php";
+
+
+    /* =====================================================
+       SIDEBAR
+    ====================================================== */
+
+    function toggleSidebar() {
+
+        const sidebar =
+            document.querySelector(".sidebar");
+
+        if (sidebar) {
+
+            sidebar.classList.toggle("open");
+
+        }
+
+    }
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    function logout() {
+
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
+
+        sessionStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+
+        window.location.href =
+            "../auth/login.html";
+
+    }
+
+
+    /* =====================================================
+       FORMAT DATE
+    ====================================================== */
+
+    function formatDate(date) {
+
+        if (!date) {
+            return "-";
+        }
+
+        const parts =
+            date.split("-");
+
+        if (parts.length !== 3) {
+            return date;
+        }
+
+        return (
+            parts[2] +
+            "/" +
+            parts[1] +
+            "/" +
+            parts[0]
+        );
+
+    }
+
+
+    /* =====================================================
+       FORMAT MONEY
+    ====================================================== */
+
+    function formatMoney(value) {
+
+        const number =
+            parseFloat(value || 0);
+
+        return number.toFixed(2) + " DH";
+
+    }
+
+
+    /* =====================================================
+       STATUS
+    ====================================================== */
+
+    function getStatusClass(status) {
+
+        const normalized =
+            String(status || "")
+                .toLowerCase()
+                .replaceAll("_", "-");
+
+        if (
+            normalized === "terminee" ||
+            normalized === "terminée"
+        ) {
+            return "status-terminee";
+        }
+
+        if (
+            normalized === "en-cours" ||
+            normalized === "en cours"
+        ) {
+            return "status-en-cours";
+        }
+
+        if (
+            normalized === "en-attente" ||
+            normalized === "en attente"
+        ) {
+            return "status-en-attente";
+        }
+
+        if (
+            normalized === "annulee" ||
+            normalized === "annulée"
+        ) {
+            return "status-annulee";
+        }
+
+        return "status-default";
+
+    }
+
+
+    /* =====================================================
+       STATUS LABEL
+    ====================================================== */
+
+    function getStatusLabel(status) {
+
+        const value =
+            String(status || "")
+                .toLowerCase();
+
+        const labels = {
+
+            "terminee": "Terminée",
+
+            "terminée": "Terminée",
+
+            "en cours": "En cours",
+
+            "en-cours": "En cours",
+
+            "en_attente": "En attente",
+
+            "en attente": "En attente",
+
+            "annulee": "Annulée",
+
+            "annulée": "Annulée"
+
+        };
+
+        return labels[value]
+            || status
+            || "Inconnu";
+
+    }
+
+
+    /* =====================================================
+       LOAD LOCATIONS
+    ====================================================== */
+
+    async function loadLocations() {
+
+        const container =
+            document.getElementById(
+                "locationsContainer"
+            );
+
+        const loading =
+            document.getElementById(
+                "locationsLoading"
+            );
+
+        const error =
+            document.getElementById(
+                "locationsError"
+            );
+
+
+        if (loading) {
+            loading.style.display = "flex";
+        }
+
+        if (error) {
+            error.style.display = "none";
+            error.textContent = "";
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    LOCATIONS_API,
+                    {
+                        method: "GET",
+                        credentials: "include",
+                        headers: {
+                            "Accept":
+                                "application/json"
+                        }
+                    }
+                );
+
+
+            const text =
+                await response.text();
+
+
+            let result;
+
+
+            try {
+
+                result =
+                    JSON.parse(text);
+
+            } catch (jsonError) {
+
+                console.error(
+                    "Réponse API non JSON:",
+                    text
+                );
+
+                throw new Error(
+                    "L'API des locations ne retourne pas un JSON valide."
+                );
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    "Erreur lors du chargement."
+                );
+
+            }
+
+
+            if (!result.success) {
+
+                throw new Error(
+                    result.message ||
+                    "Impossible de récupérer les locations."
+                );
+
+            }
+
+
+            const locations =
+                Array.isArray(result.data)
+                    ? result.data
+                    : [];
+
+
+            renderLocations(locations);
+
+
+        } catch (err) {
+
+            console.error(
+                "Erreur locations:",
+                err
+            );
+
+
+            if (error) {
+
+                error.textContent =
+                    err.message;
+
+                error.style.display =
+                    "block";
+
+            }
+
+
+            if (container) {
+
+                container.innerHTML = `
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ⚠️
+                        </div>
+
+                        Impossible de charger
+                        vos locations.
+
+                    </div>
+
+                `;
+
+            }
+
+        } finally {
+
+            if (loading) {
+                loading.style.display = "none";
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       RENDER
+    ====================================================== */
+
+    function renderLocations(locations) {
+
+        const container =
+            document.getElementById(
+                "locationsContainer"
+            );
+
+
+        if (!container) {
+            return;
+        }
+
+
+        /* ================================
+           STATISTICS
+        ================================= */
+
+        const total =
+            locations.length;
+
+
+        const active =
+            locations.filter(function(location) {
+
+                const status =
+                    String(
+                        location.statut || ""
+                    ).toLowerCase();
+
+                return (
+                    status === "en cours" ||
+                    status === "en-cours"
+                );
+
+            }).length;
+
+
+        const amount =
+            locations.reduce(
+                function(total, location) {
+
+                    return total +
+                        parseFloat(
+                            location.montant_final || 0
+                        );
+
+                },
+                0
+            );
+
+
+        document.getElementById(
+            "totalLocations"
+        ).textContent = total;
+
+
+        document.getElementById(
+            "activeLocations"
+        ).textContent = active;
+
+
+        document.getElementById(
+            "totalAmount"
+        ).textContent =
+            formatMoney(amount);
+
+
+        /* ================================
+           EMPTY
+        ================================= */
+
+        if (locations.length === 0) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        🚘
+                    </div>
+
+                    Vous n'avez aucune location
+                    pour le moment.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        /* ================================
+           CARDS
+        ================================= */
+
+        container.innerHTML =
+            locations.map(
+                function(location) {
+
+                    const status =
+                        location.statut || "";
+
+
+                    return `
+
+                        <article
+                            class="location-card">
+
+
+                            <!-- HEADER -->
+
+                            <div class="location-header">
+
+                                <span class="location-id">
+
+                                    Location #${location.id_location}
+
+                                </span>
+
+
+                                <span
+                                    class="
+                                        status-badge
+                                        ${getStatusClass(status)}
+                                    ">
+
+                                    ${getStatusLabel(status)}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- VEHICLE -->
+
+                            <div class="vehicle-section">
+
+                                <div class="vehicle-icon">
+
+                                    🚗
+
+                                </div>
+
+
+                                <div class="vehicle-info">
+
+                                    <h2 class="vehicle-name">
+
+                                        ${escapeHtml(
+                                            location.marque || ""
+                                        )}
+
+                                        ${escapeHtml(
+                                            location.modele || ""
+                                        )}
+
+                                    </h2>
+
+
+                                    <div class="vehicle-immatriculation">
+
+                                        Immatriculation :
+                                        ${escapeHtml(
+                                            location.immatriculation || "-"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DETAILS -->
+
+                            <div class="details-grid">
+
+
+                                <div class="detail-item">
+
+                                    <div class="detail-label">
+                                        Date départ
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${formatDate(
+                                            location.date_depart
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <div class="detail-label">
+                                        Retour prévu
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${formatDate(
+                                            location.date_retour_prevue
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <div class="detail-label">
+                                        Km départ
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${Number(
+                                            location.kilometrage_depart || 0
+                                        ).toLocaleString(
+                                            "fr-FR"
+                                        )} km
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <div class="detail-label">
+                                        Km retour
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${
+                                            location.kilometrage_retour !== null
+                                                ? Number(
+                                                    location.kilometrage_retour
+                                                ).toLocaleString(
+                                                    "fr-FR"
+                                                ) + " km"
+                                                : "-"
+                                        }
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <div class="detail-label">
+                                        État départ
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${escapeHtml(
+                                            location.etat_depart || "-"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="detail-item">
+
+                                    <div class="detail-label">
+                                        État retour
+                                    </div>
+
+                                    <div class="detail-value">
+
+                                        ${escapeHtml(
+                                            location.etat_retour || "-"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- AMOUNT -->
+
+                            <div class="amount-section">
+
+                                <span class="amount-label">
+
+                                    Montant final
+
+                                </span>
+
+
+                                <strong class="amount-value">
+
+                                    ${formatMoney(
+                                        location.montant_final
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                        </article>
+
+                    `;
+
+                }
+            ).join("");
+
+    }
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(value) {
+
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+
+    }
+
+
+    /* =====================================================
+       USER INFO
+    ====================================================== */
+
+    function loadUserInfo() {
+
+        let user = null;
+
+
+        try {
+
+            const storedUser =
+                localStorage.getItem("user");
+
+            if (storedUser) {
+
+                user =
+                    JSON.parse(storedUser);
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Erreur user:",
+                error
+            );
+
+        }
+
+
+        if (!user) {
+
+            try {
+
+                const storedUser =
+                    sessionStorage.getItem("user");
+
+                if (storedUser) {
+
+                    user =
+                        JSON.parse(storedUser);
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Erreur session user:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        const name =
+            fullName ||
+            user.nom ||
+            user.name ||
+            "Client";
+
+
+        const userName =
+            document.getElementById(
+                "userName"
+            );
+
+        const avatar =
+            document.getElementById(
+                "avatar"
+            );
+
+
+        if (userName) {
+            userName.textContent = name;
+        }
+
+
+        if (avatar) {
+
+            const initials =
+                name
+                    .split(" ")
+                    .filter(Boolean)
+                    .map(
+                        function(part) {
+                            return part.charAt(0);
+                        }
+                    )
+                    .join("")
+                    .substring(0, 2)
+                    .toUpperCase();
+
+
+            avatar.textContent =
+                initials || "CL";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       START
+    ====================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadUserInfo();
+
+            loadLocations();
+
+        }
+    );
+
+
+    /* =====================================================
+       CLOSE SIDEBAR MOBILE
+    ====================================================== */
+
+    document
+        .querySelectorAll(".nav-link")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    if (
+                        window.innerWidth <= 768
+                    ) {
+
+                        const sidebar =
+                            document.querySelector(
+                                ".sidebar"
+                            );
+
+                        if (sidebar) {
+
+                            sidebar.classList.remove(
+                                "open"
+                            );
+
+                        }
+
+                    }
+
+                }
+            );
+
+        });
+
+</script>
+
+</body>
+
+</html>

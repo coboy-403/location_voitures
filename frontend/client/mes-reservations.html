@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mes réservations | GESTCAR</title>
+
+    <!-- =====================================================
+         CSS GLOBAL
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="../assets/css/variables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/layout.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/buttons.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/tables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/responsive.css">
+
+
+    <!-- =====================================================
+         PAGE DESIGN
+    ====================================================== -->
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background: #f6f8fc;
+
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           LAYOUT
+        ====================================================== */
+
+        .dashboard-wrapper {
+            min-height: 100vh;
+
+            background: #f6f8fc;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ====================================================== */
+
+        .sidebar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            width: 250px;
+
+            display: flex;
+            flex-direction: column;
+
+            background: #111827;
+
+            color: #ffffff;
+
+            z-index: 1000;
+
+            transition:
+                transform 0.25s ease;
+        }
+
+
+        /* =====================================================
+           SIDEBAR HEADER
+        ====================================================== */
+
+        .sidebar-header {
+            padding: 24px 20px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 19px;
+
+            font-weight: 700;
+        }
+
+        .brand-text h2 {
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ====================================================== */
+
+        .sidebar-nav {
+            flex: 1;
+
+            padding: 20px 12px;
+
+            overflow-y: auto;
+        }
+
+        .nav-title {
+            padding:
+                6px 12px 10px;
+
+            color: #6b7280;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            padding: 11px 13px;
+
+            margin-bottom: 4px;
+
+            border-radius: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background:
+                rgba(255,255,255,0.06);
+
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background: #2563eb;
+
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           SIDEBAR FOOTER
+        ====================================================== */
+
+        .sidebar-footer {
+            padding: 15px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .logout-btn {
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 10px 12px;
+
+            border:
+                1px solid rgba(239,68,68,0.18);
+
+            border-radius: 8px;
+
+            background:
+                rgba(239,68,68,0.08);
+
+            color: #fca5a5;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+
+            border-color: #dc2626;
+
+            color: #ffffff;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .main-content {
+            min-height: 100vh;
+
+            margin-left: 250px;
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ====================================================== */
+
+        .topbar {
+            height: 72px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                0 30px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 900;
+        }
+
+        .topbar-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .menu-btn {
+            display: none;
+
+            width: 38px;
+            height: 38px;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #374151;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .menu-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .page-title {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 21px;
+
+            font-weight: 750;
+        }
+
+        .page-subtitle {
+            margin:
+                3px 0 0;
+
+            color: #6b7280;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           USER
+        ====================================================== */
+
+        .user-box {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #111827;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+        .user-role {
+            margin-top: 2px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            border:
+                1px solid #dbeafe;
+
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ====================================================== */
+
+        .content {
+            padding:
+                28px 30px 40px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ====================================================== */
+
+        .page-header-card {
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 22px;
+
+            padding: 25px 28px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb 0%,
+                    #1d4ed8 100%
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 25px
+                rgba(37,99,235,0.14);
+        }
+
+        .page-header-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: -55px;
+            top: -75px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .page-header-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 120px;
+            height: 120px;
+
+            right: 55px;
+            bottom: -80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.05);
+        }
+
+        .page-header-content {
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .page-header-label {
+            display: inline-block;
+
+            margin-bottom: 7px;
+
+            color:
+                rgba(255,255,255,0.78);
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+        }
+
+        .page-header-card h1 {
+            margin:
+                0 0 6px;
+
+            color: #ffffff;
+
+            font-size: 25px;
+
+            font-weight: 750;
+        }
+
+        .page-header-card p {
+            margin: 0;
+
+            max-width: 650px;
+
+            color:
+                rgba(255,255,255,0.86);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           ERROR
+        ====================================================== */
+
+        #reservationsError {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px 15px;
+
+            border:
+                1px solid #fecaca;
+
+            border-radius: 9px;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           LOADING
+        ====================================================== */
+
+        #reservationsLoading {
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 18px;
+
+            padding: 15px;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 9px;
+
+            background: #ffffff;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           STATS
+        ====================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 18px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(15,23,42,0.06);
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            font-size: 20px;
+        }
+
+        .stat-info {
+            min-width: 0;
+        }
+
+        .stat-label {
+            margin-bottom: 4px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: #111827;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            line-height: 1;
+        }
+
+
+        /* =====================================================
+           FILTER CARD
+        ====================================================== */
+
+        .filter-card {
+            margin-bottom: 18px;
+
+            padding: 16px 18px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+        }
+
+        .filter-row {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 14px;
+        }
+
+        .filter-title {
+            color: #111827;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+        .filter-description {
+            margin-top: 3px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .filter-select {
+            min-width: 180px;
+
+            padding:
+                9px 12px;
+
+            border:
+                1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #374151;
+
+            font-size: 12px;
+
+            outline: none;
+
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37,99,235,0.10);
+        }
+
+
+        /* =====================================================
+           RESERVATIONS GRID
+        ====================================================== */
+
+        .reservations-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+
+        /* =====================================================
+           RESERVATION CARD
+        ====================================================== */
+
+        .reservation-card {
+            overflow: hidden;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(15,23,42,0.025);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .reservation-card:hover {
+            transform:
+                translateY(-3px);
+
+            border-color: #dbeafe;
+
+            box-shadow:
+                0 10px 25px
+                rgba(15,23,42,0.07);
+        }
+
+
+        /* =====================================================
+           VEHICLE IMAGE
+        ====================================================== */
+
+        .reservation-image {
+            position: relative;
+
+            width: 100%;
+
+            height: 190px;
+
+            overflow: hidden;
+
+            background: #f1f5f9;
+        }
+
+        .reservation-image img {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .reservation-card:hover
+        .reservation-image img {
+            transform:
+                scale(1.035);
+        }
+
+        .image-overlay {
+            position: absolute;
+
+            top: 12px;
+            right: 12px;
+        }
+
+
+        /* =====================================================
+           STATUS BADGES
+        ====================================================== */
+
+        .status-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding:
+                6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 2px 7px
+                rgba(15,23,42,0.08);
+        }
+
+        .status-badge::before {
+            content: "";
+
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: currentColor;
+        }
+
+        .status-confirmee {
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+        .status-en-attente {
+            background: #fef3c7;
+
+            color: #b45309;
+        }
+
+        .status-annulee {
+            background: #fee2e2;
+
+            color: #b91c1c;
+        }
+
+        .status-terminee {
+            background: #e0e7ff;
+
+            color: #4338ca;
+        }
+
+        .status-autre {
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+
+        /* =====================================================
+           CARD BODY
+        ====================================================== */
+
+        .reservation-body {
+            padding: 18px;
+        }
+
+        .reservation-top {
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .vehicle-name {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 17px;
+
+            font-weight: 750;
+        }
+
+        .vehicle-details {
+            margin-top: 4px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .reservation-id {
+            flex-shrink: 0;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           INFO ROWS
+        ====================================================== */
+
+        .reservation-info-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .reservation-info {
+            padding: 11px;
+
+            border:
+                1px solid #eef0f3;
+
+            border-radius: 9px;
+
+            background: #fafbfc;
+        }
+
+        .info-label {
+            margin-bottom: 4px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+        }
+
+        .info-value {
+            color: #374151;
+
+            font-size: 12px;
+
+            font-weight: 650;
+        }
+
+
+        /* =====================================================
+           PRICE
+        ====================================================== */
+
+        .reservation-footer {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            padding-top: 13px;
+
+            border-top:
+                1px solid #f1f5f9;
+        }
+
+        .price-label {
+            color: #94a3b8;
+
+            font-size: 10px;
+        }
+
+        .price-value {
+            margin-top: 2px;
+
+            color: #111827;
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+        .price-currency {
+            margin-left: 2px;
+
+            color: #6b7280;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+            padding:
+                60px 20px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin:
+                0 auto 14px;
+
+            border-radius: 14px;
+
+            background: #eff6ff;
+
+            font-size: 25px;
+        }
+
+        .empty-title {
+            margin: 0 0 6px;
+
+            color: #111827;
+
+            font-size: 15px;
+
+            font-weight: 750;
+        }
+
+        .empty-description {
+            max-width: 420px;
+
+            margin:
+                0 auto 17px;
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            padding:
+                10px 15px;
+
+            border: 0;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =====================================================
+           MOBILE OVERLAY
+        ====================================================== */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(15,23,42,0.45);
+
+            z-index: 999;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE 1100px
+        ====================================================== */
+
+        @media (max-width: 1100px) {
+
+            .reservations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
+            }
+        }
+
+
+        /* =====================================================
+           RESPONSIVE 768px
+        ====================================================== */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                transform:
+                    translateX(-100%);
+
+                box-shadow:
+                    8px 0 30px
+                    rgba(0,0,0,0.12);
+            }
+
+            .sidebar.open {
+                transform:
+                    translateX(0);
+            }
+
+            .sidebar.open
+            + .sidebar-overlay {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: 65px;
+
+                padding:
+                    0 16px;
+            }
+
+            .menu-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .page-subtitle {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .content {
+                padding:
+                    18px 15px 30px;
+            }
+
+            .page-header-card {
+                padding: 21px;
+            }
+
+            .page-header-card h1 {
+                font-size: 21px;
+            }
+
+            .page-header-card p {
+                font-size: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+
+                gap: 10px;
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+
+                font-size: 17px;
+            }
+
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .filter-row {
+                align-items: stretch;
+
+                flex-direction: column;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+
+
+        /* =====================================================
+           RESPONSIVE 480px
+        ====================================================== */
+
+        @media (max-width: 480px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-image {
+                height: 175px;
+            }
+
+            .page-header-card {
+                border-radius: 11px;
+            }
+
+            .reservation-body {
+                padding: 15px;
+            }
+
+            .topbar-left {
+                gap: 9px;
+            }
+
+            .avatar {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-wrapper">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="sidebar-header">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    🚗
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>GESTCAR</h2>
+
+                    <span>Espace Client</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-title">
+                Navigation
+            </div>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="vehicules.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    🚗
+                </span>
+
+                <span>
+                    Véhicules
+                </span>
+
+            </a>
+
+
+            <a href="reservation.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    📅
+                </span>
+
+                <span>
+                    Nouvelle réservation
+                </span>
+
+            </a>
+
+
+            <!-- ACTIVE -->
+
+            <a href="mes-reservations.html"
+               class="nav-link active">
+
+                <span class="nav-icon">
+                    📋
+                </span>
+
+                <span>
+                    Mes réservations
+                </span>
+
+            </a>
+
+
+            <a href="mes-locations.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    🚘
+                </span>
+
+                <span>
+                    Mes locations
+                </span>
+
+            </a>
+
+
+            <a href="mes-paiements.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    💳
+                </span>
+
+                <span>
+                    Mes paiements
+                </span>
+
+            </a>
+
+
+            <a href="profil.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    👤
+                </span>
+
+                <span>
+                    Mon profil
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-footer">
+
+            <button
+                type="button"
+                class="logout-btn"
+                onclick="logout()">
+
+                <span>
+                    🚪
+                </span>
+
+                <span>
+                    Déconnexion
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MOBILE OVERLAY
+    ====================================================== -->
+
+    <div
+        class="sidebar-overlay"
+        onclick="toggleSidebar()">
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-btn"
+                    onclick="toggleSidebar()">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <h1 class="page-title">
+                        Mes réservations
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Consultez et suivez toutes vos réservations
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- USER -->
+
+            <div class="user-box">
+
+                <div class="user-info">
+
+                    <div
+                        id="userName"
+                        class="user-name">
+
+                        Client
+
+                    </div>
+
+                    <div
+                        id="userRole"
+                        class="user-role">
+
+                        Client
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="avatar"
+                    class="avatar">
+
+                    CL
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section class="content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <div class="page-header-card">
+
+                <div class="page-header-content">
+
+                    <span class="page-header-label">
+                        Espace client
+                    </span>
+
+                    <h1>
+                        Mes réservations 📋
+                    </h1>
+
+                    <p>
+                        Retrouvez ici toutes vos réservations
+                        GESTCAR avec les informations du véhicule,
+                        les dates, le montant et le statut.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ERROR
+            ================================================== -->
+
+            <div id="reservationsError"></div>
+
+
+            <!-- =================================================
+                 LOADING
+            ================================================== -->
+
+            <div id="reservationsLoading">
+
+                ⏳
+                Chargement de vos réservations...
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📋
+                    </div>
+
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            Total réservations
+                        </div>
+
+                        <div
+                            id="statTotal"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMEES -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ✅
+                    </div>
+
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            Confirmées
+                        </div>
+
+                        <div
+                            id="statConfirmed"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EN ATTENTE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏳
+                    </div>
+
+                    <div class="stat-info">
+
+                        <div class="stat-label">
+                            En attente
+                        </div>
+
+                        <div
+                            id="statPending"
+                            class="stat-value">
+
+                            0
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FILTER
+            ================================================== -->
+
+            <div class="filter-card">
+
+                <div class="filter-row">
+
+                    <div>
+
+                        <div class="filter-title">
+                            Filtrer les réservations
+                        </div>
+
+                        <div class="filter-description">
+                            Affichez les réservations selon leur statut.
+                        </div>
+
+                    </div>
+
+
+                    <select
+                        id="statusFilter"
+                        class="filter-select">
+
+                        <option value="all">
+                            Toutes les réservations
+                        </option>
+
+                        <option value="confirmee">
+                            Confirmées
+                        </option>
+
+                        <option value="en attente">
+                            En attente
+                        </option>
+
+                        <option value="annulee">
+                            Annulées
+                        </option>
+
+                        <option value="terminee">
+                            Terminées
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 RESERVATIONS
+            ================================================== -->
+
+            <div
+                id="reservationsGrid"
+                class="reservations-grid">
+
+                <!-- JS -->
+
+            </div>
+
+
+            <!-- =================================================
+                 EMPTY STATE
+            ================================================== -->
+
+            <div
+                id="emptyState"
+                class="empty-state"
+                style="display:none;">
+
+                <div class="empty-icon">
+                    📅
+                </div>
+
+                <h3 class="empty-title">
+                    Aucune réservation
+                </h3>
+
+                <p class="empty-description">
+                    Vous n'avez pas encore effectué de réservation.
+                    Explorez les véhicules disponibles et réservez
+                    votre prochaine voiture.
+                </p>
+
+                <a
+                    href="reservation.html"
+                    class="primary-btn">
+
+                    🚗
+                    Nouvelle réservation
+
+                </a>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     GLOBAL SCRIPTS
+====================================================== -->
+
+<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/auth.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       VARIABLES
+    ====================================================== */
+
+    let reservations = [];
+
+
+    /*
+     * IMPORTANT
+     *
+     * Si ton endpoint PHP porte un autre nom,
+     * change uniquement cette ligne.
+     */
+
+    const RESERVATIONS_ENDPOINT =
+        "../../backend/api/reservations/my_reservations.php";
+
+
+    /* =====================================================
+       SIDEBAR
+    ====================================================== */
+
+    function toggleSidebar() {
+
+        const sidebar =
+            document.querySelector(".sidebar");
+
+        if (sidebar) {
+
+            sidebar.classList.toggle("open");
+
+        }
+
+    }
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    function logout() {
+
+        localStorage.removeItem("user");
+
+        localStorage.removeItem("token");
+
+        sessionStorage.removeItem("user");
+
+        sessionStorage.removeItem("token");
+
+        window.location.href =
+            "../auth/login.html";
+
+    }
+
+
+    /* =====================================================
+       USER
+    ====================================================== */
+
+    function loadUser() {
+
+        let user = null;
+
+
+        try {
+
+            user =
+                JSON.parse(
+                    localStorage.getItem("user")
+                );
+
+        } catch (e) {
+
+            user = null;
+
+        }
+
+
+        if (!user) {
+
+            try {
+
+                user =
+                    JSON.parse(
+                        sessionStorage.getItem("user")
+                    );
+
+            } catch (e) {
+
+                user = null;
+
+            }
+
+        }
+
+
+        if (!user) {
+
+            return;
+
+        }
+
+
+        const name =
+            user.nom_complet
+            || user.nom
+            || user.username
+            || user.email
+            || "Client";
+
+
+        const role =
+            user.role
+            || user.type
+            || "Client";
+
+
+        const userName =
+            document.getElementById("userName");
+
+        const userRole =
+            document.getElementById("userRole");
+
+        const avatar =
+            document.getElementById("avatar");
+
+
+        if (userName) {
+
+            userName.textContent = name;
+
+        }
+
+
+        if (userRole) {
+
+            userRole.textContent = role;
+
+        }
+
+
+        if (avatar) {
+
+            const letters =
+                name
+                    .split(" ")
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map(
+                        word =>
+                            word
+                                .charAt(0)
+                                .toUpperCase()
+                    )
+                    .join("");
+
+
+            avatar.textContent =
+                letters || "CL";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       FORMAT DATE
+    ====================================================== */
+
+    function formatDate(dateString) {
+
+        if (!dateString) {
+
+            return "-";
+
+        }
+
+
+        const date =
+            new Date(dateString + "T00:00:00");
+
+
+        if (isNaN(date.getTime())) {
+
+            return dateString;
+
+        }
+
+
+        return date.toLocaleDateString(
+            "fr-FR",
+            {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       FORMAT PRICE
+    ====================================================== */
+
+    function formatPrice(value) {
+
+        const number =
+            parseFloat(value);
+
+
+        if (isNaN(number)) {
+
+            return "0.00";
+
+        }
+
+
+        return number.toLocaleString(
+            "fr-FR",
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       NORMALIZE STATUS
+    ====================================================== */
+
+    function normalizeStatus(status) {
+
+        return String(status || "")
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(
+                /[\u0300-\u036f]/g,
+                ""
+            );
+
+    }
+
+
+    /* =====================================================
+       STATUS TEXT
+    ====================================================== */
+
+    function getStatusText(status) {
+
+        const normalized =
+            normalizeStatus(status);
+
+
+        switch (normalized) {
+
+            case "confirmee":
+                return "Confirmée";
+
+            case "confirmee":
+                return "Confirmée";
+
+            case "en attente":
+            case "en_attente":
+            case "attente":
+                return "En attente";
+
+            case "annulee":
+                return "Annulée";
+
+            case "terminee":
+                return "Terminée";
+
+            case "en cours":
+                return "En cours";
+
+            default:
+
+                return status
+                    || "Inconnu";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       STATUS CLASS
+    ====================================================== */
+
+    function getStatusClass(status) {
+
+        const normalized =
+            normalizeStatus(status);
+
+
+        if (
+            normalized === "confirmee"
+            ||
+            normalized === "confirmee"
+        ) {
+
+            return "status-confirmee";
+
+        }
+
+
+        if (
+            normalized === "en attente"
+            ||
+            normalized === "en_attente"
+            ||
+            normalized === "attente"
+        ) {
+
+            return "status-en-attente";
+
+        }
+
+
+        if (
+            normalized === "annulee"
+            ||
+            normalized === "annule"
+        ) {
+
+            return "status-annulee";
+
+        }
+
+
+        if (
+            normalized === "terminee"
+        ) {
+
+            return "status-terminee";
+
+        }
+
+
+        return "status-autre";
+
+    }
+
+
+    /* =====================================================
+       GET VEHICLE IMAGE
+    ====================================================== */
+
+    function getVehicleImage(reservation) {
+
+        /*
+         * photo_url
+         *
+         * Exemple :
+         *
+         * 625bb50cb5a7228d461ba01e65700e93.jpg
+         */
+
+        if (reservation.photo_url) {
+
+            return (
+                "../../backend/uploads/vehicules/"
+                +
+                reservation.photo_url
+            );
+
+        }
+
+
+        /*
+         * photo_principale
+         *
+         * Exemple :
+         *
+         * clio-avant.jpg
+         */
+
+        if (reservation.photo_principale) {
+
+            return (
+                "../../backend/uploads/vehicules/"
+                +
+                reservation.photo_principale
+            );
+
+        }
+
+
+        /*
+         * photo_chemin
+         *
+         * Exemple :
+         *
+         * vehicules/4/clio-avant.jpg
+         */
+
+        if (reservation.photo_chemin) {
+
+            return (
+                "../../backend/uploads/"
+                +
+                reservation.photo_chemin
+            );
+
+        }
+
+
+        return "../assets/images/default-car.jpg";
+
+    }
+
+
+    /* =====================================================
+       IMAGE FALLBACK
+    ====================================================== */
+
+    function handleImageError(img) {
+
+        img.onerror = null;
+
+        img.src =
+            "../assets/images/default-car.jpg";
+
+    }
+
+
+    /* =====================================================
+       CREATE RESERVATION CARD
+    ====================================================== */
+
+    function createReservationCard(reservation) {
+
+        const vehicleName =
+            (
+                reservation.marque
+                || "Véhicule"
+            )
+            +
+            " "
+            +
+            (
+                reservation.modele
+                || ""
+            );
+
+
+        const image =
+            getVehicleImage(reservation);
+
+
+        const statusClass =
+            getStatusClass(
+                reservation.statut
+            );
+
+
+        const statusText =
+            getStatusText(
+                reservation.statut
+            );
+
+
+        const year =
+            reservation.annee
+            || "-";
+
+
+        const immatriculation =
+            reservation.immatriculation
+            || "-";
+
+
+        const couleur =
+            reservation.couleur
+            || "-";
+
+
+        return `
+
+            <article
+                class="reservation-card"
+                data-status="${normalizeStatus(reservation.statut)}">
+
+
+                <!-- IMAGE -->
+
+                <div class="reservation-image">
+
+                    <img
+                        src="${image}"
+                        alt="${vehicleName}"
+                        onerror="handleImageError(this)">
+
+
+                    <div class="image-overlay">
+
+                        <span
+                            class="status-badge ${statusClass}">
+
+                            ${statusText}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="reservation-body">
+
+
+                    <!-- TOP -->
+
+                    <div class="reservation-top">
+
+                        <div>
+
+                            <h3 class="vehicle-name">
+
+                                ${vehicleName}
+
+                            </h3>
+
+
+                            <div class="vehicle-details">
+
+                                ${year}
+                                ·
+                                ${couleur}
+                                ·
+                                ${immatriculation}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reservation-id">
+
+                            #${reservation.id_reservation}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFOS -->
+
+                    <div class="reservation-info-grid">
+
+
+                        <div class="reservation-info">
+
+                            <div class="info-label">
+                                Date début
+                            </div>
+
+                            <div class="info-value">
+
+                                ${formatDate(
+                                    reservation.date_debut
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reservation-info">
+
+                            <div class="info-label">
+                                Date fin
+                            </div>
+
+                            <div class="info-value">
+
+                                ${formatDate(
+                                    reservation.date_fin
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reservation-info">
+
+                            <div class="info-label">
+                                Immatriculation
+                            </div>
+
+                            <div class="info-value">
+
+                                ${immatriculation}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="reservation-info">
+
+                            <div class="info-label">
+                                Couleur
+                            </div>
+
+                            <div class="info-value">
+
+                                ${couleur}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- FOOTER -->
+
+                    <div class="reservation-footer">
+
+                        <div>
+
+                            <div class="price-label">
+                                Montant estimé
+                            </div>
+
+                            <div class="price-value">
+
+                                ${formatPrice(
+                                    reservation.montant_estime
+                                )}
+
+                                <span
+                                    class="price-currency">
+
+                                    DH
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <span
+                            class="status-badge ${statusClass}">
+
+                            ${statusText}
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </article>
+
+        `;
+
+    }
+
+
+    /* =====================================================
+       UPDATE STATISTICS
+    ====================================================== */
+
+    function updateStatistics() {
+
+        const total =
+            reservations.length;
+
+
+        const confirmed =
+            reservations.filter(
+                reservation =>
+                    normalizeStatus(
+                        reservation.statut
+                    ) === "confirmee"
+            ).length;
+
+
+        const pending =
+            reservations.filter(
+                reservation => {
+
+                    const status =
+                        normalizeStatus(
+                            reservation.statut
+                        );
+
+                    return (
+                        status === "en attente"
+                        ||
+                        status === "en_attente"
+                        ||
+                        status === "attente"
+                    );
+
+                }
+            ).length;
+
+
+        document.getElementById(
+            "statTotal"
+        ).textContent = total;
+
+
+        document.getElementById(
+            "statConfirmed"
+        ).textContent = confirmed;
+
+
+        document.getElementById(
+            "statPending"
+        ).textContent = pending;
+
+    }
+
+
+    /* =====================================================
+       RENDER RESERVATIONS
+    ====================================================== */
+
+    function renderReservations(list) {
+
+        const grid =
+            document.getElementById(
+                "reservationsGrid"
+            );
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        if (!grid) {
+
+            return;
+
+        }
+
+
+        if (!list.length) {
+
+            grid.innerHTML = "";
+
+            emptyState.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        grid.innerHTML =
+            list
+                .map(
+                    reservation =>
+                        createReservationCard(
+                            reservation
+                        )
+                )
+                .join("");
+
+    }
+
+
+    /* =====================================================
+       FILTER
+    ====================================================== */
+
+    function filterReservations() {
+
+        const select =
+            document.getElementById(
+                "statusFilter"
+            );
+
+
+        if (!select) {
+
+            return;
+
+        }
+
+
+        const selected =
+            normalizeStatus(
+                select.value
+            );
+
+
+        if (selected === "all") {
+
+            renderReservations(
+                reservations
+            );
+
+            return;
+
+        }
+
+
+        const filtered =
+            reservations.filter(
+                reservation => {
+
+                    return normalizeStatus(
+                        reservation.statut
+                    ) === selected;
+
+                }
+            );
+
+
+        renderReservations(
+            filtered
+        );
+
+    }
+
+
+    /* =====================================================
+       LOAD RESERVATIONS
+    ====================================================== */
+
+    async function loadReservations() {
+
+        const loading =
+            document.getElementById(
+                "reservationsLoading"
+            );
+
+
+        const error =
+            document.getElementById(
+                "reservationsError"
+            );
+
+
+        const grid =
+            document.getElementById(
+                "reservationsGrid"
+            );
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        loading.style.display =
+            "flex";
+
+
+        error.style.display =
+            "none";
+
+
+        grid.innerHTML = "";
+
+        emptyState.style.display =
+            "none";
+
+
+        try {
+
+            /*
+             * On envoie les cookies/session
+             */
+
+            const response =
+                await fetch(
+                    RESERVATIONS_ENDPOINT,
+                    {
+                        method: "GET",
+
+                        credentials: "include",
+
+                        headers: {
+                            "Accept":
+                                "application/json"
+                        }
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message
+                    ||
+                    "Erreur lors de la récupération des réservations."
+                );
+
+            }
+
+
+            if (!result.success) {
+
+                throw new Error(
+                    result.message
+                    ||
+                    "Impossible de récupérer les réservations."
+                );
+
+            }
+
+
+            reservations =
+                Array.isArray(result.data)
+                    ? result.data
+                    : [];
+
+
+            updateStatistics();
+
+            renderReservations(
+                reservations
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Erreur reservations:",
+                error
+            );
+
+
+            errorElement =
+                document.getElementById(
+                    "reservationsError"
+                );
+
+
+            errorElement.textContent =
+                error.message
+                ||
+                "Une erreur est survenue.";
+
+
+            errorElement.style.display =
+                "block";
+
+
+            grid.innerHTML = "";
+
+        } finally {
+
+            loading.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       INITIALIZATION
+    ====================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadUser();
+
+
+            const statusFilter =
+                document.getElementById(
+                    "statusFilter"
+                );
+
+
+            if (statusFilter) {
+
+                statusFilter.addEventListener(
+                    "change",
+                    filterReservations
+                );
+
+            }
+
+
+            loadReservations();
+
+        }
+    );
+
+
+    /* =====================================================
+       CLOSE SIDEBAR ON MOBILE
+    ====================================================== */
+
+    document
+        .querySelectorAll(".nav-link")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    if (
+                        window.innerWidth <= 768
+                    ) {
+
+                        const sidebar =
+                            document.querySelector(
+                                ".sidebar"
+                            );
+
+
+                        if (sidebar) {
+
+                            sidebar.classList.remove(
+                                "open"
+                            );
+
+                        }
+
+                    }
+
+                }
+            );
+
+        });
+
+</script>
+
+</body>
+
+</html>

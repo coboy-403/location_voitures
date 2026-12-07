@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Mon Dashboard - Location Voitures
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="client-dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================================= -->
+<!-- AUTHENTICATION GUARD -->
+<!-- ================================= -->
+
+<script src="client/auth-guard.js"></script>
+
+<script>
+    verifierAuthentification("client");
+</script>
+
+
+
+<!-- ================================= -->
+<!-- HEADER -->
+<!-- ================================= -->
+
+<header class="header">
+
+    <div class="header-content">
+
+
+        <!-- TITRE -->
+
+        <div>
+
+            <h1>
+                👤 Mon Dashboard
+            </h1>
+
+            <p>
+
+                Bienvenue
+
+                <span id="welcomeName">
+                    Client
+                </span>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ACTIONS -->
+
+        <div class="header-actions">
+
+
+            <!-- ACTUALISER -->
+
+            <button
+                type="button"
+                class="btn-refresh"
+                onclick="chargerDashboard()"
+            >
+
+                🔄 Actualiser
+
+            </button>
+
+
+
+            <!-- DECONNEXION -->
+
+            <button
+                type="button"
+                class="btn-logout"
+                onclick="logout()"
+            >
+
+                🚪 Déconnexion
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- ================================= -->
+<!-- NAVIGATION CLIENT -->
+<!-- ================================= -->
+
+<nav class="client-navbar">
+
+    <div class="nav-container">
+
+
+        <!-- LOGO -->
+
+        <div class="nav-logo">
+
+            🚗 Location Voitures
+
+        </div>
+
+
+
+        <!-- LINKS -->
+
+        <div class="nav-links">
+
+
+            <!-- DASHBOARD -->
+
+            <a
+                href="client-dashboard.html"
+                class="active"
+            >
+
+                🏠 Dashboard
+
+            </a>
+
+
+
+            <!-- VEHICULES -->
+
+            <a
+                href="vehicules.html"
+            >
+
+                🚗 Véhicules
+
+            </a>
+
+
+
+            <!-- RESERVATIONS -->
+
+            <a
+                href="mes-reservations.html"
+            >
+
+                📋 Mes Réservations
+
+            </a>
+
+
+
+            <!-- LOCATIONS -->
+
+            <a
+                href="mes-locations.html"
+            >
+
+                🚗 Mes Locations
+
+            </a>
+
+
+
+            <!-- PAIEMENTS -->
+
+            <a
+                href="mes-paiements.html"
+            >
+
+                💳 Mes Paiements
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================================= -->
+<!-- MAIN -->
+<!-- ================================= -->
+
+<main class="container">
+
+
+
+    <!-- ================================= -->
+    <!-- MESSAGE -->
+    <!-- ================================= -->
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+
+    <!-- ================================= -->
+    <!-- PROFIL CLIENT -->
+    <!-- ================================= -->
+
+    <section class="profile-card">
+
+
+        <!-- AVATAR -->
+
+        <div class="profile-avatar">
+
+            👤
+
+        </div>
+
+
+
+        <!-- INFORMATIONS -->
+
+        <div class="profile-info">
+
+
+            <h2 id="clientFullName">
+
+                Client
+
+            </h2>
+
+
+            <p id="clientEmail">
+
+                -
+
+            </p>
+
+
+            <p id="clientTelephone">
+
+                -
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- DETAILS -->
+
+        <div class="profile-details">
+
+
+            <p>
+
+                <strong>
+                    N° Permis :
+                </strong>
+
+
+                <span id="clientPermis">
+
+                    -
+
+                </span>
+
+            </p>
+
+
+
+            <p>
+
+                <strong>
+                    Adresse :
+                </strong>
+
+
+                <span id="clientAdresse">
+
+                    -
+
+                </span>
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- STATISTIQUES -->
+    <!-- ================================= -->
+
+    <section class="stats-grid">
+
+
+        <!-- TOTAL RESERVATIONS -->
+
+        <div class="stat-card">
+
+
+            <div class="icon">
+
+                📅
+
+            </div>
+
+
+            <div>
+
+                <span>
+
+                    Réservations
+
+                </span>
+
+
+                <strong id="totalReservations">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- EN ATTENTE -->
+
+        <div class="stat-card">
+
+
+            <div class="icon">
+
+                ⏳
+
+            </div>
+
+
+            <div>
+
+                <span>
+
+                    En attente
+
+                </span>
+
+
+                <strong id="reservationsAttente">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- CONFIRMEES -->
+
+        <div class="stat-card">
+
+
+            <div class="icon">
+
+                ✅
+
+            </div>
+
+
+            <div>
+
+                <span>
+
+                    Confirmées
+
+                </span>
+
+
+                <strong id="reservationsConfirmees">
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- MONTANT TOTAL -->
+
+        <div class="stat-card">
+
+
+            <div class="icon">
+
+                💰
+
+            </div>
+
+
+            <div>
+
+                <span>
+
+                    Montant total
+
+                </span>
+
+
+                <strong id="montantTotal">
+
+                    0 MAD
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- MES RESERVATIONS -->
+    <!-- ================================= -->
+
+    <section class="panel">
+
+
+        <!-- PANEL HEADER -->
+
+        <div class="panel-header">
+
+
+            <h2>
+
+                📅 Mes réservations
+
+            </h2>
+
+
+
+            <a
+                href="vehicules.html"
+                class="btn-primary"
+            >
+
+                🚗 Nouvelle réservation
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Voiture
+                        </th>
+
+                        <th>
+                            Dates
+                        </th>
+
+                        <th>
+                            Montant
+                        </th>
+
+                        <th>
+                            Statut
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+
+                <tbody
+                    id="reservationsTable"
+                >
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="loading"
+                        >
+
+                            Chargement...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- MES LOCATIONS -->
+    <!-- ================================= -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+
+            <h2>
+
+                🚗 Mes locations
+
+            </h2>
+
+
+            <a
+                href="mes-locations.html"
+                class="btn-primary"
+            >
+
+                🚗 Voir mes locations
+
+            </a>
+
+
+        </div>
+
+
+
+        <div class="table-container">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Voiture
+                        </th>
+
+                        <th>
+                            Départ
+                        </th>
+
+                        <th>
+                            Retour prévu
+                        </th>
+
+                        <th>
+                            Retour réel
+                        </th>
+
+                        <th>
+                            Statut
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+
+                <tbody
+                    id="locationsTable"
+                >
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="loading"
+                        >
+
+                            Chargement...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- PAIEMENTS + DEGATS -->
+    <!-- ================================= -->
+
+    <div class="two-columns">
+
+
+
+        <!-- ================================= -->
+        <!-- PAIEMENTS -->
+        <!-- ================================= -->
+
+        <section class="panel">
+
+
+            <div class="panel-header">
+
+
+                <h2>
+
+                    💳 Mes paiements
+
+                </h2>
+
+
+
+                <a
+                    href="mes-paiements.html"
+                    class="btn-primary"
+                >
+
+                    💳 Voir tous les paiements
+
+                </a>
+
+
+            </div>
+
+
+
+            <div
+                id="paiementsList"
+                class="cards-list"
+            >
+
+                Chargement...
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- DEGATS -->
+        <!-- ================================= -->
+
+        <section class="panel">
+
+
+            <div class="panel-header">
+
+
+                <h2>
+
+                    🔧 Mes dégâts
+
+                </h2>
+
+
+            </div>
+
+
+
+            <div
+                id="degatsList"
+                class="cards-list"
+            >
+
+                Chargement...
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT DASHBOARD -->
+<!-- ================================= -->
+
+<script src="client-dashboard.js"></script>
+
+
+</body>
+
+</html>

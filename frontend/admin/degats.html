@@ -1,0 +1,3417 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dégâts | GESTCAR</title>
+
+    <link rel="stylesheet"
+          href="../css/design-system.css">
+
+    <style>
+
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px 0 42px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            height: 45px;
+            min-width: 160px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            padding: 0 12px;
+            background: white;
+        }
+
+        .degat-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .degat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+        .degat-card:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 15px 35px rgba(15,23,42,.10);
+        }
+
+        .degat-header {
+            padding: 20px;
+
+            background: linear-gradient(
+                135deg,
+                #fff7ed,
+                #f8fafc
+            );
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .degat-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+
+            background: #f97316;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .degat-main-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .degat-main-info h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .degat-location {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .degat-badge {
+            display: inline-block;
+            margin-top: 7px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .gravite-faible {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .gravite-moyenne {
+            color: #a16207;
+            background: #fefce8;
+        }
+
+        .gravite-grave {
+            color: #c2410c;
+            background: #fff7ed;
+        }
+
+        .gravite-critique {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .gravite-autre {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .degat-body {
+            padding: 18px;
+        }
+
+        .description-box {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .description-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .description-value {
+            color: #334155;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .degat-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .meta-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .repair-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+
+            background: #fff7ed;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .repair-label {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .repair-value {
+            color: #ea580c;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .degat-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .degat-actions button {
+            flex: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            background:
+                rgba(15,23,42,.60);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+
+            background: white;
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 25px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: #f1f5f9;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 45px;
+
+            box-sizing: border-box;
+
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+
+            padding: 0 13px;
+
+            background: #f8fafc;
+
+            outline: none;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+        }
+
+        textarea.form-control {
+            height: 100px;
+            padding-top: 12px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            padding: 18px 25px;
+
+            border-top:
+                1px solid #e5e7eb;
+        }
+
+        .error-box {
+            display: none;
+
+            margin-bottom: 15px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            min-width: 280px;
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            opacity: 0;
+
+            transform:
+                translateY(30px);
+
+            transition: .25s;
+
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform:
+                translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .detail-title {
+            margin: 0 0 5px;
+
+            font-size: 24px;
+
+            color: #0f172a;
+        }
+
+        .detail-subtitle {
+            color: #64748b;
+
+            margin-bottom: 22px;
+        }
+
+        .ai-box {
+            margin-top: 15px;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #eef2ff;
+
+            border:
+                1px solid #c7d2fe;
+        }
+
+        .ai-box strong {
+            color: #4338ca;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    GESTCAR
+                </strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+        <a href="dashboard.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🏠
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+
+        <a href="vehicules.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🚗
+            </span>
+
+            <span>
+                Véhicules
+            </span>
+
+        </a>
+
+
+        <a href="categories.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🏷️
+            </span>
+
+            <span>
+                Catégories
+            </span>
+
+        </a>
+
+
+        <a href="clients.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                👥
+            </span>
+
+            <span>
+                Clients
+            </span>
+
+        </a>
+
+
+        <a href="reservations.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                📅
+            </span>
+
+            <span>
+                Réservations
+            </span>
+
+        </a>
+
+
+        <a href="locations.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🔑
+            </span>
+
+            <span>
+                Locations
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+
+        <a href="paiements.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                💳
+            </span>
+
+            <span>
+                Paiements
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+
+        <a href="entretiens.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🔧
+            </span>
+
+            <span>
+                Entretiens
+            </span>
+
+        </a>
+
+
+        <a href="assurances.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🛡️
+            </span>
+
+            <span>
+                Assurances
+            </span>
+
+        </a>
+
+
+        <a href="degats.html"
+           class="nav-link active">
+
+            <span class="nav-icon">
+                ⚠️
+            </span>
+
+            <span>
+                Dégâts
+            </span>
+
+        </a>
+
+
+        <a href="photos.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                📷
+            </span>
+
+            <span>
+                Photos
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+
+        <a href="analyses.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                🤖
+            </span>
+
+            <span>
+                Analyses IA
+            </span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+
+        <a href="utilisateurs.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                👤
+            </span>
+
+            <span>
+                Utilisateurs
+            </span>
+
+        </a>
+
+
+        <a href="profil.html"
+           class="nav-link">
+
+            <span class="nav-icon">
+                ⚙️
+            </span>
+
+            <span>
+                Mon profil
+            </span>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()">
+
+                ☰
+
+            </button>
+
+
+            <div>
+
+                <div class="page-title">
+                    Dégâts
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion des dégâts des véhicules
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadDegats()"
+                title="Actualiser">
+
+                🔄
+
+            </button>
+
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar">
+
+                    AD
+
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Administrateur
+                    </strong>
+
+                    <span id="userRole">
+                        Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()">
+
+                Déconnexion
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+
+        <div class="welcome">
+
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h1>
+                        Dégâts des véhicules ⚠️
+                    </h1>
+
+                    <p>
+                        Ajoutez, modifiez et gérez les dégâts constatés.
+                    </p>
+
+                </div>
+
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openAddModal()">
+
+                        ➕ Ajouter un dégât
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher description, véhicule, client..."
+                    oninput="filterDegats()">
+
+            </div>
+
+
+            <select
+                id="graviteFilter"
+                class="filter-select"
+                onchange="filterDegats()">
+
+                <option value="">
+                    Toutes les gravités
+                </option>
+
+                <option value="faible">
+                    Faible
+                </option>
+
+                <option value="moyenne">
+                    Moyenne
+                </option>
+
+                <option value="grave">
+                    Grave
+                </option>
+
+                <option value="critique">
+                    Critique
+                </option>
+
+            </select>
+
+
+            <select
+                id="statutFilter"
+                class="filter-select"
+                onchange="filterDegats()">
+
+                <option value="">
+                    Tous les statuts
+                </option>
+
+                <option value="constate">
+                    Constaté
+                </option>
+
+                <option value="en_reparation">
+                    En réparation
+                </option>
+
+                <option value="repare">
+                    Réparé
+                </option>
+
+            </select>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()">
+
+                Réinitialiser
+
+            </button>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading">
+
+            <span class="spinner"></span>
+
+            Chargement des dégâts...
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;">
+
+        </div>
+
+
+        <!-- GRID -->
+
+        <div
+            id="degatGrid"
+            class="degat-grid">
+
+        </div>
+
+
+        <!-- EMPTY -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;">
+
+            <div class="empty-icon">
+                ⚠️
+            </div>
+
+            <h3>
+                Aucun dégât trouvé
+            </h3>
+
+            <p>
+                Aucun dégât ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     ADD / EDIT MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="degatModal">
+
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Ajouter un dégât
+            </h2>
+
+
+            <button
+                class="modal-close"
+                onclick="closeModal()">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <form id="degatForm">
+
+
+            <div class="modal-body">
+
+
+                <div
+                    id="formError"
+                    class="error-box">
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- LOCATION -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Location *
+                        </label>
+
+                        <select
+                            id="id_location"
+                            name="id_location"
+                            class="form-control"
+                            required>
+
+                            <option value="">
+                                Sélectionner une location
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- GRAVITE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Gravité *
+                        </label>
+
+                        <select
+                            id="gravite"
+                            name="gravite"
+                            class="form-control"
+                            required>
+
+                            <option value="">
+                                Sélectionner
+                            </option>
+
+                            <option value="faible">
+                                Faible
+                            </option>
+
+                            <option value="moyenne">
+                                Moyenne
+                            </option>
+
+                            <option value="grave">
+                                Grave
+                            </option>
+
+                            <option value="critique">
+                                Critique
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full">
+
+                        <label>
+                            Description *
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            class="form-control"
+                            placeholder="Décrire le dégât..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <!-- COUT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Coût de réparation
+                        </label>
+
+                        <input
+                            type="number"
+                            id="cout_reparation"
+                            name="cout_reparation"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                            value="0">
+
+                    </div>
+
+
+                    <!-- RESPONSABLE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Responsable
+                        </label>
+
+                        <select
+                            id="responsable"
+                            name="responsable"
+                            class="form-control">
+
+                            <option value="CLIENT">
+                                Client
+                            </option>
+
+                            <option value="AGENCE">
+                                Agence
+                            </option>
+
+                            <option value="INCONNU">
+                                Inconnu
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Statut
+                        </label>
+
+                        <select
+                            id="statut"
+                            name="statut"
+                            class="form-control">
+
+                            <option value="constate">
+                                Constaté
+                            </option>
+
+                            <option value="en_reparation">
+                                En réparation
+                            </option>
+
+                            <option value="repare">
+                                Réparé
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- LOCALISATION -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Localisation
+                        </label>
+
+                        <input
+                            type="text"
+                            id="localisation"
+                            name="localisation"
+                            class="form-control"
+                            placeholder="Ex: Pare-chocs avant">
+
+                    </div>
+
+
+                    <!-- ANALYSE IA -->
+
+                    <div class="form-group full">
+
+                        <label>
+                            Analyse IA (optionnel)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="id_analyse"
+                            name="id_analyse"
+                            class="form-control"
+                            min="1"
+                            placeholder="ID de l'analyse IA">
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()">
+
+                    Annuler
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveButton">
+
+                    Ajouter
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="detailsModal">
+
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Détails du dégât
+            </h2>
+
+
+            <button
+                class="modal-close"
+                onclick="closeDetails()">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="detailsContent">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast">
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE =
+    "../../backend/api";
+
+const DEGATS_API =
+    API_BASE + "/degats";
+
+const LOCATIONS_API =
+    API_BASE + "/locations";
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let degats = [];
+
+let locations = [];
+
+let editingId = null;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const degatGrid =
+    document.getElementById(
+        "degatGrid"
+    );
+
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+
+const errorBox =
+    document.getElementById(
+        "error"
+    );
+
+
+const emptyState =
+    document.getElementById(
+        "emptyState"
+    );
+
+
+const degatModal =
+    document.getElementById(
+        "degatModal"
+    );
+
+
+const detailsModal =
+    document.getElementById(
+        "detailsModal"
+    );
+
+
+const degatForm =
+    document.getElementById(
+        "degatForm"
+    );
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+
+                credentials: "include",
+
+                ...options,
+
+                headers: {
+
+                    "Accept":
+                        "application/json",
+
+                    ...(options.headers || {})
+
+                }
+
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   LOAD DEGATS
+===================================================== */
+
+async function loadDegats() {
+
+    loading.style.display =
+        "block";
+
+    errorBox.style.display =
+        "none";
+
+    emptyState.style.display =
+        "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                DEGATS_API + "/"
+            );
+
+
+        console.log(
+            "DEGATS API:",
+            result
+        );
+
+
+        degats =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display =
+            "none";
+
+
+        filterDegats();
+
+
+    } catch (error) {
+
+        console.error(
+            "LOAD DEGATS:",
+            error
+        );
+
+
+        loading.style.display =
+            "none";
+
+
+        errorBox.textContent =
+            error.message;
+
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD LOCATIONS
+===================================================== */
+
+async function loadLocations() {
+
+    const select =
+        document.getElementById(
+            "id_location"
+        );
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                LOCATIONS_API + "/"
+            );
+
+
+        locations =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        select.innerHTML = `
+            <option value="">
+                Sélectionner une location
+            </option>
+        `;
+
+
+        locations.forEach(
+            location => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    location.id_location;
+
+
+                const id =
+                    location.id_location;
+
+
+                const vehicle =
+                    [
+                        location.marque,
+                        location.modele
+                    ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+                const date =
+                    location.date_depart ||
+                    "";
+
+
+                option.textContent =
+                    vehicle
+                        ? `Location #${id} — ${vehicle}`
+                        : `Location #${id}`;
+
+
+                select.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+    } catch (error) {
+
+        console.warn(
+            "LOCATIONS:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderDegats(list) {
+
+    degatGrid.innerHTML =
+        "";
+
+
+    if (!list.length) {
+
+        emptyState.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    emptyState.style.display =
+        "none";
+
+
+    list.forEach(
+        degat => {
+
+            degatGrid.appendChild(
+                createDegatCard(
+                    degat
+                )
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+function createDegatCard(
+    degat
+) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "degat-card";
+
+
+    const id =
+        Number(
+            degat.id_degat
+        );
+
+
+    const vehicle =
+        [
+            degat.marque,
+            degat.modele
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() ||
+        "Véhicule";
+
+
+    const client =
+        [
+            degat.prenom,
+            degat.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() ||
+        "Client";
+
+
+    const gravite =
+        normalizeValue(
+            degat.gravite
+        );
+
+
+    const status =
+        normalizeValue(
+            degat.statut
+        );
+
+
+    card.innerHTML = `
+
+        <div class="degat-header">
+
+            <div class="degat-icon">
+                ⚠️
+            </div>
+
+
+            <div class="degat-main-info">
+
+                <h3>
+                    ${escapeHtml(vehicle)}
+                </h3>
+
+
+                <div class="degat-location">
+
+                    Location #
+                    ${escapeHtml(
+                        degat.id_location
+                    )}
+
+                    ${
+                        client !== "Client"
+                            ? " — " +
+                              escapeHtml(client)
+                            : ""
+                    }
+
+                </div>
+
+
+                <span class="
+                    degat-badge
+                    ${getGraviteClass(gravite)}
+                ">
+
+                    ${escapeHtml(
+                        formatGravite(
+                            degat.gravite
+                        )
+                    )}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="degat-body">
+
+
+            <div class="description-box">
+
+                <span class="description-label">
+                    Description
+                </span>
+
+
+                <div class="description-value">
+
+                    ${escapeHtml(
+                        degat.description ||
+                        "Aucune description"
+                    )}
+
+                </div>
+
+            </div>
+
+
+            <div class="degat-meta">
+
+                ${metaItem(
+                    "Responsable",
+                    formatResponsable(
+                        degat.responsable
+                    )
+                )}
+
+                ${metaItem(
+                    "Statut",
+                    formatStatut(
+                        degat.statut
+                    )
+                )}
+
+                ${metaItem(
+                    "Localisation",
+                    degat.localisation
+                )}
+
+                ${metaItem(
+                    "Date constat",
+                    formatDate(
+                        degat.date_constat
+                    )
+                )}
+
+            </div>
+
+
+            <div class="repair-box">
+
+                <span class="repair-label">
+                    💰 Coût réparation
+                </span>
+
+
+                <span class="repair-value">
+
+                    ${formatMoney(
+                        degat.cout_reparation
+                    )}
+
+                </span>
+
+            </div>
+
+
+            <div class="degat-actions">
+
+
+                <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="showDetails(${id})">
+
+                    👁️ Détails
+
+                </button>
+
+
+                <button
+                    class="btn btn-primary btn-sm"
+                    onclick="editDegat(${id})">
+
+                    ✏️ Modifier
+
+                </button>
+
+
+                <button
+                    class="btn btn-danger btn-sm"
+                    onclick="deleteDegat(${id})">
+
+                    🗑️
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   META ITEM
+===================================================== */
+
+function metaItem(
+    label,
+    value
+) {
+
+    return `
+
+        <div class="meta-item">
+
+            <span class="meta-label">
+
+                ${escapeHtml(label)}
+
+            </span>
+
+
+            <span class="meta-value">
+
+                ${escapeHtml(
+                    value == null ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function filterDegats() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const gravite =
+        normalizeValue(
+            document.getElementById(
+                "graviteFilter"
+            ).value
+        );
+
+
+    const statut =
+        normalizeValue(
+            document.getElementById(
+                "statutFilter"
+            ).value
+        );
+
+
+    const filtered =
+        degats.filter(
+            degat => {
+
+                const vehicle =
+                    [
+                        degat.marque,
+                        degat.modele
+                    ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+                const client =
+                    [
+                        degat.nom,
+                        degat.prenom
+                    ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+                const text = [
+
+                    degat.description,
+
+                    degat.localisation,
+
+                    degat.responsable,
+
+                    degat.statut,
+
+                    degat.gravite,
+
+                    vehicle,
+
+                    client,
+
+                    degat.id_location
+
+                ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+
+
+                const degatGravite =
+                    normalizeValue(
+                        degat.gravite
+                    );
+
+
+                const degatStatut =
+                    normalizeValue(
+                        degat.statut
+                    );
+
+
+                return (
+
+                    text.includes(search)
+
+                    &&
+
+                    (
+                        !gravite ||
+                        degatGravite ===
+                        gravite
+                    )
+
+                    &&
+
+                    (
+                        !statut ||
+                        degatStatut ===
+                        statut
+                    )
+
+                );
+
+            }
+        );
+
+
+    renderDegats(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetFilters() {
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "graviteFilter"
+    ).value = "";
+
+
+    document.getElementById(
+        "statutFilter"
+    ).value = "";
+
+
+    renderDegats(
+        degats
+    );
+
+}
+
+
+/* =====================================================
+   ADD MODAL
+===================================================== */
+
+async function openAddModal() {
+
+    editingId =
+        null;
+
+
+    degatForm.reset();
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Ajouter un dégât";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Ajouter";
+
+
+    document.getElementById(
+        "statut"
+    ).value =
+        "constate";
+
+
+    document.getElementById(
+        "responsable"
+    ).value =
+        "CLIENT";
+
+
+    hideFormError();
+
+
+    await loadLocations();
+
+
+    degatModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   EDIT
+===================================================== */
+
+async function editDegat(id) {
+
+    const degat =
+        degats.find(
+            item =>
+                Number(
+                    item.id_degat
+                ) === Number(id)
+        );
+
+
+    if (!degat) {
+
+        showToast(
+            "Dégât introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    editingId =
+        Number(id);
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Modifier le dégât";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Enregistrer";
+
+
+    hideFormError();
+
+
+    await loadLocations();
+
+
+    setValue(
+        "id_location",
+        degat.id_location
+    );
+
+
+    setValue(
+        "description",
+        degat.description
+    );
+
+
+    setValue(
+        "gravite",
+        degat.gravite
+    );
+
+
+    setValue(
+        "cout_reparation",
+        degat.cout_reparation
+    );
+
+
+    setValue(
+        "responsable",
+        degat.responsable
+    );
+
+
+    setValue(
+        "statut",
+        degat.statut
+    );
+
+
+    setValue(
+        "localisation",
+        degat.localisation
+    );
+
+
+    setValue(
+        "id_analyse",
+        degat.id_analyse
+    );
+
+
+    degatModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+degatForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const saveButton =
+            document.getElementById(
+                "saveButton"
+            );
+
+
+        saveButton.disabled =
+            true;
+
+
+        saveButton.textContent =
+            "Enregistrement...";
+
+
+        hideFormError();
+
+
+        try {
+
+            const formData =
+                new FormData(
+                    degatForm
+                );
+
+
+            let url =
+                DEGATS_API + "/";
+
+
+            /*
+            |--------------------------------------------------
+            | UPDATE
+            |--------------------------------------------------
+            */
+
+            if (
+                editingId !== null
+            ) {
+
+                formData.append(
+                    "_method",
+                    "PUT"
+                );
+
+
+                /*
+                IMPORTANT:
+                Ton API attend $_POST["id"]
+                */
+
+                formData.append(
+                    "id",
+                    editingId
+                );
+
+            }
+
+
+            /*
+            |--------------------------------------------------
+            | CREATE
+            |--------------------------------------------------
+            */
+
+            const result =
+                await apiRequest(
+                    url,
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+
+            showToast(
+                result.message ||
+                "Dégât enregistré avec succès.",
+                "success"
+            );
+
+
+            closeModal();
+
+
+            await loadDegats();
+
+
+        } catch (error) {
+
+            console.error(
+                "SAVE DEGAT:",
+                error
+            );
+
+
+            showFormError(
+                error.message
+            );
+
+        } finally {
+
+            saveButton.disabled =
+                false;
+
+
+            saveButton.textContent =
+                editingId !== null
+                    ? "Enregistrer"
+                    : "Ajouter";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+async function deleteDegat(id) {
+
+    const degat =
+        degats.find(
+            item =>
+                Number(
+                    item.id_degat
+                ) === Number(id)
+        );
+
+
+    if (!degat) {
+
+        showToast(
+            "Dégât introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Voulez-vous vraiment supprimer ce dégât ?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        /*
+        Ton API supporte:
+        POST + _method=DELETE
+        */
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "_method",
+            "DELETE"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                DEGATS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Dégât supprimé avec succès.",
+            "success"
+        );
+
+
+        await loadDegats();
+
+
+    } catch (error) {
+
+        console.error(
+            "DELETE DEGAT:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+function showDetails(id) {
+
+    const degat =
+        degats.find(
+            item =>
+                Number(
+                    item.id_degat
+                ) === Number(id)
+        );
+
+
+    if (!degat) {
+
+        showToast(
+            "Dégât introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const vehicle =
+        [
+            degat.marque,
+            degat.modele
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() ||
+        "Véhicule";
+
+
+    const client =
+        [
+            degat.prenom,
+            degat.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() ||
+        "Client";
+
+
+    document.getElementById(
+        "detailsContent"
+    ).innerHTML = `
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:25px;
+        ">
+
+
+            <div class="degat-icon"
+                 style="
+                    width:70px;
+                    height:70px;
+                    font-size:28px;
+                 ">
+
+                ⚠️
+
+            </div>
+
+
+            <div>
+
+                <h2 class="detail-title">
+
+                    ${escapeHtml(
+                        vehicle
+                    )}
+
+                </h2>
+
+
+                <div class="detail-subtitle">
+
+                    Location #
+                    ${escapeHtml(
+                        degat.id_location
+                    )}
+
+                    ${
+                        client !== "Client"
+                            ? " — " +
+                              escapeHtml(client)
+                            : ""
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="description-box">
+
+            <span class="description-label">
+                Description
+            </span>
+
+
+            <div class="description-value">
+
+                ${escapeHtml(
+                    degat.description ||
+                    "—"
+                )}
+
+            </div>
+
+        </div>
+
+
+        <div class="degat-meta">
+
+
+            ${metaItem(
+                "Gravité",
+                formatGravite(
+                    degat.gravite
+                )
+            )}
+
+
+            ${metaItem(
+                "Statut",
+                formatStatut(
+                    degat.statut
+                )
+            )}
+
+
+            ${metaItem(
+                "Responsable",
+                formatResponsable(
+                    degat.responsable
+                )
+            )}
+
+
+            ${metaItem(
+                "Localisation",
+                degat.localisation
+            )}
+
+
+            ${metaItem(
+                "Date constat",
+                formatDate(
+                    degat.date_constat
+                )
+            )}
+
+
+            ${metaItem(
+                "ID Analyse IA",
+                degat.id_analyse
+            )}
+
+        </div>
+
+
+        <div class="repair-box"
+             style="margin-top:15px;">
+
+            <span class="repair-label">
+
+                💰 Coût réparation
+
+            </span>
+
+
+            <span class="repair-value">
+
+                ${formatMoney(
+                    degat.cout_reparation
+                )}
+
+            </span>
+
+        </div>
+
+
+        ${
+            degat.id_analyse
+                ? `
+
+                    <div class="ai-box">
+
+                        🤖
+                        <strong>
+                            Analyse IA associée
+                        </strong>
+
+                        <p style="
+                            margin:8px 0 0;
+                            color:#475569;
+                            font-size:12px;
+                        ">
+
+                            Ce dégât est associé
+                            à l'analyse IA
+                            #${escapeHtml(
+                                degat.id_analyse
+                            )}.
+
+                        </p>
+
+                    </div>
+
+                  `
+                : ""
+        }
+
+    `;
+
+
+    detailsModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+function closeModal() {
+
+    degatModal.classList.remove(
+        "show"
+    );
+
+
+    hideFormError();
+
+}
+
+
+function closeDetails() {
+
+    detailsModal.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function setValue(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (element) {
+
+        element.value =
+            value ?? "";
+
+    }
+
+}
+
+
+function normalizeValue(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .replace(
+            /[\s-]+/g,
+            "_"
+        );
+
+}
+
+
+/* =====================================================
+   GRAVITE
+===================================================== */
+
+function formatGravite(
+    gravite
+) {
+
+    const value =
+        normalizeValue(
+            gravite
+        );
+
+
+    const map = {
+
+        faible:
+            "Faible",
+
+        moyenne:
+            "Moyenne",
+
+        moyen:
+            "Moyenne",
+
+        grave:
+            "Grave",
+
+        critique:
+            "Critique"
+
+    };
+
+
+    return map[value] ||
+        gravite ||
+        "—";
+
+}
+
+
+function getGraviteClass(
+    gravite
+) {
+
+    const value =
+        normalizeValue(
+            gravite
+        );
+
+
+    if (value === "faible") {
+
+        return "gravite-faible";
+
+    }
+
+
+    if (
+        value === "moyenne" ||
+        value === "moyen"
+    ) {
+
+        return "gravite-moyenne";
+
+    }
+
+
+    if (value === "grave") {
+
+        return "gravite-grave";
+
+    }
+
+
+    if (value === "critique") {
+
+        return "gravite-critique";
+
+    }
+
+
+    return "gravite-autre";
+
+}
+
+
+/* =====================================================
+   STATUT
+===================================================== */
+
+function formatStatut(
+    statut
+) {
+
+    const value =
+        normalizeValue(
+            statut
+        );
+
+
+    const map = {
+
+        constate:
+            "Constaté",
+
+        en_reparation:
+            "En réparation",
+
+        repare:
+            "Réparé",
+
+        termine:
+            "Terminé"
+
+    };
+
+
+    return map[value] ||
+        statut ||
+        "—";
+
+}
+
+
+/* =====================================================
+   RESPONSABLE
+===================================================== */
+
+function formatResponsable(
+    responsable
+) {
+
+    const value =
+        normalizeValue(
+            responsable
+        );
+
+
+    const map = {
+
+        client:
+            "Client",
+
+        agence:
+            "Agence",
+
+        inconnu:
+            "Inconnu"
+
+    };
+
+
+    return map[value] ||
+        responsable ||
+        "—";
+
+}
+
+
+/* =====================================================
+   MONEY
+===================================================== */
+
+function formatMoney(
+    value
+) {
+
+    const number =
+        Number(value || 0);
+
+
+    return number.toLocaleString(
+        "fr-FR",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    ) + " DH";
+
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+function formatDate(
+    date
+) {
+
+    if (!date) {
+
+        return "—";
+
+    }
+
+
+    const parts =
+        String(date).split("-");
+
+
+    if (
+        parts.length !== 3
+    ) {
+
+        return date;
+
+    }
+
+
+    return (
+        parts[2]
+        + "/"
+        + parts[1]
+        + "/"
+        + parts[0]
+    );
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   FORM ERROR
+===================================================== */
+
+function showFormError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        message ||
+        "Une erreur est survenue.";
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function hideFormError() {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        "";
+
+
+    box.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        + type
+        + " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE
+            + "/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =====================================================
+   SESSION
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                API_BASE
+                + "/auth/check_session.php"
+            );
+
+
+        const user =
+            result.data;
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role === "ADMIN"
+                ? "Administrateur"
+                : (
+                    user.role ||
+                    "Utilisateur"
+                );
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+
+    } catch (error) {
+
+        console.warn(
+            "SESSION:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(
+    name
+) {
+
+    if (!name) {
+
+        return "AD";
+
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   OUTSIDE CLICK
+===================================================== */
+
+degatModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            degatModal
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+detailsModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            detailsModal
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeModal();
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadLocations();
+
+        await loadDegats();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

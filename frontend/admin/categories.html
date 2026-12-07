@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Catégories | GESTCAR</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/design-system.css"
+    >
+
+    <style>
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        .page-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            padding: 0 15px 0 42px;
+            outline: none;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* =========================================
+           CATEGORY GRID
+        ========================================= */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 20px;
+            transition: .2s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 15px 35px rgba(15,23,42,.10);
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .category-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #0f172a;
+        }
+
+        .category-id {
+            font-size: 11px;
+            color: #94a3b8;
+            background: #f8fafc;
+            padding: 5px 8px;
+            border-radius: 8px;
+        }
+
+        .category-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 10px 0 18px;
+            min-height: 40px;
+        }
+
+        .category-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 11px;
+        }
+
+        .info-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .price-value {
+            color: #2563eb;
+        }
+
+        .caution-value {
+            color: #dc2626;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .category-actions button {
+            flex: 1;
+        }
+
+        /* =========================================
+           EMPTY
+        ========================================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           MODAL
+        ========================================= */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,.60);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 25px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 45px;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            padding: 0 13px;
+            outline: none;
+            font-size: 13px;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+            box-shadow:
+                0 0 0 3px rgba(59,130,246,.10);
+        }
+
+        textarea.form-control {
+            height: auto;
+            min-height: 100px;
+            padding: 12px 13px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 18px 25px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* =========================================
+           TOAST
+        ========================================= */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            min-width: 280px;
+            max-width: 400px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            color: white;
+            font-size: 13px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.20);
+            transform: translateY(30px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s;
+            z-index: 10000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>GESTCAR</strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+        <a
+            href="dashboard.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+        <a
+            href="vehicules.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">🚗</span>
+            <span>Véhicules</span>
+        </a>
+
+        <a
+            href="categories.html"
+            class="nav-link active"
+        >
+            <span class="nav-icon">🏷️</span>
+            <span>Catégories</span>
+        </a>
+
+        <a
+            href="clients.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">👥</span>
+            <span>Clients</span>
+        </a>
+
+        <a
+            href="reservations.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">📅</span>
+            <span>Réservations</span>
+        </a>
+
+        <a
+            href="locations.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">🔑</span>
+            <span>Locations</span>
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+        <a
+            href="paiements.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">💳</span>
+            <span>Paiements</span>
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+        <a
+            href="entretiens.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">🔧</span>
+            <span>Entretiens</span>
+        </a>
+
+        <a
+            href="assurances.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">🛡️</span>
+            <span>Assurances</span>
+        </a>
+
+        <a
+            href="degats.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">⚠️</span>
+            <span>Dégâts</span>
+        </a>
+
+        <a
+            href="photos.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">📷</span>
+            <span>Photos</span>
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+        <a
+            href="analyses.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">🤖</span>
+            <span>Analyses IA</span>
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+        <a
+            href="utilisateurs.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">👤</span>
+            <span>Utilisateurs</span>
+        </a>
+
+        <a
+            href="profil.html"
+            class="nav-link"
+        >
+            <span class="nav-icon">⚙️</span>
+            <span>Mon profil</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <div class="page-title">
+                    Catégories
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion des catégories de véhicules
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadCategories()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Amine Admin
+                    </strong>
+
+                    <span id="userRole">
+                        Administrateur
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+
+        <!-- HEADER -->
+
+        <div class="welcome">
+
+            <div
+                style="
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    gap:15px;
+                    flex-wrap:wrap;
+                "
+            >
+
+                <div>
+
+                    <h1>
+                        Catégories 🏷️
+                    </h1>
+
+                    <p>
+                        Organisez les véhicules par catégorie et définissez leurs tarifs.
+                    </p>
+
+                </div>
+
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openAddModal()"
+                    >
+                        ➕ Ajouter une catégorie
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher une catégorie..."
+                    oninput="filterCategories()"
+                >
+
+            </div>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()"
+            >
+                Réinitialiser
+            </button>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+
+            <span class="spinner"></span>
+
+            Chargement des catégories...
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+        <!-- GRID -->
+
+        <div
+            id="categoryGrid"
+            class="category-grid"
+        ></div>
+
+
+        <!-- EMPTY -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;"
+        >
+
+            <div class="empty-icon">
+                🏷️
+            </div>
+
+            <h3>
+                Aucune catégorie trouvée
+            </h3>
+
+            <p>
+                Aucune catégorie ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================
+     MODAL
+========================================= -->
+
+<div
+    class="modal-overlay"
+    id="categoryModal"
+>
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Ajouter une catégorie
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="categoryForm">
+
+            <div class="modal-body">
+
+
+                <div
+                    id="formError"
+                    class="error-message"
+                    style="display:none;"
+                ></div>
+
+
+                <div class="form-group">
+
+                    <label for="nom">
+                        Nom *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        class="form-control"
+                        placeholder="Ex: Économique"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        class="form-control"
+                        placeholder="Description de la catégorie..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="prix_journalier">
+                        Prix journalier (DH) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="prix_journalier"
+                        class="form-control"
+                        min="0"
+                        step="0.01"
+                        placeholder="250.00"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="caution">
+                        Caution (DH) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="caution"
+                        class="form-control"
+                        min="0"
+                        step="0.01"
+                        placeholder="2000.00"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveButton"
+                >
+                    Ajouter
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+/* =========================================
+   CONFIG
+========================================= */
+
+const API_BASE =
+    "../../backend/api";
+
+const CATEGORIES_API =
+    API_BASE + "/categories/";
+
+let categories = [];
+
+let editingId = null;
+
+
+/* =========================================
+   API REQUEST
+========================================= */
+
+async function apiRequest(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                credentials: "include",
+                ...options
+            }
+        );
+
+    const text =
+        await response.text();
+
+    console.log(
+        "SERVER RESPONSE:",
+        text
+    );
+
+    let result;
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch (error) {
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+    return result;
+}
+
+
+/* =========================================
+   LOAD
+========================================= */
+
+async function loadCategories() {
+
+    const loading =
+        document.getElementById(
+            "loading"
+        );
+
+    const error =
+        document.getElementById(
+            "error"
+        );
+
+    const grid =
+        document.getElementById(
+            "categoryGrid"
+        );
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+
+    loading.style.display =
+        "block";
+
+    error.style.display =
+        "none";
+
+    grid.innerHTML =
+        "";
+
+    empty.style.display =
+        "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                CATEGORIES_API,
+                {
+                    method: "GET",
+                    headers: {
+                        "Accept":
+                            "application/json"
+                    }
+                }
+            );
+
+
+        categories =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display =
+            "none";
+
+
+        if (!categories.length) {
+
+            empty.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        renderCategories(
+            categories
+        );
+
+
+    } catch (err) {
+
+        console.error(
+            "Categories:",
+            err
+        );
+
+        loading.style.display =
+            "none";
+
+        error.style.display =
+            "block";
+
+        error.textContent =
+            err.message ||
+            "Erreur lors du chargement.";
+
+    }
+
+}
+
+
+/* =========================================
+   RENDER
+========================================= */
+
+function renderCategories(
+    list
+) {
+
+    const grid =
+        document.getElementById(
+            "categoryGrid"
+        );
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+
+    grid.innerHTML =
+        "";
+
+
+    if (!list.length) {
+
+        empty.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    empty.style.display =
+        "none";
+
+
+    list.forEach(
+        category => {
+
+            grid.appendChild(
+                createCategoryCard(
+                    category
+                )
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+function createCategoryCard(
+    category
+) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+    card.className =
+        "category-card";
+
+
+    card.innerHTML = `
+
+        <div class="category-icon">
+            🏷️
+        </div>
+
+
+        <div class="category-header">
+
+            <h3>
+                ${escapeHtml(
+                    category.nom || "Sans nom"
+                )}
+            </h3>
+
+            <span class="category-id">
+                #${escapeHtml(
+                    category.id_categorie
+                )}
+            </span>
+
+        </div>
+
+
+        <div class="category-description">
+
+            ${escapeHtml(
+                category.description ||
+                "Aucune description."
+            )}
+
+        </div>
+
+
+        <div class="category-info">
+
+            <div class="info-box">
+
+                <span class="info-label">
+                    Prix / jour
+                </span>
+
+                <span class="
+                    info-value
+                    price-value
+                ">
+                    ${formatPrice(
+                        category.prix_journalier
+                    )} DH
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-label">
+                    Caution
+                </span>
+
+                <span class="
+                    info-value
+                    caution-value
+                ">
+                    ${formatPrice(
+                        category.caution
+                    )} DH
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="category-actions">
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="
+                    editCategory(
+                        ${Number(
+                            category.id_categorie
+                        )}
+                    )
+                "
+            >
+                ✏️ Modifier
+            </button>
+
+
+            <button
+                class="btn btn-danger btn-sm"
+                onclick="
+                    deleteCategory(
+                        ${Number(
+                            category.id_categorie
+                        )}
+                    )
+                "
+            >
+                🗑️ Supprimer
+            </button>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+function filterCategories() {
+
+    const search =
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const filtered =
+        categories.filter(
+            category => {
+
+                const text = [
+
+                    category.nom,
+
+                    category.description
+
+                ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+
+
+                return text.includes(
+                    search
+                );
+
+            }
+        );
+
+
+    renderCategories(
+        filtered
+    );
+
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+function resetFilters() {
+
+    document
+        .getElementById(
+            "searchInput"
+        )
+        .value =
+        "";
+
+    renderCategories(
+        categories
+    );
+
+}
+
+
+/* =========================================
+   ADD
+========================================= */
+
+function openAddModal() {
+
+    editingId =
+        null;
+
+
+    document
+        .getElementById(
+            "modalTitle"
+        )
+        .textContent =
+        "Ajouter une catégorie";
+
+
+    document
+        .getElementById(
+            "categoryForm"
+        )
+        .reset();
+
+
+    document
+        .getElementById(
+            "saveButton"
+        )
+        .textContent =
+        "Ajouter";
+
+
+    hideFormError();
+
+
+    document
+        .getElementById(
+            "categoryModal"
+        )
+        .classList.add(
+            "show"
+        );
+
+}
+
+
+/* =========================================
+   EDIT
+========================================= */
+
+function editCategory(
+    id
+) {
+
+    const category =
+        categories.find(
+            item =>
+                Number(
+                    item.id_categorie
+                ) === Number(id)
+        );
+
+
+    if (!category) {
+
+        showToast(
+            "Catégorie introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    editingId =
+        Number(id);
+
+
+    document
+        .getElementById(
+            "modalTitle"
+        )
+        .textContent =
+        "Modifier la catégorie";
+
+
+    document
+        .getElementById(
+            "nom"
+        )
+        .value =
+        category.nom || "";
+
+
+    document
+        .getElementById(
+            "description"
+        )
+        .value =
+        category.description || "";
+
+
+    document
+        .getElementById(
+            "prix_journalier"
+        )
+        .value =
+        category.prix_journalier ?? "";
+
+
+    document
+        .getElementById(
+            "caution"
+        )
+        .value =
+        category.caution ?? "";
+
+
+    document
+        .getElementById(
+            "saveButton"
+        )
+        .textContent =
+        "Enregistrer";
+
+
+    hideFormError();
+
+
+    document
+        .getElementById(
+            "categoryModal"
+        )
+        .classList.add(
+            "show"
+        );
+
+}
+
+
+/* =========================================
+   SAVE
+========================================= */
+
+document
+    .getElementById(
+        "categoryForm"
+    )
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const saveButton =
+                document.getElementById(
+                    "saveButton"
+                );
+
+
+            saveButton.disabled =
+                true;
+
+            saveButton.textContent =
+                "Enregistrement...";
+
+
+            hideFormError();
+
+
+            try {
+
+                const formData =
+                    new FormData();
+
+
+                formData.append(
+                    "nom",
+                    document
+                        .getElementById(
+                            "nom"
+                        )
+                        .value
+                        .trim()
+                );
+
+
+                formData.append(
+                    "description",
+                    document
+                        .getElementById(
+                            "description"
+                        )
+                        .value
+                        .trim()
+                );
+
+
+                formData.append(
+                    "prix_journalier",
+                    document
+                        .getElementById(
+                            "prix_journalier"
+                        )
+                        .value
+                );
+
+
+                formData.append(
+                    "caution",
+                    document
+                        .getElementById(
+                            "caution"
+                        )
+                        .value
+                );
+
+
+                if (
+                    editingId !== null
+                ) {
+
+                    formData.append(
+                        "_method",
+                        "PUT"
+                    );
+
+                    formData.append(
+                        "id",
+                        editingId
+                    );
+
+                }
+
+
+                const result =
+                    await apiRequest(
+                        CATEGORIES_API,
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                showToast(
+                    result.message ||
+                    "Catégorie enregistrée avec succès.",
+                    "success"
+                );
+
+
+                closeModal();
+
+
+                await loadCategories();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Save category:",
+                    error
+                );
+
+
+                showFormError(
+                    error.message
+                );
+
+            } finally {
+
+                saveButton.disabled =
+                    false;
+
+                saveButton.textContent =
+                    editingId !== null
+                        ? "Enregistrer"
+                        : "Ajouter";
+
+            }
+
+        }
+    );
+
+
+/* =========================================
+   DELETE
+========================================= */
+
+async function deleteCategory(
+    id
+) {
+
+    const category =
+        categories.find(
+            item =>
+                Number(
+                    item.id_categorie
+                ) === Number(id)
+        );
+
+
+    if (!category) {
+
+        showToast(
+            "Catégorie introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            `Voulez-vous vraiment supprimer la catégorie "${category.nom}" ?`
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "_method",
+            "DELETE"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                CATEGORIES_API,
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Catégorie supprimée avec succès.",
+            "success"
+        );
+
+
+        await loadCategories();
+
+
+    } catch (error) {
+
+        console.error(
+            "Delete category:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+function closeModal() {
+
+    document
+        .getElementById(
+            "categoryModal"
+        )
+        .classList.remove(
+            "show"
+        );
+
+    hideFormError();
+
+}
+
+
+/* =========================================
+   FORM ERROR
+========================================= */
+
+function showFormError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function hideFormError() {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        "";
+
+    box.style.display =
+        "none";
+
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        + type
+        + " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =========================================
+   PRICE
+========================================= */
+
+function formatPrice(
+    value
+) {
+
+    const number =
+        Number(value);
+
+
+    if (
+        Number.isNaN(number)
+    ) {
+
+        return "0.00";
+
+    }
+
+
+    return number.toLocaleString(
+        "fr-FR",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHtml(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE
+            + "/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =========================================
+   USER SESSION
+========================================= */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                API_BASE
+                + "/auth/check_session.php",
+                {
+                    method: "GET",
+                    headers: {
+                        "Accept":
+                            "application/json"
+                    }
+                }
+            );
+
+
+        const user =
+            result.data?.user;
+
+
+        if (!user) {
+
+            return;
+
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role === "ADMIN"
+                ? "Administrateur"
+                : user.role;
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+    } catch (error) {
+
+        console.warn(
+            "Session:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   INITIALS
+========================================= */
+
+function getInitials(
+    name
+) {
+
+    if (!name) {
+
+        return "AD";
+
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+/* =========================================
+   CLOSE OUTSIDE
+========================================= */
+
+document
+    .getElementById(
+        "categoryModal"
+    )
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+
+/* =========================================
+   ESC
+========================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   INIT
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadCategories();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

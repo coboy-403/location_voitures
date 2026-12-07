@@ -1,0 +1,3602 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mon profil | GESTCAR</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/variables.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/layout.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/buttons.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/responsive.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background: #f6f8fc;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        /* =====================================================
+           LAYOUT
+        ====================================================== */
+
+        .dashboard-wrapper {
+            min-height: 100vh;
+            background: #f6f8fc;
+        }
+
+        /* =====================================================
+           SIDEBAR
+        ====================================================== */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+
+            width: 250px;
+
+            display: flex;
+            flex-direction: column;
+
+            background: #111827;
+            color: #ffffff;
+
+            z-index: 1000;
+
+            transition: transform 0.25s ease;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+            color: #ffffff;
+
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand-text h2 {
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           NAVIGATION
+        ====================================================== */
+
+        .sidebar-nav {
+            flex: 1;
+
+            padding: 20px 12px;
+
+            overflow-y: auto;
+        }
+
+        .nav-title {
+            padding: 6px 12px 10px;
+
+            color: #6b7280;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            padding: 11px 13px;
+
+            margin-bottom: 4px;
+
+            border-radius: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+            font-weight: 500;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.06);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+        }
+
+        /* =====================================================
+           SIDEBAR FOOTER
+        ====================================================== */
+
+        .sidebar-footer {
+            padding: 15px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.07);
+        }
+
+        .logout-btn {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 10px 12px;
+
+            border: 1px solid
+                rgba(239,68,68,0.18);
+
+            border-radius: 8px;
+
+            background:
+                rgba(239,68,68,0.08);
+
+            color: #fca5a5;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        .main-content {
+            min-height: 100vh;
+
+            margin-left: 250px;
+        }
+
+        /* =====================================================
+           TOPBAR
+        ====================================================== */
+
+        .topbar {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 900;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .menu-btn {
+            display: none;
+
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .page-title {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .page-subtitle {
+            margin: 3px 0 0;
+
+            color: #6b7280;
+
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           USER
+        ====================================================== */
+
+        .user-box {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #111827;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .user-role {
+            margin-top: 2px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            border:
+                1px solid #dbeafe;
+
+            color: #2563eb;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           CONTENT
+        ====================================================== */
+
+        .content {
+            padding: 28px 30px 40px;
+        }
+
+        /* =====================================================
+           WELCOME
+        ====================================================== */
+
+        .welcome-card {
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 22px;
+
+            padding: 26px 28px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb 0%,
+                    #1d4ed8 100%
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 25px
+                rgba(37,99,235,0.14);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-label {
+            display: inline-block;
+
+            margin-bottom: 8px;
+
+            color:
+                rgba(255,255,255,0.78);
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+        }
+
+        .welcome-card h1 {
+            margin: 0 0 7px;
+
+            font-size: 25px;
+            font-weight: 750;
+        }
+
+        .welcome-card p {
+            max-width: 700px;
+
+            margin: 0;
+
+            color:
+                rgba(255,255,255,0.86);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        /* =====================================================
+           ALERTS
+        ====================================================== */
+
+        .profile-alert {
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px 15px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+        }
+
+        .profile-alert.success {
+            display: block;
+
+            border: 1px solid #bbf7d0;
+
+            background: #f0fdf4;
+
+            color: #15803d;
+        }
+
+        .profile-alert.error {
+            display: block;
+
+            border: 1px solid #fecaca;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+        /* =====================================================
+           PROFILE GRID
+        ====================================================== */
+
+        .profile-grid {
+            display: grid;
+
+            grid-template-columns:
+                280px minmax(0, 1fr);
+
+            gap: 20px;
+
+            align-items: start;
+        }
+
+        /* =====================================================
+           PROFILE CARD
+        ====================================================== */
+
+        .profile-card {
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 3px 12px
+                rgba(15,23,42,0.025);
+        }
+
+        .profile-card-header {
+            padding: 19px;
+
+            border-bottom:
+                1px solid #eef0f3;
+        }
+
+        .profile-card-header h2 {
+            margin: 0 0 4px;
+
+            color: #111827;
+
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .profile-card-header p {
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           PROFILE SUMMARY
+        ====================================================== */
+
+        .profile-summary {
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .large-avatar {
+            width: 88px;
+            height: 88px;
+
+            margin: 0 auto 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #dbeafe
+                );
+
+            border:
+                3px solid #dbeafe;
+
+            color: #2563eb;
+
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .summary-name {
+            margin: 0;
+
+            color: #111827;
+
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .summary-email {
+            margin: 5px 0 15px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            word-break: break-word;
+        }
+
+        .client-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .summary-info {
+            margin-top: 20px;
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid #eef0f3;
+
+            text-align: left;
+        }
+
+        .summary-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            padding: 9px 0;
+
+            font-size: 11px;
+        }
+
+        .summary-row span {
+            color: #94a3b8;
+        }
+
+        .summary-row strong {
+            color: #374151;
+
+            text-align: right;
+        }
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .form-card {
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 3px 12px
+                rgba(15,23,42,0.025);
+        }
+
+        .form-section {
+            padding: 22px;
+        }
+
+        .form-section + .form-section {
+            border-top:
+                1px solid #eef0f3;
+        }
+
+        .section-title {
+            margin: 0 0 5px;
+
+            color: #111827;
+
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .section-description {
+            margin: 0 0 19px;
+
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            margin-bottom: 6px;
+
+            color: #374151;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-label span {
+            color: #ef4444;
+        }
+
+        .form-input {
+            width: 100%;
+
+            padding: 11px 12px;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            font-size: 12px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37,99,235,0.08);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-input:disabled {
+            background: #f8fafc;
+
+            color: #64748b;
+
+            cursor: not-allowed;
+        }
+
+        textarea.form-input {
+            min-height: 90px;
+
+            resize: vertical;
+        }
+
+        .input-help {
+            margin-top: 5px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+        }
+
+        /* =====================================================
+           PASSWORD
+        ====================================================== */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .form-input {
+            padding-right: 42px;
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            top: 50%;
+            right: 10px;
+
+            width: 28px;
+            height: 28px;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #64748b;
+
+            cursor: pointer;
+
+            font-size: 14px;
+        }
+
+        .password-toggle:hover {
+            color: #2563eb;
+        }
+
+        /* =====================================================
+           FORM ACTIONS
+        ====================================================== */
+
+        .form-actions {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            padding-top: 20px;
+
+            margin-top: 20px;
+
+            border-top:
+                1px solid #eef0f3;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            border:
+                1px solid #2563eb;
+
+            background: #2563eb;
+
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+
+            border-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            border:
+                1px solid #e5e7eb;
+
+            background: #ffffff;
+
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        .btn-danger {
+            border:
+                1px solid #fecaca;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+        .btn-danger:hover {
+            background: #fee2e2;
+        }
+
+        /* =====================================================
+           LOADING
+        ====================================================== */
+
+        .profile-loading {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 35px;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .spinner {
+            width: 25px;
+            height: 25px;
+
+            border: 3px solid #dbeafe;
+
+            border-top-color: #2563eb;
+
+            border-radius: 50%;
+
+            animation:
+                spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1000px) {
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-summary {
+                display: grid;
+
+                grid-template-columns:
+                    auto 1fr;
+
+                align-items: center;
+
+                gap: 14px;
+
+                text-align: left;
+            }
+
+            .large-avatar {
+                grid-row: span 2;
+
+                margin: 0;
+            }
+
+            .summary-info {
+                grid-column: 1 / -1;
+
+                margin-top: 4px;
+
+                text-align: left;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                transform:
+                    translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform:
+                    translateX(0);
+            }
+
+            .sidebar.open + .sidebar-overlay {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: 65px;
+
+                padding: 0 16px;
+            }
+
+            .menu-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .page-subtitle {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .content {
+                padding:
+                    18px 15px 30px;
+            }
+
+            .welcome-card {
+                padding: 21px;
+            }
+
+            .welcome-card h1 {
+                font-size: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .profile-summary {
+                display: block;
+
+                text-align: center;
+            }
+
+            .large-avatar {
+                margin: 0 auto 14px;
+            }
+
+            .summary-info {
+                text-align: left;
+            }
+
+            .form-section {
+                padding: 18px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+        }
+
+        /* =====================================================
+           SIDEBAR OVERLAY
+        ====================================================== */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(15,23,42,0.45);
+
+            z-index: 999;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-wrapper">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    🚗
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>GESTCAR</h2>
+
+                    <span>Espace Client</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-title">
+                Navigation
+            </div>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="vehicules.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    🚗
+                </span>
+
+                <span>Véhicules</span>
+
+            </a>
+
+
+            <a href="reservation.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    📅
+                </span>
+
+                <span>Nouvelle réservation</span>
+
+            </a>
+
+
+            <a href="mes-reservations.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    📋
+                </span>
+
+                <span>Mes réservations</span>
+
+            </a>
+
+
+            <a href="mes-locations.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    🚘
+                </span>
+
+                <span>Mes locations</span>
+
+            </a>
+
+
+            <a href="mes-paiements.html"
+               class="nav-link">
+
+                <span class="nav-icon">
+                    💳
+                </span>
+
+                <span>Mes paiements</span>
+
+            </a>
+
+
+            <a href="profil.html"
+               class="nav-link active">
+
+                <span class="nav-icon">
+                    👤
+                </span>
+
+                <span>Mon profil</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <button
+                type="button"
+                class="logout-btn"
+                onclick="logout()">
+
+                <span>🚪</span>
+
+                <span>Déconnexion</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <div
+        class="sidebar-overlay"
+        onclick="toggleSidebar()">
+    </div>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-btn"
+                    onclick="toggleSidebar()">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <h1 class="page-title">
+                        Mon profil
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Gérez vos informations personnelles
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="user-box">
+
+                <div class="user-info">
+
+                    <div
+                        id="userName"
+                        class="user-name">
+
+                        Client
+
+                    </div>
+
+                    <div class="user-role">
+                        Client
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="avatar"
+                    class="avatar">
+
+                    CL
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section class="content">
+
+
+            <!-- =================================================
+                 WELCOME
+            ================================================== -->
+
+            <div class="welcome-card">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">
+                        Espace client
+                    </span>
+
+                    <h1>
+                        Mon profil 👤
+                    </h1>
+
+                    <p>
+                        Consultez et modifiez vos informations
+                        personnelles et sécurisez votre compte.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ALERT
+            ================================================== -->
+
+            <div
+                id="profileAlert"
+                class="profile-alert">
+            </div>
+
+
+            <!-- =================================================
+                 PROFILE GRID
+            ================================================== -->
+
+            <div class="profile-grid">
+
+
+                <!-- =================================================
+                     SUMMARY
+                ================================================== -->
+
+                <div class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <h2>
+                            Mon compte
+                        </h2>
+
+                        <p>
+                            Résumé de vos informations
+                        </p>
+
+                    </div>
+
+
+                    <div class="profile-summary">
+
+
+                        <div
+                            id="largeAvatar"
+                            class="large-avatar">
+
+                            CL
+
+                        </div>
+
+
+                        <div>
+
+                            <h2
+                                id="summaryName"
+                                class="summary-name">
+
+                                Client
+
+                            </h2>
+
+
+                            <p
+                                id="summaryEmail"
+                                class="summary-email">
+
+                                -
+
+                            </p>
+
+
+                            <span class="client-badge">
+
+                                👤 Client
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="summary-info">
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Numéro permis
+                                </span>
+
+                                <strong
+                                    id="summaryPermis">
+
+                                    -
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Téléphone
+                                </span>
+
+                                <strong
+                                    id="summaryTelephone">
+
+                                    -
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Inscription
+                                </span>
+
+                                <strong
+                                    id="summaryInscription">
+
+                                    -
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     FORM
+                ================================================== -->
+
+                <div class="form-card">
+
+
+                    <!-- =================================================
+                         PERSONAL INFORMATION
+                    ================================================== -->
+
+                    <form
+                        id="profileForm"
+                        novalidate>
+
+
+                        <div class="form-section">
+
+
+                            <h2 class="section-title">
+                                Informations personnelles
+                            </h2>
+
+
+                            <p class="section-description">
+                                Modifiez vos informations personnelles.
+                            </p>
+
+
+                            <div class="form-grid">
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="prenom">
+
+                                        Prénom
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        class="form-input"
+                                        placeholder="Votre prénom"
+                                        autocomplete="given-name"
+                                        required>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="nom">
+
+                                        Nom
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        class="form-input"
+                                        placeholder="Votre nom"
+                                        autocomplete="family-name"
+                                        required>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="email">
+
+                                        Email
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        class="form-input"
+                                        placeholder="exemple@email.com"
+                                        autocomplete="email"
+                                        required>
+
+                                    <div class="input-help">
+                                        L'adresse email utilisée pour votre compte.
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="telephone">
+
+                                        Téléphone
+
+                                    </label>
+
+
+                                    <input
+                                        type="tel"
+                                        id="telephone"
+                                        name="telephone"
+                                        class="form-input"
+                                        placeholder="06 XX XX XX XX"
+                                        autocomplete="tel">
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="num_permis">
+
+                                        Numéro de permis
+
+                                    </label>
+
+
+                                    <input
+                                        type="text"
+                                        id="num_permis"
+                                        name="num_permis"
+                                        class="form-input"
+                                        placeholder="PERMIS-XXXX-001">
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="date_naissance">
+
+                                        Date de naissance
+
+                                    </label>
+
+
+                                    <input
+                                        type="date"
+                                        id="date_naissance"
+                                        name="date_naissance"
+                                        class="form-input">
+
+                                </div>
+
+
+                                <div class="form-group full">
+
+                                    <label
+                                        class="form-label"
+                                        for="adresse">
+
+                                        Adresse
+
+                                    </label>
+
+
+                                    <textarea
+                                        id="adresse"
+                                        name="adresse"
+                                        class="form-input"
+                                        placeholder="Votre adresse"></textarea>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary"
+                                    onclick="resetProfileForm()">
+
+                                    ↩ Réinitialiser
+
+                                </button>
+
+
+                                <button
+                                    type="submit"
+                                    id="saveProfileBtn"
+                                    class="btn btn-primary">
+
+                                    💾 Enregistrer
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PASSWORD
+                        ================================================== -->
+
+                        <div class="form-section">
+
+
+                            <h2 class="section-title">
+                                Sécurité
+                            </h2>
+
+
+                            <p class="section-description">
+                                Modifiez votre mot de passe pour sécuriser votre compte.
+                            </p>
+
+
+                            <div class="form-grid">
+
+
+                                <div class="form-group full">
+
+                                    <label
+                                        class="form-label"
+                                        for="currentPassword">
+
+                                        Mot de passe actuel
+
+                                    </label>
+
+
+                                    <div class="password-wrapper">
+
+                                        <input
+                                            type="password"
+                                            id="currentPassword"
+                                            class="form-input"
+                                            placeholder="Votre mot de passe actuel"
+                                            autocomplete="current-password">
+
+
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            onclick="togglePassword('currentPassword', this)">
+
+                                            👁
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="newPassword">
+
+                                        Nouveau mot de passe
+
+                                    </label>
+
+
+                                    <div class="password-wrapper">
+
+                                        <input
+                                            type="password"
+                                            id="newPassword"
+                                            class="form-input"
+                                            placeholder="Nouveau mot de passe"
+                                            autocomplete="new-password">
+
+
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            onclick="togglePassword('newPassword', this)">
+
+                                            👁
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label
+                                        class="form-label"
+                                        for="confirmPassword">
+
+                                        Confirmer le mot de passe
+
+                                    </label>
+
+
+                                    <div class="password-wrapper">
+
+                                        <input
+                                            type="password"
+                                            id="confirmPassword"
+                                            class="form-input"
+                                            placeholder="Confirmer"
+                                            autocomplete="new-password">
+
+
+                                        <button
+                                            type="button"
+                                            class="password-toggle"
+                                            onclick="togglePassword('confirmPassword', this)">
+
+                                            👁
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-primary"
+                                    onclick="changePassword()">
+
+                                    🔒 Modifier le mot de passe
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     SCRIPTS
+====================================================== -->
+
+<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/auth.js"></script>
+
+
+<script>
+
+/* =====================================================
+   API
+===================================================== */
+
+const PROFILE_API =
+    "../../backend/api/clients/index.php";
+
+const CHANGE_PASSWORD_API =
+    "../../backend/api/utilisateurs/change_password.php";
+
+
+let originalUser = null;
+let currentClientId = null;
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(".sidebar");
+
+    if (sidebar) {
+        sidebar.classList.toggle("open");
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+
+    sessionStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+
+    window.location.href =
+        "../auth/login.html";
+}
+
+
+/* =====================================================
+   GET STORED USER
+===================================================== */
+
+function getStoredUser() {
+
+    let user = null;
+
+    try {
+
+        const localUser =
+            localStorage.getItem("user");
+
+        if (localUser) {
+            user = JSON.parse(localUser);
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Erreur localStorage:",
+            error
+        );
+
+    }
+
+
+    if (!user) {
+
+        try {
+
+            const sessionUser =
+                sessionStorage.getItem("user");
+
+            if (sessionUser) {
+                user = JSON.parse(sessionUser);
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Erreur sessionStorage:",
+                error
+            );
+
+        }
+
+    }
+
+    return user;
+}
+
+
+/* =====================================================
+   FULL NAME
+===================================================== */
+
+function getUserFullName(user) {
+
+    if (!user) {
+        return "Client";
+    }
+
+    const fullName =
+        [
+            user.prenom,
+            user.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+
+    return (
+        fullName ||
+        user.name ||
+        user.username ||
+        user.email ||
+        "Client"
+    );
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(name) {
+
+    return String(name || "CL")
+        .split(" ")
+        .filter(Boolean)
+        .map(function(part) {
+
+            return part
+                .charAt(0)
+                .toUpperCase();
+
+        })
+        .join("")
+        .substring(0, 2) || "CL";
+}
+
+
+/* =====================================================
+   INITIAL USER INFO
+===================================================== */
+
+function loadUserInfo() {
+
+    const user =
+        getStoredUser();
+
+    if (!user) {
+        return;
+    }
+
+    originalUser =
+        user;
+
+    const name =
+        getUserFullName(user);
+
+    const email =
+        user.email || "-";
+
+    const initials =
+        getInitials(name);
+
+
+    const userName =
+        document.getElementById("userName");
+
+    const avatar =
+        document.getElementById("avatar");
+
+    const largeAvatar =
+        document.getElementById("largeAvatar");
+
+    const summaryName =
+        document.getElementById("summaryName");
+
+    const summaryEmail =
+        document.getElementById("summaryEmail");
+
+
+    if (userName) {
+        userName.textContent = name;
+    }
+
+    if (avatar) {
+        avatar.textContent = initials;
+    }
+
+    if (largeAvatar) {
+        largeAvatar.textContent = initials;
+    }
+
+    if (summaryName) {
+        summaryName.textContent = name;
+    }
+
+    if (summaryEmail) {
+        summaryEmail.textContent = email;
+    }
+}
+
+
+/* =====================================================
+   ALERT
+===================================================== */
+
+function showAlert(message, type) {
+
+    const alert =
+        document.getElementById(
+            "profileAlert"
+        );
+
+    if (!alert) {
+        return;
+    }
+
+    alert.className =
+        "profile-alert " + type;
+
+    alert.textContent =
+        message;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function hideAlert() {
+
+    const alert =
+        document.getElementById(
+            "profileAlert"
+        );
+
+    if (!alert) {
+        return;
+    }
+
+    alert.className =
+        "profile-alert";
+
+    alert.textContent =
+        "";
+}
+
+
+/* =====================================================
+   DATE INPUT
+===================================================== */
+
+function formatDateForInput(value) {
+
+    if (!value) {
+        return "";
+    }
+
+    const stringValue =
+        String(value);
+
+    if (
+        /^\d{4}-\d{2}-\d{2}$/
+            .test(stringValue)
+    ) {
+        return stringValue;
+    }
+
+    const date =
+        new Date(value);
+
+    if (isNaN(date.getTime())) {
+        return "";
+    }
+
+    return (
+        date.getFullYear() +
+        "-" +
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0") +
+        "-" +
+        String(
+            date.getDate()
+        ).padStart(2, "0")
+    );
+}
+
+
+/* =====================================================
+   DISPLAY DATE
+===================================================== */
+
+function formatDisplayDate(value) {
+
+    if (!value || value === "-") {
+        return "-";
+    }
+
+    const date =
+        new Date(value);
+
+    if (isNaN(date.getTime())) {
+        return value;
+    }
+
+    return date.toLocaleDateString(
+        "fr-FR",
+        {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }
+    );
+}
+
+
+/* =====================================================
+   SET VALUE
+===================================================== */
+
+function setValue(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+    if (!element) {
+        return;
+    }
+
+    element.value =
+        value ?? "";
+}
+
+
+/* =====================================================
+   UPDATE SUMMARY
+===================================================== */
+
+function updateSummary(data) {
+
+    if (!data) {
+        return;
+    }
+
+    const name =
+        getUserFullName(data);
+
+    const email =
+        data.email || "-";
+
+    const initials =
+        getInitials(name);
+
+
+    const userName =
+        document.getElementById(
+            "userName"
+        );
+
+    const avatar =
+        document.getElementById(
+            "avatar"
+        );
+
+    const largeAvatar =
+        document.getElementById(
+            "largeAvatar"
+        );
+
+    const summaryName =
+        document.getElementById(
+            "summaryName"
+        );
+
+    const summaryEmail =
+        document.getElementById(
+            "summaryEmail"
+        );
+
+
+    if (userName) {
+        userName.textContent =
+            name;
+    }
+
+    if (avatar) {
+        avatar.textContent =
+            initials;
+    }
+
+    if (largeAvatar) {
+        largeAvatar.textContent =
+            initials;
+    }
+
+    if (summaryName) {
+        summaryName.textContent =
+            name;
+    }
+
+    if (summaryEmail) {
+        summaryEmail.textContent =
+            email;
+    }
+
+
+    const permis =
+        data.num_permis ||
+        data.numero_permis ||
+        data.permis ||
+        "-";
+
+    const telephone =
+        data.telephone ||
+        data.tel ||
+        data.phone ||
+        "-";
+
+    const inscription =
+        data.date_inscription ||
+        data.created_at ||
+        data.date_creation ||
+        "-";
+
+
+    const summaryPermis =
+        document.getElementById(
+            "summaryPermis"
+        );
+
+    const summaryTelephone =
+        document.getElementById(
+            "summaryTelephone"
+        );
+
+    const summaryInscription =
+        document.getElementById(
+            "summaryInscription"
+        );
+
+
+    if (summaryPermis) {
+        summaryPermis.textContent =
+            permis;
+    }
+
+    if (summaryTelephone) {
+        summaryTelephone.textContent =
+            telephone;
+    }
+
+    if (summaryInscription) {
+        summaryInscription.textContent =
+            formatDisplayDate(
+                inscription
+            );
+    }
+}
+
+
+/* =====================================================
+   FILL PROFILE
+===================================================== */
+
+function fillProfile(data) {
+
+    if (!data) {
+
+        console.warn(
+            "Aucune donnée profil reçue."
+        );
+
+        return;
+    }
+
+
+    console.log(
+        "PROFILE DATA:",
+        data
+    );
+
+
+    /*
+     * IMPORTANT
+     * 
+     * هنا كنخزنو ID ديال client
+     * باش نستعملوه فـ PUT
+     */
+
+    currentClientId =
+        data.id_client ||
+        data.id ||
+        data.client_id ||
+        null;
+
+
+    console.log(
+        "CURRENT CLIENT ID:",
+        currentClientId
+    );
+
+
+    if (!currentClientId) {
+
+        console.error(
+            "ID client introuvable dans la réponse:",
+            data
+        );
+
+        showAlert(
+            "Impossible de récupérer l'identifiant du client.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const fullName =
+        [
+            data.prenom,
+            data.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+
+
+    const name =
+        fullName ||
+        data.nom_complet ||
+        data.name ||
+        "Client";
+
+
+    const fields = {
+
+        nom:
+            data.nom || "",
+
+        prenom:
+            data.prenom || "",
+
+        email:
+            data.email || "",
+
+        telephone:
+            data.telephone ||
+            data.tel ||
+            data.phone ||
+            "",
+
+        adresse:
+            data.adresse ||
+            data.address ||
+            "",
+
+        num_permis:
+            data.num_permis ||
+            data.numero_permis ||
+            data.permis ||
+            "",
+
+        date_naissance:
+            data.date_naissance || "",
+
+        date_inscription:
+            data.date_inscription ||
+            data.created_at ||
+            ""
+
+    };
+
+
+    /* =================================================
+       INPUTS
+    ================================================== */
+
+    setValue(
+        "nom",
+        fields.nom
+    );
+
+    setValue(
+        "prenom",
+        fields.prenom
+    );
+
+    setValue(
+        "email",
+        fields.email
+    );
+
+    setValue(
+        "telephone",
+        fields.telephone
+    );
+
+    setValue(
+        "adresse",
+        fields.adresse
+    );
+
+    setValue(
+        "num_permis",
+        fields.num_permis
+    );
+
+    setValue(
+        "date_naissance",
+        formatDateForInput(
+            fields.date_naissance
+        )
+    );
+
+
+    /* =================================================
+       HEADER
+    ================================================== */
+
+    const userName =
+        document.getElementById(
+            "userName"
+        );
+
+    const avatar =
+        document.getElementById(
+            "avatar"
+        );
+
+    const largeAvatar =
+        document.getElementById(
+            "largeAvatar"
+        );
+
+    const summaryName =
+        document.getElementById(
+            "summaryName"
+        );
+
+    const summaryEmail =
+        document.getElementById(
+            "summaryEmail"
+        );
+
+
+    const initials =
+        getInitials(name);
+
+
+    if (userName) {
+        userName.textContent =
+            name;
+    }
+
+    if (avatar) {
+        avatar.textContent =
+            initials;
+    }
+
+    if (largeAvatar) {
+        largeAvatar.textContent =
+            initials;
+    }
+
+    if (summaryName) {
+        summaryName.textContent =
+            name;
+    }
+
+    if (summaryEmail) {
+        summaryEmail.textContent =
+            fields.email || "-";
+    }
+
+
+    /* =================================================
+       SUMMARY
+    ================================================== */
+
+    const summaryPermis =
+        document.getElementById(
+            "summaryPermis"
+        );
+
+    const summaryTelephone =
+        document.getElementById(
+            "summaryTelephone"
+        );
+
+    const summaryInscription =
+        document.getElementById(
+            "summaryInscription"
+        );
+
+
+    if (summaryPermis) {
+
+        summaryPermis.textContent =
+            fields.num_permis || "-";
+
+    }
+
+
+    if (summaryTelephone) {
+
+        summaryTelephone.textContent =
+            fields.telephone || "-";
+
+    }
+
+
+    if (summaryInscription) {
+
+        summaryInscription.textContent =
+            formatDisplayDate(
+                fields.date_inscription
+            );
+
+    }
+
+
+    /*
+     * نخزنو البيانات الأصلية
+     * للـ reset
+     */
+
+    originalUser =
+        {
+            ...(originalUser || {}),
+            ...data
+        };
+
+
+    /*
+     * نخزنو ID فالـ localStorage
+     * حتى يبقى متوفر
+     */
+
+    updateLocalUser({
+        ...data,
+        id_client:
+            currentClientId
+    });
+}
+
+
+/* =====================================================
+   LOAD PROFILE
+===================================================== */
+
+async function loadProfile() {
+
+    hideAlert();
+
+    try {
+
+        console.log(
+            "GET PROFILE:",
+            PROFILE_API
+        );
+
+
+        const response =
+            await fetch(
+                PROFILE_API,
+                {
+                    method: "GET",
+
+                    credentials: "include",
+
+                    headers: {
+                        "Accept":
+                            "application/json"
+                    }
+                }
+            );
+
+
+        const text =
+            await response.text();
+
+
+        console.log(
+            "HTTP PROFILE:",
+            response.status
+        );
+
+        console.log(
+            "PROFILE RESPONSE:",
+            text
+        );
+
+
+        let result;
+
+
+        try {
+
+            result =
+                JSON.parse(text);
+
+        } catch (jsonError) {
+
+            console.error(
+                "Réponse profil non JSON:",
+                text
+            );
+
+            throw new Error(
+                "L'API du profil ne retourne pas un JSON valide."
+            );
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                `Erreur HTTP ${response.status}`
+            );
+
+        }
+
+
+        if (!result.success) {
+
+            throw new Error(
+                result.message ||
+                "Impossible de récupérer votre profil."
+            );
+
+        }
+
+
+        /*
+         * بعض APIs كترد:
+         *
+         * data: {...}
+         *
+         * وبعضها:
+         *
+         * data: [{...}]
+         */
+
+        let profileData =
+            result.data;
+
+
+        if (
+            Array.isArray(profileData)
+        ) {
+
+            profileData =
+                profileData[0];
+
+        }
+
+
+        if (!profileData) {
+
+            throw new Error(
+                "Aucune donnée client trouvée."
+            );
+
+        }
+
+
+        fillProfile(
+            profileData
+        );
+
+
+    } catch (err) {
+
+        console.error(
+            "Erreur chargement profil:",
+            err
+        );
+
+
+        showAlert(
+            "⚠️ " + err.message,
+            "error"
+        );
+
+    }
+}
+
+
+/* =====================================================
+   SAVE PROFILE
+===================================================== */
+
+async function saveProfile(event) {
+
+    event.preventDefault();
+
+    hideAlert();
+
+
+    const saveBtn =
+        document.getElementById(
+            "saveProfileBtn"
+        );
+
+
+    /*
+     * IMPORTANT:
+     *
+     * ما نستعملوش:
+     *
+     * document.getElementById("id_client")
+     *
+     * حيث ما كاينش.
+     *
+     * نستعملو currentClientId
+     */
+
+    if (!currentClientId) {
+
+        showAlert(
+            "ID du client introuvable. Rechargez la page puis réessayez.",
+            "error"
+        );
+
+        console.error(
+            "currentClientId =", 
+            currentClientId
+        );
+
+        return;
+    }
+
+
+    const nom =
+        document.getElementById(
+            "nom"
+        )?.value.trim() || "";
+
+
+    const prenom =
+        document.getElementById(
+            "prenom"
+        )?.value.trim() || "";
+
+
+    const email =
+        document.getElementById(
+            "email"
+        )?.value.trim() || "";
+
+
+    const telephone =
+        document.getElementById(
+            "telephone"
+        )?.value.trim() || "";
+
+
+    const adresse =
+        document.getElementById(
+            "adresse"
+        )?.value.trim() || "";
+
+
+    const num_permis =
+        document.getElementById(
+            "num_permis"
+        )?.value.trim() || "";
+
+
+    const date_naissance =
+        document.getElementById(
+            "date_naissance"
+        )?.value || "";
+
+
+    /* =================================================
+       VALIDATION
+    ================================================== */
+
+    if (!prenom) {
+
+        showAlert(
+            "Veuillez saisir votre prénom.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (!nom) {
+
+        showAlert(
+            "Veuillez saisir votre nom.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (!email) {
+
+        showAlert(
+            "Veuillez saisir votre email.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (!isValidEmail(email)) {
+
+        showAlert(
+            "Veuillez saisir une adresse email valide.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    /*
+     * IMPORTANT:
+     *
+     * id_client est maintenant envoyé
+     * avec la vraie valeur récupérée
+     * depuis GET profile.
+     */
+
+    const data = {
+
+    nom:
+        nom,
+
+    prenom:
+        prenom,
+
+    email:
+        email,
+
+    telephone:
+        telephone,
+
+    adresse:
+        adresse,
+
+    num_permis:
+        num_permis,
+
+    date_naissance:
+        date_naissance
+};
+
+
+    console.log(
+        "UPDATE CLIENT:",
+        data
+    );
+
+
+    try {
+
+        if (saveBtn) {
+
+            saveBtn.disabled =
+                true;
+
+            saveBtn.textContent =
+                "Enregistrement...";
+
+        }
+
+
+        const response =
+            await fetch(
+                PROFILE_API,
+                {
+                    method: "PUT",
+
+                    credentials: "include",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify(
+                            data
+                        )
+                }
+            );
+
+
+        const text =
+            await response.text();
+
+
+        console.log(
+            "UPDATE HTTP:",
+            response.status
+        );
+
+        console.log(
+            "UPDATE RESPONSE:",
+            text
+        );
+
+
+        let result;
+
+
+        try {
+
+            result =
+                JSON.parse(text);
+
+        } catch (jsonError) {
+
+            console.error(
+                "UPDATE NON JSON:",
+                text
+            );
+
+            throw new Error(
+                "L'API de modification du profil ne retourne pas un JSON valide."
+            );
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                `Erreur HTTP ${response.status}`
+            );
+
+        }
+
+
+        if (
+            result.success === false
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Impossible de modifier le profil."
+            );
+
+        }
+
+
+        /*
+         * Update localStorage
+         */
+
+        updateLocalUser(
+            data
+        );
+
+
+        /*
+         * Message success
+         */
+
+        showAlert(
+            result.message ||
+            "Profil modifié avec succès.",
+            "success"
+        );
+
+
+        /*
+         * Recharge le profil
+         * depuis la DB
+         */
+
+        await loadProfile();
+
+
+    } catch (err) {
+
+        console.error(
+            "Erreur modification profil:",
+            err
+        );
+
+
+        showAlert(
+            "⚠️ " +
+            (
+                err.message ||
+                "Impossible de modifier le profil."
+            ),
+            "error"
+        );
+
+
+    } finally {
+
+        if (saveBtn) {
+
+            saveBtn.disabled =
+                false;
+
+            saveBtn.textContent =
+                "💾 Enregistrer";
+
+        }
+
+    }
+}
+
+
+/* =====================================================
+   LOCAL USER UPDATE
+===================================================== */
+
+function updateLocalUser(data) {
+
+    let user =
+        getStoredUser() || {};
+
+
+    user =
+        {
+            ...user,
+            ...data,
+
+            id_client:
+                data.id_client ||
+                user.id_client ||
+                currentClientId
+        };
+
+
+    try {
+
+        localStorage.setItem(
+            "user",
+            JSON.stringify(user)
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Erreur localStorage update:",
+            error
+        );
+
+    }
+
+
+    try {
+
+        sessionStorage.setItem(
+            "user",
+            JSON.stringify(user)
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Erreur sessionStorage update:",
+            error
+        );
+
+    }
+
+
+    originalUser =
+        user;
+}
+
+
+/* =====================================================
+   RESET PROFILE
+===================================================== */
+
+function resetProfileForm() {
+
+    if (!originalUser) {
+
+        loadProfile();
+
+        return;
+    }
+
+
+    setValue(
+        "prenom",
+        originalUser.prenom
+    );
+
+
+    setValue(
+        "nom",
+        originalUser.nom
+    );
+
+
+    setValue(
+        "email",
+        originalUser.email
+    );
+
+
+    setValue(
+        "telephone",
+        originalUser.telephone ||
+        originalUser.tel ||
+        originalUser.phone ||
+        ""
+    );
+
+
+    setValue(
+        "adresse",
+        originalUser.adresse ||
+        originalUser.address ||
+        ""
+    );
+
+
+    setValue(
+        "num_permis",
+        originalUser.num_permis ||
+        originalUser.numero_permis ||
+        originalUser.permis ||
+        ""
+    );
+
+
+    setValue(
+        "date_naissance",
+        formatDateForInput(
+            originalUser.date_naissance
+        )
+    );
+
+
+    hideAlert();
+}
+
+
+/* =====================================================
+   EMAIL VALIDATION
+===================================================== */
+
+function isValidEmail(email) {
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(email);
+}
+
+
+/* =====================================================
+   CHANGE PASSWORD
+===================================================== */
+
+async function changePassword() {
+
+    hideAlert();
+
+
+    const currentPassword =
+        document.getElementById(
+            "currentPassword"
+        )?.value || "";
+
+
+    const newPassword =
+        document.getElementById(
+            "newPassword"
+        )?.value || "";
+
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPassword"
+        )?.value || "";
+
+
+    if (!currentPassword) {
+
+        showAlert(
+            "Veuillez saisir votre mot de passe actuel.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (!newPassword) {
+
+        showAlert(
+            "Veuillez saisir votre nouveau mot de passe.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (newPassword.length < 6) {
+
+        showAlert(
+            "Le nouveau mot de passe doit contenir au moins 6 caractères.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (
+        newPassword !==
+        confirmPassword
+    ) {
+
+        showAlert(
+            "Les deux nouveaux mots de passe ne correspondent pas.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                CHANGE_PASSWORD_API,
+                {
+                    method: "POST",
+
+                    credentials: "include",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            id_client:
+                                currentClientId,
+
+                            current_password:
+                                currentPassword,
+
+                            new_password:
+                                newPassword,
+
+                            confirm_password:
+                                confirmPassword
+
+                        })
+                }
+            );
+
+
+        const text =
+            await response.text();
+
+
+        console.log(
+            "PASSWORD HTTP:",
+            response.status
+        );
+
+        console.log(
+            "PASSWORD RESPONSE:",
+            text
+        );
+
+
+        let result;
+
+
+        try {
+
+            result =
+                JSON.parse(text);
+
+        } catch (error) {
+
+            throw new Error(
+                "L'API du mot de passe ne retourne pas un JSON valide."
+            );
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                `Erreur HTTP ${response.status}`
+            );
+
+        }
+
+
+        if (
+            result.success === false
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Impossible de modifier le mot de passe."
+            );
+
+        }
+
+
+        document.getElementById(
+            "currentPassword"
+        ).value = "";
+
+
+        document.getElementById(
+            "newPassword"
+        ).value = "";
+
+
+        document.getElementById(
+            "confirmPassword"
+        ).value = "";
+
+
+        showAlert(
+            result.message ||
+            "Votre mot de passe a été modifié avec succès.",
+            "success"
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Erreur changement mot de passe:",
+            error
+        );
+
+
+        showAlert(
+            "⚠️ " +
+            (
+                error.message ||
+                "Impossible de modifier le mot de passe."
+            ),
+            "error"
+        );
+
+    }
+}
+
+
+/* =====================================================
+   TOGGLE PASSWORD
+===================================================== */
+
+function togglePassword(
+    inputId,
+    button
+) {
+
+    const input =
+        document.getElementById(
+            inputId
+        );
+
+
+    if (!input) {
+        return;
+    }
+
+
+    if (
+        input.type === "password"
+    ) {
+
+        input.type =
+            "text";
+
+        button.textContent =
+            "🙈";
+
+    } else {
+
+        input.type =
+            "password";
+
+        button.textContent =
+            "👁";
+
+    }
+}
+
+
+/* =====================================================
+   EVENTS
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        console.log(
+            "PROFIL PAGE INITIALIZED"
+        );
+
+
+        loadUserInfo();
+
+
+        loadProfile();
+
+
+        const profileForm =
+            document.getElementById(
+                "profileForm"
+            );
+
+
+        if (profileForm) {
+
+            profileForm.addEventListener(
+                "submit",
+                saveProfile
+            );
+
+        }
+
+
+        document
+            .querySelectorAll(".nav-link")
+            .forEach(
+                function(link) {
+
+                    link.addEventListener(
+                        "click",
+                        function() {
+
+                            if (
+                                window.innerWidth <= 768
+                            ) {
+
+                                const sidebar =
+                                    document.querySelector(
+                                        ".sidebar"
+                                    );
+
+                                if (sidebar) {
+
+                                    sidebar.classList.remove(
+                                        "open"
+                                    );
+
+                                }
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

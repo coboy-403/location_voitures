@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard | GESTCAR</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/design-system.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =================================================
+         SIDEBAR
+         ================================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🚗
+                </div>
+
+                <div class="brand-text">
+
+                    <strong>GESTCAR</strong>
+
+                    <span>
+                        Smart Car Rental
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section">
+                Principal
+            </div>
+
+            <a
+                href="dashboard.html"
+                class="nav-link active"
+            >
+                <span class="nav-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="nav-section">
+                Gestion
+            </div>
+
+            <a
+                href="vehicules.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">🚗</span>
+                <span>Véhicules</span>
+            </a>
+
+            <a
+                href="categories.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">🏷️</span>
+                <span>Catégories</span>
+            </a>
+
+            <a
+                href="clients.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">👥</span>
+                <span>Clients</span>
+            </a>
+
+            <a
+                href="reservations.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">📅</span>
+                <span>Réservations</span>
+            </a>
+
+            <a
+                href="locations.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">🔑</span>
+                <span>Locations</span>
+            </a>
+
+            <div class="nav-section">
+                Finance
+            </div>
+
+            <a
+                href="paiements.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">💳</span>
+                <span>Paiements</span>
+            </a>
+
+            <div class="nav-section">
+                Maintenance
+            </div>
+
+            <a
+                href="entretiens.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">🔧</span>
+                <span>Entretiens</span>
+            </a>
+
+            <a
+                href="assurances.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">🛡️</span>
+                <span>Assurances</span>
+            </a>
+
+            <a
+                href="degats.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⚠️</span>
+                <span>Dégâts</span>
+            </a>
+
+            <a
+                href="photos.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">📷</span>
+                <span>Photos</span>
+            </a>
+
+            <div class="nav-section">
+                Intelligence
+            </div>
+
+            <a
+                href="analyses.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">🤖</span>
+                <span>Analyses IA</span>
+            </a>
+
+            <div class="nav-section">
+                Administration
+            </div>
+
+            <a
+                href="utilisateurs.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">👤</span>
+                <span>Utilisateurs</span>
+            </a>
+
+            <a
+                href="profil.html"
+                class="nav-link"
+            >
+                <span class="nav-icon">⚙️</span>
+                <span>Mon profil</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =================================================
+         MAIN
+         ================================================= -->
+
+    <main class="main">
+
+        <!-- =================================================
+             TOPBAR
+             ================================================= -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="icon-button mobile-menu"
+                    onclick="toggleSidebar()"
+                    aria-label="Menu"
+                >
+                    ☰
+                </button>
+
+                <div>
+
+                    <div class="page-title">
+                        Dashboard
+                    </div>
+
+                    <div class="page-subtitle">
+                        Vue globale de votre activité
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-button"
+                    onclick="loadDashboard()"
+                    title="Actualiser"
+                >
+                    🔄
+                </button>
+
+
+                <div class="user-menu">
+
+                    <div
+                        class="avatar"
+                        id="avatar">
+
+                        Administrateur
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong id="userName">
+                            Administrateur
+                        </strong>
+
+                        <span id="userRole">
+                            Admin
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="logout()"
+                >
+                    Déconnexion
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+             ================================================= -->
+
+        <section class="content">
+
+            <!-- WELCOME -->
+
+            <div class="welcome">
+
+                <h1>
+
+                    Bonjour,
+
+                    <span id="welcomeName">
+                        Administrateur
+                    </span>
+
+                    👋
+
+                </h1>
+
+                <p>
+                    Voici un aperçu de l'activité de votre agence.
+                </p>
+
+            </div>
+
+
+            <!-- LOADING -->
+
+            <div
+                id="dashboardLoading"
+                class="loading"
+            >
+
+                <span class="spinner"></span>
+
+                Chargement des données...
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="dashboardError"
+                class="error-state"
+                style="display:none;"
+            ></div>
+
+
+            <!-- =================================================
+                 KPI ROW 1
+                 ================================================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Véhicules
+                        </div>
+
+                        <div class="stat-icon icon-blue">
+                            🚗
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statVehicules"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Total de la flotte
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Disponibles
+                        </div>
+
+                        <div class="stat-icon icon-green">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statDisponibles"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Prêts à être loués
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Clients
+                        </div>
+
+                        <div class="stat-icon icon-purple">
+                            👥
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statClients"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Clients enregistrés
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Réservations
+                        </div>
+
+                        <div class="stat-icon icon-orange">
+                            📅
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statReservations"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Réservations enregistrées
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 KPI ROW 2
+                 ================================================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Locations en cours
+                        </div>
+
+                        <div class="stat-icon icon-blue">
+                            🔑
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statLocations"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Véhicules actuellement loués
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Paiements
+                        </div>
+
+                        <div class="stat-icon icon-green">
+                            💳
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statPaiements"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Transactions enregistrées
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Dégâts
+                        </div>
+
+                        <div class="stat-icon icon-orange">
+                            ⚠️
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statDegats"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Dommages enregistrés
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            Revenus
+                        </div>
+
+                        <div class="stat-icon icon-purple">
+                            💰
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statRevenus"
+                    >
+                        —
+                    </div>
+
+                    <div class="stat-description">
+                        Total des paiements
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 RECENT + QUICK ACTIONS
+                 ================================================= -->
+
+            <div class="grid-2">
+
+                <!-- RECENT RESERVATIONS -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="panel-title">
+                                Réservations récentes
+                            </div>
+
+                            <div class="panel-subtitle">
+                                Dernières réservations enregistrées
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="reservations.html"
+                            class="btn btn-secondary btn-sm"
+                        >
+                            Voir tout
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+
+                                    <th>Client</th>
+
+                                    <th>Véhicule</th>
+
+                                    <th>Début</th>
+
+                                    <th>Statut</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentReservations">
+
+                                <tr>
+
+                                    <td colspan="5">
+
+                                        <div class="loading">
+                                            Chargement...
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="panel-title">
+                                Actions rapides
+                            </div>
+
+                            <div class="panel-subtitle">
+                                Accès direct aux fonctionnalités
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel-body">
+
+                        <div class="quick-actions">
+
+                            <a
+                                href="vehicules.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    🚗
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Véhicules
+                                    </strong>
+
+                                    <span>
+                                        Gérer la flotte
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="clients.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    👥
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Clients
+                                    </strong>
+
+                                    <span>
+                                        Gérer les clients
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="reservations.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    📅
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Réservations
+                                    </strong>
+
+                                    <span>
+                                        Consulter les réservations
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="locations.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    🔑
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Locations
+                                    </strong>
+
+                                    <span>
+                                        Suivre les locations
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="paiements.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    💳
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Paiements
+                                    </strong>
+
+                                    <span>
+                                        Suivre les transactions
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+
+                            <a
+                                href="analyses.html"
+                                class="quick-action"
+                            >
+
+                                <div class="quick-action-icon">
+                                    🤖
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Analyse IA
+                                    </strong>
+
+                                    <span>
+                                        Inspecter les dommages
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 AI SECTION
+                 ================================================= -->
+
+            <div
+                class="ai-card"
+                style="margin-top:20px;"
+            >
+
+                <div class="ai-label">
+                    Intelligence artificielle
+                </div>
+
+                <div class="ai-title">
+                    Inspection intelligente des véhicules
+                </div>
+
+                <div
+                    class="ai-text"
+                    id="aiMessage"
+                >
+                    Chargement de la dernière analyse...
+                </div>
+
+
+                <div class="ai-result">
+
+                    <div class="ai-result-item">
+
+                        <span>
+                            Score différence
+                        </span>
+
+                        <strong id="aiScore">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="ai-result-item">
+
+                        <span>
+                            Nouveaux dommages
+                        </span>
+
+                        <strong id="aiDamages">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="ai-result-item">
+
+                        <span>
+                            Statut
+                        </span>
+
+                        <strong id="aiStatus">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="analyses.html"
+                        class="btn btn-primary"
+                        style="margin-left:auto;align-self:center;"
+                    >
+                        Ouvrir Analyse IA
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =================================================
+     JAVASCRIPT
+     ================================================= -->
+
+<script>
+
+const API_BASE = "../../backend/api";
+
+
+/* =================================================
+   SIDEBAR
+   ================================================= */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    if (!sidebar) {
+        return;
+    }
+
+    sidebar.classList.toggle("open");
+}
+
+
+/* =================================================
+   ESCAPE HTML
+   ================================================= */
+
+function escapeHTML(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+        return "";
+    }
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =================================================
+   API GET
+   ================================================= */
+
+async function apiGet(endpoint) {
+
+    const url =
+        API_BASE + endpoint;
+
+    const response =
+        await fetch(url, {
+
+            method: "GET",
+
+            credentials: "include",
+
+            headers: {
+                "Accept":
+                    "application/json"
+            }
+
+        });
+
+
+    const text =
+        await response.text();
+
+
+    console.log(
+        "================================"
+    );
+
+    console.log(
+        "API:",
+        url
+    );
+
+    console.log(
+        "STATUS:",
+        response.status
+    );
+
+    console.log(
+        "RESPONSE:",
+        text
+    );
+
+    console.log(
+        "================================"
+    );
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch (error) {
+
+        throw new Error(
+            `API ${endpoint} رجعات response ماشي JSON. HTTP ${response.status}`
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            `Erreur HTTP ${response.status}`
+        );
+
+    }
+
+
+    return result;
+}
+
+
+/* =================================================
+   GET ARRAY
+   ================================================= */
+
+function getArray(result) {
+
+    if (!result) {
+        return [];
+    }
+
+
+    if (
+        Array.isArray(result.data)
+    ) {
+
+        return result.data;
+
+    }
+
+
+    if (
+        result.data &&
+        Array.isArray(result.data.data)
+    ) {
+
+        return result.data.data;
+
+    }
+
+
+    return [];
+}
+
+
+/* =================================================
+   LOAD DASHBOARD
+   ================================================= */
+
+async function loadDashboard() {
+
+    const loading =
+        document.getElementById(
+            "dashboardLoading"
+        );
+
+    const errorBox =
+        document.getElementById(
+            "dashboardError"
+        );
+
+
+    if (loading) {
+
+        loading.style.display =
+            "flex";
+
+    }
+
+
+    if (errorBox) {
+
+        errorBox.style.display =
+            "none";
+
+        errorBox.textContent =
+            "";
+
+    }
+
+
+    await Promise.allSettled([
+
+        loadUser(),
+
+        loadVehicles(),
+
+        loadClients(),
+
+        loadReservations(),
+
+        loadLocations(),
+
+        loadPayments(),
+
+        loadDamages(),
+
+        loadRecentReservations(),
+
+        loadLatestAnalysis()
+
+    ]);
+
+
+    if (loading) {
+
+        loading.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =================================================
+   USER
+   ================================================= */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/auth/check_session.php"
+            );
+
+
+        const user =
+            result.data || {};
+
+
+        const name =
+            user.nom ||
+            user.name ||
+            user.username ||
+            "Administrateur";
+
+
+        const role =
+            user.role ||
+            user.type ||
+            "Admin";
+
+
+        const userName =
+            document.getElementById(
+                "userName"
+            );
+
+        const welcomeName =
+            document.getElementById(
+                "welcomeName"
+            );
+
+        const userRole =
+            document.getElementById(
+                "userRole"
+            );
+
+        const avatar =
+            document.getElementById(
+                "avatar"
+            );
+
+
+        if (userName) {
+
+            userName.textContent =
+                name;
+
+        }
+
+
+        if (welcomeName) {
+
+            welcomeName.textContent =
+                name;
+
+        }
+
+
+        if (userRole) {
+
+            userRole.textContent =
+                role;
+
+        }
+
+
+        const initials =
+            name
+                .split(" ")
+                .filter(Boolean)
+                .map(
+                    word => word[0]
+                )
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+
+
+        if (avatar) {
+
+            avatar.textContent =
+                initials || "AD";
+
+        }
+
+
+    } catch (error) {
+
+        console.warn(
+            "Session utilisateur:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   VEHICLES
+   ================================================= */
+
+async function loadVehicles() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/vehicules/"
+            );
+
+
+        const vehicles =
+            getArray(result);
+
+
+        const total =
+            document.getElementById(
+                "statVehicules"
+            );
+
+
+        const available =
+            document.getElementById(
+                "statDisponibles"
+            );
+
+
+        if (total) {
+
+            total.textContent =
+                vehicles.length;
+
+        }
+
+
+        const availableCount =
+            vehicles.filter(
+                vehicle => {
+
+                    const status =
+                        String(
+                            vehicle.statut ||
+                            ""
+                        )
+                        .toLowerCase()
+                        .trim();
+
+
+                    return (
+                        status ===
+                            "disponible" ||
+                        status ===
+                            "available"
+                    );
+
+                }
+            ).length;
+
+
+        if (available) {
+
+            available.textContent =
+                availableCount;
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Vehicles:",
+            error
+        );
+
+        setText(
+            "statVehicules",
+            "!"
+        );
+
+        setText(
+            "statDisponibles",
+            "!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   CLIENTS
+   ================================================= */
+
+async function loadClients() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/clients/"
+            );
+
+
+        const clients =
+            getArray(result);
+
+
+        setText(
+            "statClients",
+            clients.length
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Clients:",
+            error
+        );
+
+        setText(
+            "statClients",
+            "!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   RESERVATIONS
+   ================================================= */
+
+async function loadReservations() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/reservations/"
+            );
+
+
+        const reservations =
+            getArray(result);
+
+
+        setText(
+            "statReservations",
+            reservations.length
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Reservations:",
+            error
+        );
+
+        setText(
+            "statReservations",
+            "!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   LOCATIONS
+   ================================================= */
+
+async function loadLocations() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/locations/"
+            );
+
+
+        const locations =
+            getArray(result);
+
+
+        const active =
+            locations.filter(
+                location => {
+
+                    const status =
+                        String(
+                            location.statut ||
+                            ""
+                        )
+                        .toLowerCase()
+                        .trim();
+
+
+                    return (
+                        status ===
+                            "en cours" ||
+                        status ===
+                            "encours" ||
+                        status ===
+                            "active" ||
+                        status.includes("cours")
+                    );
+
+                }
+            ).length;
+
+
+        setText(
+            "statLocations",
+            active
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Locations:",
+            error
+        );
+
+        setText(
+            "statLocations",
+            "!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   PAYMENTS
+   ================================================= */
+
+async function loadPayments() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/paiements/"
+            );
+
+
+        const payments =
+            getArray(result);
+
+
+        setText(
+            "statPaiements",
+            payments.length
+        );
+
+
+        let total = 0;
+
+
+        payments.forEach(
+            payment => {
+
+                const amount =
+                    parseFloat(
+                        payment.montant ??
+                        payment.montant_paye ??
+                        payment.prix ??
+                        0
+                    );
+
+
+                if (
+                    !Number.isNaN(amount)
+                ) {
+
+                    total += amount;
+
+                }
+
+            }
+        );
+
+
+        setText(
+            "statRevenus",
+            total.toLocaleString(
+                "fr-FR",
+                {
+                    minimumFractionDigits:
+                        2,
+
+                    maximumFractionDigits:
+                        2
+                }
+            ) + " DH"
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Payments:",
+            error
+        );
+
+        setText(
+            "statPaiements",
+            "!"
+        );
+
+        setText(
+            "statRevenus",
+            "!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   DAMAGES
+   ================================================= */
+
+async function loadDamages() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/degats/"
+            );
+
+
+        const damages =
+            getArray(result);
+
+
+        setText(
+            "statDegats",
+            damages.length
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Damages:",
+            error
+        );
+
+        setText(
+            "statDegats",
+            "!"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   RECENT RESERVATIONS
+   ================================================= */
+
+async function loadRecentReservations() {
+
+    const tbody =
+        document.getElementById(
+            "recentReservations"
+        );
+
+
+    if (!tbody) {
+        return;
+    }
+
+
+    try {
+
+        const result =
+            await apiGet(
+                "/reservations/"
+            );
+
+
+        const reservations =
+            getArray(result);
+
+
+        const recent =
+            reservations
+                .slice()
+                .sort(
+                    (a, b) => {
+
+                        const idA =
+                            Number(
+                                a.id_reservation ||
+                                a.id ||
+                                0
+                            );
+
+
+                        const idB =
+                            Number(
+                                b.id_reservation ||
+                                b.id ||
+                                0
+                            );
+
+
+                        return idB - idA;
+
+                    }
+                )
+                .slice(0, 5);
+
+
+        if (!recent.length) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        Aucune réservation.
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+
+        tbody.innerHTML =
+            recent
+                .map(
+                    reservation => {
+
+                        const id =
+                            reservation.id_reservation ||
+                            reservation.id ||
+                            "—";
+
+
+                        const client =
+                            reservation.nom_client ||
+                            reservation.client ||
+                            reservation.nom ||
+                            (
+                                reservation.prenom
+                                    ? `${reservation.prenom} ${reservation.nom || ""}`
+                                    : "—"
+                            );
+
+
+                        const vehicle =
+                            reservation.vehicule ||
+                            (
+                                reservation.marque
+                                    ? `${reservation.marque} ${reservation.modele || ""}`
+                                    : reservation.modele
+                            ) ||
+                            "—";
+
+
+                        const date =
+                            reservation.date_debut ||
+                            reservation.date_depart ||
+                            "—";
+
+
+                        const status =
+                            reservation.statut ||
+                            "—";
+
+
+                        return `
+                            <tr>
+
+                                <td>
+                                    #${escapeHTML(id)}
+                                </td>
+
+                                <td>
+                                    ${escapeHTML(client)}
+                                </td>
+
+                                <td>
+                                    ${escapeHTML(vehicle)}
+                                </td>
+
+                                <td>
+                                    ${escapeHTML(date)}
+                                </td>
+
+                                <td>
+                                    <span class="badge">
+                                        ${escapeHTML(status)}
+                                    </span>
+                                </td>
+
+                            </tr>
+                        `;
+
+                    }
+                )
+                .join("");
+
+
+    } catch (error) {
+
+        console.error(
+            "Recent reservations:",
+            error
+        );
+
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    Impossible de charger les réservations.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+/* =================================================
+   LATEST AI ANALYSIS
+   ================================================= */
+
+async function loadLatestAnalysis() {
+
+    try {
+
+        const result =
+            await apiGet(
+                "/analyses/"
+            );
+
+
+        const analyses =
+            getArray(result);
+
+
+        if (!analyses.length) {
+
+            setText(
+                "aiMessage",
+                "Aucune analyse IA disponible."
+            );
+
+            setText(
+                "aiScore",
+                "—"
+            );
+
+            setText(
+                "aiDamages",
+                "—"
+            );
+
+            setText(
+                "aiStatus",
+                "Aucune"
+            );
+
+            return;
+
+        }
+
+
+        const latest =
+            analyses
+                .slice()
+                .sort(
+                    (a, b) => {
+
+                        return (
+                            Number(
+                                b.id_analyse ||
+                                0
+                            ) -
+                            Number(
+                                a.id_analyse ||
+                                0
+                            )
+                        );
+
+                    }
+                )[0];
+
+
+        /* -----------------------------------------
+           SCORE
+           ----------------------------------------- */
+
+        const score =
+            latest.score_difference;
+
+
+        /* -----------------------------------------
+           NOUVEAUX DOMMAGES
+           ----------------------------------------- */
+
+        let damages = [];
+
+
+        if (
+            Array.isArray(
+                latest.nouveaux_dommages
+            )
+        ) {
+
+            damages =
+                latest.nouveaux_dommages;
+
+        } else if (
+            Array.isArray(
+                latest.anomalies_detectees
+            )
+        ) {
+
+            damages =
+                latest.anomalies_detectees;
+
+        } else if (
+            typeof latest.anomalies_detectees ===
+            "string" &&
+            latest.anomalies_detectees.trim()
+        ) {
+
+            damages =
+                latest.anomalies_detectees
+                    .split(",")
+                    .map(
+                        item =>
+                            item.trim()
+                    )
+                    .filter(Boolean);
+
+        }
+
+
+        /* -----------------------------------------
+           STATUS
+           ----------------------------------------- */
+
+        const status =
+            latest.statut_analyse ||
+            "—";
+
+
+        /* -----------------------------------------
+           MESSAGE
+           ----------------------------------------- */
+
+        setText(
+            "aiMessage",
+            "Dernière analyse IA effectuée avec succès."
+        );
+
+
+        /* -----------------------------------------
+           SCORE DISPLAY
+           ----------------------------------------- */
+
+        if (
+            score !== null &&
+            score !== undefined &&
+            !Number.isNaN(
+                Number(score)
+            )
+        ) {
+
+            setText(
+                "aiScore",
+                Number(score).toFixed(2) + "%"
+            );
+
+        } else {
+
+            setText(
+                "aiScore",
+                "—"
+            );
+
+        }
+
+
+        /* -----------------------------------------
+           DAMAGE DISPLAY
+           ----------------------------------------- */
+
+        if (damages.length) {
+
+            setText(
+                "aiDamages",
+                damages.length +
+                " : " +
+                damages.join(", ")
+            );
+
+        } else {
+
+            setText(
+                "aiDamages",
+                "Aucun nouveau dommage"
+            );
+
+        }
+
+
+        /* -----------------------------------------
+           STATUS DISPLAY
+           ----------------------------------------- */
+
+        setText(
+            "aiStatus",
+            status
+        );
+
+
+        console.log(
+            "Dernière analyse IA:",
+            latest
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Analyse IA:",
+            error
+        );
+
+
+        setText(
+            "aiMessage",
+            "Impossible de récupérer la dernière analyse IA."
+        );
+
+        setText(
+            "aiScore",
+            "—"
+        );
+
+        setText(
+            "aiDamages",
+            "—"
+        );
+
+        setText(
+            "aiStatus",
+            "Erreur"
+        );
+
+    }
+
+}
+
+
+/* =================================================
+   SET TEXT HELPER
+   ================================================= */
+
+function setText(
+    elementId,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            elementId
+        );
+
+
+    if (element) {
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+/* =================================================
+   LOGOUT
+   ================================================= */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE +
+            "/auth/logout.php",
+            {
+
+                method: "POST",
+
+                credentials: "include"
+
+            }
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =================================================
+   CLOSE SIDEBAR ON MOBILE
+   ================================================= */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const link =
+            event.target.closest(
+                ".nav-link"
+            );
+
+
+        if (!link) {
+            return;
+        }
+
+
+        if (
+            window.innerWidth <= 900
+        ) {
+
+            const sidebar =
+                document.getElementById(
+                    "sidebar"
+                );
+
+
+            if (sidebar) {
+
+                sidebar.classList.remove(
+                    "open"
+                );
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =================================================
+   INITIAL LOAD
+   ================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadDashboard();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

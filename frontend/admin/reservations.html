@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Réservations | GESTCAR</title>
+
+    <link rel="stylesheet" href="../css/design-system.css">
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ===================================================== */
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px 0 42px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            height: 45px;
+            min-width: 180px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            padding: 0 12px;
+            background: white;
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .reservation-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(310px, 1fr)
+            );
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .reservation-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+        .reservation-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(15,23,42,.10);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .reservation-header {
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #f8fafc
+                );
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reservation-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+
+            background: #2563eb;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        .reservation-main-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .reservation-main-info h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .reservation-client {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .reservation-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-attente {
+            color: #92400e;
+            background: #fffbeb;
+        }
+
+        .status-confirmee {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .status-refusee {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .status-annulee {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .status-autre {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        .reservation-body {
+            padding: 18px;
+        }
+
+        .reservation-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .meta-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           AMOUNT
+        ===================================================== */
+
+        .amount-box {
+            margin-top: 12px;
+            padding: 13px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .amount-label {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .amount-value {
+            color: #2563eb;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .reservation-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+            flex-wrap: wrap;
+        }
+
+        .reservation-actions button {
+            flex: 1;
+            min-width: 90px;
+        }
+
+
+        /* =====================================================
+           CANCEL WARNING
+        ===================================================== */
+
+        .cancel-warning {
+            margin-top: 20px;
+            padding: 15px;
+
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+
+            border-radius: 12px;
+        }
+
+        .cancel-warning-title {
+            color: #991b1b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .cancel-warning-text {
+            color: #7f1d1d;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .cancel-warning button {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(15,23,42,.60);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+
+            background: white;
+
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 25px;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: #f1f5f9;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .detail-title {
+            margin: 0 0 5px;
+            font-size: 24px;
+            color: #0f172a;
+        }
+
+        .detail-subtitle {
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 13px;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+
+            padding: 18px 25px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            min-width: 280px;
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition: .25s;
+
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .toast.warning {
+            background: #d97706;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .reservation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item.full {
+                grid-column: auto;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+
+            .reservation-actions {
+                flex-direction: column;
+            }
+
+            .reservation-actions button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>GESTCAR</strong>
+
+                <span>Smart Car Rental</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+        <a href="dashboard.html" class="nav-link">
+
+            <span class="nav-icon">🏠</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+        <a href="vehicules.html" class="nav-link">
+
+            <span class="nav-icon">🚗</span>
+
+            <span>Véhicules</span>
+
+        </a>
+
+        <a href="categories.html" class="nav-link">
+
+            <span class="nav-icon">🏷️</span>
+
+            <span>Catégories</span>
+
+        </a>
+
+        <a href="clients.html" class="nav-link">
+
+            <span class="nav-icon">👥</span>
+
+            <span>Clients</span>
+
+        </a>
+
+        <a
+            href="reservations.html"
+            class="nav-link active"
+        >
+
+            <span class="nav-icon">📅</span>
+
+            <span>Réservations</span>
+
+        </a>
+
+        <a href="locations.html" class="nav-link">
+
+            <span class="nav-icon">🔑</span>
+
+            <span>Locations</span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+        <a href="paiements.html" class="nav-link">
+
+            <span class="nav-icon">💳</span>
+
+            <span>Paiements</span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+        <a href="entretiens.html" class="nav-link">
+
+            <span class="nav-icon">🔧</span>
+
+            <span>Entretiens</span>
+
+        </a>
+
+        <a href="assurances.html" class="nav-link">
+
+            <span class="nav-icon">🛡️</span>
+
+            <span>Assurances</span>
+
+        </a>
+
+        <a href="degats.html" class="nav-link">
+
+            <span class="nav-icon">⚠️</span>
+
+            <span>Dégâts</span>
+
+        </a>
+
+        <a href="photos.html" class="nav-link">
+
+            <span class="nav-icon">📷</span>
+
+            <span>Photos</span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+        <a href="analyses.html" class="nav-link">
+
+            <span class="nav-icon">🤖</span>
+
+            <span>Analyses IA</span>
+
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+        <a href="utilisateurs.html" class="nav-link">
+
+            <span class="nav-icon">👤</span>
+
+            <span>Utilisateurs</span>
+
+        </a>
+
+        <a href="profil.html" class="nav-link">
+
+            <span class="nav-icon">⚙️</span>
+
+            <span>Mon profil</span>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================= -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <div class="page-title">
+                    Réservations
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion des réservations
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadReservations()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Administrateur
+                    </strong>
+
+                    <span id="userRole">
+                        Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================= -->
+
+    <section class="content">
+
+
+        <div class="welcome">
+
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h1>
+                        Réservations 📅
+                    </h1>
+
+                    <p>
+                        Consultez et gérez les réservations des clients.
+                    </p>
+
+                </div>
+
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="loadReservations()"
+                    >
+                        🔄 Actualiser
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TOOLBAR
+        ================================================= -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher client, véhicule..."
+                    oninput="filterReservations()"
+                >
+
+            </div>
+
+
+            <select
+                id="statusFilter"
+                class="filter-select"
+                onchange="filterReservations()"
+            >
+
+                <option value="">
+                    Tous les statuts
+                </option>
+
+                <option value="en_attente">
+                    En attente
+                </option>
+
+                <option value="confirmee">
+                    Confirmée
+                </option>
+
+                <option value="refusee">
+                    Refusée
+                </option>
+
+                <option value="annulee">
+                    Annulée
+                </option>
+
+            </select>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()"
+            >
+                Réinitialiser
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             LOADING
+        ================================================= -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+
+            <span class="spinner"></span>
+
+            Chargement des réservations...
+
+        </div>
+
+
+        <!-- =================================================
+             ERROR
+        ================================================= -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+        <!-- =================================================
+             GRID
+        ================================================= -->
+
+        <div
+            id="reservationGrid"
+            class="reservation-grid"
+        ></div>
+
+
+        <!-- =================================================
+             EMPTY
+        ================================================= -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;"
+        >
+
+            <div class="empty-icon">
+                📅
+            </div>
+
+            <h3>
+                Aucune réservation trouvée
+            </h3>
+
+            <p>
+                Aucune réservation ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="detailsModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Détails de la réservation
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeDetails()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="detailsContent"
+        ></div>
+
+
+        <div class="modal-footer">
+
+            <button
+                class="btn btn-secondary"
+                onclick="closeDetails()"
+            >
+                Fermer
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE =
+    "../../backend/api";
+
+const RESERVATIONS_API =
+    API_BASE + "/reservations";
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let reservations = [];
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const reservationGrid =
+    document.getElementById(
+        "reservationGrid"
+    );
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+const errorBox =
+    document.getElementById(
+        "error"
+    );
+
+const emptyState =
+    document.getElementById(
+        "emptyState"
+    );
+
+const detailsModal =
+    document.getElementById(
+        "detailsModal"
+    );
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                credentials: "include",
+
+                ...options,
+
+                headers: {
+                    "Accept":
+                        "application/json",
+
+                    ...(options.headers || {})
+                }
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch (error) {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   LOAD RESERVATIONS
+===================================================== */
+
+async function loadReservations() {
+
+    loading.style.display =
+        "block";
+
+    errorBox.style.display =
+        "none";
+
+    emptyState.style.display =
+        "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                RESERVATIONS_API + "/"
+            );
+
+
+        console.log(
+            "RESERVATIONS API:",
+            result
+        );
+
+
+        reservations =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display =
+            "none";
+
+
+        filterReservations();
+
+
+    } catch (error) {
+
+        console.error(
+            "LOAD RESERVATIONS:",
+            error
+        );
+
+
+        loading.style.display =
+            "none";
+
+
+        errorBox.textContent =
+            error.message;
+
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderReservations(list) {
+
+    reservationGrid.innerHTML =
+        "";
+
+
+    if (!list.length) {
+
+        emptyState.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    emptyState.style.display =
+        "none";
+
+
+    list.forEach(
+        reservation => {
+
+            reservationGrid.appendChild(
+                createReservationCard(
+                    reservation
+                )
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CREATE CARD
+===================================================== */
+
+function createReservationCard(
+    reservation
+) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "reservation-card";
+
+
+    const id =
+        Number(
+            reservation.id_reservation
+        );
+
+
+    const clientName =
+        [
+            reservation.prenom,
+            reservation.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim()
+        ||
+        "Client";
+
+
+    const vehicleName =
+        [
+            reservation.marque,
+            reservation.modele
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim()
+        ||
+        "Véhicule";
+
+
+    const status =
+        normalizeStatus(
+            reservation.statut
+        );
+
+
+    card.innerHTML = `
+
+        <div class="reservation-header">
+
+            <div class="reservation-icon">
+                📅
+            </div>
+
+
+            <div class="reservation-main-info">
+
+                <h3>
+                    ${escapeHtml(
+                        vehicleName
+                    )}
+                </h3>
+
+
+                <div class="reservation-client">
+                    👤
+                    ${escapeHtml(
+                        clientName
+                    )}
+                </div>
+
+
+                <span class="
+                    reservation-status
+                    ${getStatusClass(status)}
+                ">
+
+                    ${escapeHtml(
+                        formatStatus(
+                            reservation.statut
+                        )
+                    )}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="reservation-body">
+
+            <div class="reservation-meta">
+
+                ${metaItem(
+                    "Début",
+                    formatDate(
+                        reservation.date_debut
+                    )
+                )}
+
+                ${metaItem(
+                    "Fin",
+                    formatDate(
+                        reservation.date_fin
+                    )
+                )}
+
+                ${metaItem(
+                    "Réservation",
+                    formatDateTime(
+                        reservation.date_reservation
+                    )
+                )}
+
+                ${metaItem(
+                    "ID",
+                    "#" + id
+                )}
+
+            </div>
+
+
+            <div class="amount-box">
+
+                <span class="amount-label">
+                    💰 Montant estimé
+                </span>
+
+                <span class="amount-value">
+
+                    ${formatMoney(
+                        reservation.montant_estime
+                    )}
+
+                </span>
+
+            </div>
+
+
+            <div class="reservation-actions">
+
+                <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="showDetails(${id})"
+                >
+                    👁️ Détails
+                </button>
+
+
+                ${
+                    status === "en_attente"
+                    ?
+                    `
+
+                    <button
+                        class="btn btn-primary btn-sm"
+                        onclick="confirmReservation(${id})"
+                    >
+                        ✓ Confirmer
+                    </button>
+
+
+                    <button
+                        class="btn btn-danger btn-sm"
+                        onclick="rejectReservation(${id})"
+                    >
+                        ✕ Refuser
+                    </button>
+
+                    `
+                    :
+                    ""
+                }
+
+
+                ${
+                    (
+                        status === "en_attente" ||
+                        status === "confirmee"
+                    )
+                    ?
+                    `
+
+                    <button
+                        class="btn btn-danger btn-sm"
+                        onclick="cancelReservation(${id})"
+                        title="Annuler la réservation"
+                    >
+                        🚫 Annuler
+                    </button>
+
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   META ITEM
+===================================================== */
+
+function metaItem(
+    label,
+    value
+) {
+
+    return `
+
+        <div class="meta-item">
+
+            <span class="meta-label">
+                ${escapeHtml(label)}
+            </span>
+
+
+            <span class="meta-value">
+
+                ${escapeHtml(
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function filterReservations() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const selectedStatus =
+        normalizeStatus(
+            document.getElementById(
+                "statusFilter"
+            ).value
+        );
+
+
+    const filtered =
+        reservations.filter(
+            reservation => {
+
+                const clientName =
+                    [
+                        reservation.prenom,
+                        reservation.nom
+                    ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+                const vehicleName =
+                    [
+                        reservation.marque,
+                        reservation.modele
+                    ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+                const searchable =
+                    [
+
+                        reservation.id_reservation,
+
+                        clientName,
+
+                        vehicleName,
+
+                        reservation.statut,
+
+                        reservation.notes,
+
+                        reservation.date_debut,
+
+                        reservation.date_fin
+
+                    ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLowerCase();
+
+
+                const status =
+                    normalizeStatus(
+                        reservation.statut
+                    );
+
+
+                return (
+                    searchable.includes(
+                        search
+                    )
+                    &&
+                    (
+                        !selectedStatus ||
+                        status === selectedStatus
+                    )
+                );
+
+            }
+        );
+
+
+    renderReservations(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   RESET FILTERS
+===================================================== */
+
+function resetFilters() {
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "statusFilter"
+    ).value = "";
+
+
+    renderReservations(
+        reservations
+    );
+
+}
+
+
+/* =====================================================
+   CONFIRM
+===================================================== */
+
+async function confirmReservation(id) {
+
+    const reservation =
+        reservations.find(
+            item =>
+                Number(
+                    item.id_reservation
+                ) === Number(id)
+        );
+
+
+    if (!reservation) {
+
+        showToast(
+            "Réservation introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        normalizeStatus(
+            reservation.statut
+        ) !== "en_attente"
+    ) {
+
+        showToast(
+            "Cette réservation ne peut plus être confirmée.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !confirm(
+            "Voulez-vous confirmer cette réservation ?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "action",
+            "confirm"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                RESERVATIONS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Réservation confirmée avec succès.",
+            "success"
+        );
+
+
+        await loadReservations();
+
+
+    } catch (error) {
+
+        console.error(
+            "CONFIRM:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   REJECT
+===================================================== */
+
+async function rejectReservation(id) {
+
+    const reservation =
+        reservations.find(
+            item =>
+                Number(
+                    item.id_reservation
+                ) === Number(id)
+        );
+
+
+    if (!reservation) {
+
+        showToast(
+            "Réservation introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        normalizeStatus(
+            reservation.statut
+        ) !== "en_attente"
+    ) {
+
+        showToast(
+            "Cette réservation ne peut plus être refusée.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !confirm(
+            "Voulez-vous vraiment refuser cette réservation ?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "action",
+            "reject"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                RESERVATIONS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Réservation refusée avec succès.",
+            "success"
+        );
+
+
+        await loadReservations();
+
+
+    } catch (error) {
+
+        console.error(
+            "REJECT:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CANCEL
+===================================================== */
+
+async function cancelReservation(id) {
+
+    const reservation =
+        reservations.find(
+            item =>
+                Number(
+                    item.id_reservation
+                ) === Number(id)
+        );
+
+
+    if (!reservation) {
+
+        showToast(
+            "Réservation introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const status =
+        normalizeStatus(
+            reservation.statut
+        );
+
+
+    if (
+        status !== "en_attente" &&
+        status !== "confirmee"
+    ) {
+
+        showToast(
+            "Cette réservation ne peut pas être annulée.",
+            "warning"
+        );
+
+        return;
+
+    }
+
+
+    const vehicleName =
+        [
+            reservation.marque,
+            reservation.modele
+        ]
+        .filter(Boolean)
+        .join(" ")
+        ||
+        "ce véhicule";
+
+
+    let message;
+
+
+    if (
+        status === "confirmee"
+    ) {
+
+        message =
+            `Cette réservation est confirmée.
+
+L'annulation va remettre ${vehicleName} en statut DISPONIBLE.
+
+Voulez-vous continuer ?`;
+
+    } else {
+
+        message =
+            "Voulez-vous annuler cette réservation ?";
+
+    }
+
+
+    if (!confirm(message)) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "action",
+            "cancel"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                RESERVATIONS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Réservation annulée avec succès.",
+            "success"
+        );
+
+
+        closeDetails();
+
+
+        await loadReservations();
+
+
+    } catch (error) {
+
+        console.error(
+            "CANCEL:",
+            error
+        );
+
+
+        showToast(
+            error.message ||
+            "Erreur lors de l'annulation.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   SHOW DETAILS
+===================================================== */
+
+function showDetails(id) {
+
+    const reservation =
+        reservations.find(
+            item =>
+                Number(
+                    item.id_reservation
+                ) === Number(id)
+        );
+
+
+    if (!reservation) {
+
+        showToast(
+            "Réservation introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const clientName =
+        [
+            reservation.prenom,
+            reservation.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim()
+        ||
+        "Client";
+
+
+    const vehicleName =
+        [
+            reservation.marque,
+            reservation.modele
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim()
+        ||
+        "Véhicule";
+
+
+    const status =
+        normalizeStatus(
+            reservation.statut
+        );
+
+
+    document.getElementById(
+        "detailsContent"
+    ).innerHTML = `
+
+        <h2 class="detail-title">
+
+            Réservation #
+            ${escapeHtml(
+                reservation.id_reservation
+            )}
+
+        </h2>
+
+
+        <div class="detail-subtitle">
+
+            ${escapeHtml(
+                vehicleName
+            )}
+
+            —
+
+            ${escapeHtml(
+                clientName
+            )}
+
+        </div>
+
+
+        <div class="detail-grid">
+
+            ${detailItem(
+                "Client",
+                clientName
+            )}
+
+            ${detailItem(
+                "Véhicule",
+                vehicleName
+            )}
+
+            ${detailItem(
+                "Date début",
+                formatDate(
+                    reservation.date_debut
+                )
+            )}
+
+            ${detailItem(
+                "Date fin",
+                formatDate(
+                    reservation.date_fin
+                )
+            )}
+
+            ${detailItem(
+                "Date réservation",
+                formatDateTime(
+                    reservation.date_reservation
+                )
+            )}
+
+            ${detailItem(
+                "Statut",
+                formatStatus(
+                    reservation.statut
+                )
+            )}
+
+            ${detailItem(
+                "Montant estimé",
+                formatMoney(
+                    reservation.montant_estime
+                )
+            )}
+
+            ${detailItem(
+                "ID client",
+                reservation.id_client
+            )}
+
+            ${detailItem(
+                "ID véhicule",
+                reservation.id_vehicule
+            )}
+
+            ${detailItem(
+                "Notes",
+                reservation.notes ||
+                "Aucune note",
+                true
+            )}
+
+        </div>
+
+
+        ${
+            (
+                status === "confirmee" ||
+                status === "en_attente"
+            )
+            ?
+            `
+
+            <div class="cancel-warning">
+
+                <div class="cancel-warning-title">
+                    ⚠️ Action administrative
+                </div>
+
+
+                <div class="cancel-warning-text">
+
+                    ${
+                        status === "confirmee"
+                        ?
+                        `
+                        Cette réservation est confirmée.
+                        Si vous l'annulez, le véhicule
+                        redeviendra automatiquement
+                        <strong>DISPONIBLE</strong>.
+                        `
+                        :
+                        `
+                        Cette réservation est encore
+                        en attente de confirmation.
+                        `
+                    }
+
+                </div>
+
+
+                <button
+                    class="btn btn-danger"
+                    onclick="cancelReservation(${Number(
+                        reservation.id_reservation
+                    )})"
+                >
+                    🚫 Annuler la réservation
+                </button>
+
+            </div>
+
+            `
+            :
+            ""
+        }
+
+    `;
+
+
+    detailsModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   DETAIL ITEM
+===================================================== */
+
+function detailItem(
+    label,
+    value,
+    full = false
+) {
+
+    return `
+
+        <div class="
+            detail-item
+            ${full ? "full" : ""}
+        ">
+
+            <span class="detail-label">
+
+                ${escapeHtml(
+                    label
+                )}
+
+            </span>
+
+
+            <span class="detail-value">
+
+                ${escapeHtml(
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   NORMALIZE STATUS
+===================================================== */
+
+function normalizeStatus(status) {
+
+    if (!status) {
+        return "";
+    }
+
+
+    return String(status)
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .replace(
+            /\s+/g,
+            "_"
+        );
+
+}
+
+
+/* =====================================================
+   FORMAT STATUS
+===================================================== */
+
+function formatStatus(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    const map = {
+
+        en_attente:
+            "En attente",
+
+        confirmee:
+            "Confirmée",
+
+        refusee:
+            "Refusée",
+
+        annulee:
+            "Annulée",
+
+        en_cours:
+            "En cours",
+
+        terminee:
+            "Terminée"
+
+    };
+
+
+    return map[value]
+        ||
+        status
+        ||
+        "—";
+
+}
+
+
+/* =====================================================
+   STATUS CLASS
+===================================================== */
+
+function getStatusClass(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    if (
+        value === "en_attente"
+    ) {
+
+        return "status-attente";
+
+    }
+
+
+    if (
+        value === "confirmee"
+    ) {
+
+        return "status-confirmee";
+
+    }
+
+
+    if (
+        value === "refusee"
+    ) {
+
+        return "status-refusee";
+
+    }
+
+
+    if (
+        value === "annulee"
+    ) {
+
+        return "status-annulee";
+
+    }
+
+
+    return "status-autre";
+
+}
+
+
+/* =====================================================
+   FORMAT DATE
+===================================================== */
+
+function formatDate(date) {
+
+    if (!date) {
+        return "—";
+    }
+
+
+    const value =
+        String(date);
+
+
+    const parts =
+        value.split("-");
+
+
+    if (
+        parts.length >= 3
+    ) {
+
+        return (
+            parts[2].substring(0, 2)
+            +
+            "/"
+            +
+            parts[1]
+            +
+            "/"
+            +
+            parts[0]
+        );
+
+    }
+
+
+    return value;
+
+}
+
+
+/* =====================================================
+   FORMAT DATETIME
+===================================================== */
+
+function formatDateTime(date) {
+
+    if (!date) {
+        return "—";
+    }
+
+
+    const value =
+        String(date);
+
+
+    const parts =
+        value.split(" ");
+
+
+    if (
+        parts.length >= 2
+    ) {
+
+        return (
+            formatDate(
+                parts[0]
+            )
+            +
+            " "
+            +
+            parts[1].substring(
+                0,
+                5
+            )
+        );
+
+    }
+
+
+    return formatDate(
+        value
+    );
+
+}
+
+
+/* =====================================================
+   FORMAT MONEY
+===================================================== */
+
+function formatMoney(value) {
+
+    const number =
+        Number(
+            value || 0
+        );
+
+
+    return number.toLocaleString(
+        "fr-FR",
+        {
+            minimumFractionDigits:
+                2,
+
+            maximumFractionDigits:
+                2
+        }
+    )
+    +
+    " DH";
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   CLOSE DETAILS
+===================================================== */
+
+function closeDetails() {
+
+    detailsModal.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        +
+        type
+        +
+        " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE +
+            "/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =====================================================
+   LOAD USER
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                API_BASE +
+                "/auth/check_session.php"
+            );
+
+
+        const user =
+            result.data;
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role === "ADMIN"
+                ? "Administrateur"
+                :
+                (
+                    user.role ||
+                    "Utilisateur"
+                );
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+    } catch (error) {
+
+        console.warn(
+            "SESSION:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(name) {
+
+    if (!name) {
+        return "AD";
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   OUTSIDE CLICK
+===================================================== */
+
+detailsModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            detailsModal
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ESCAPE KEY
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadReservations();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

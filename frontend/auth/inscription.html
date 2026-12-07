@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Inscription | GESTCAR</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a 0%,
+                    #1e293b 50%,
+                    #2563eb 100%
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 24px;
+        }
+
+        /* =====================================================
+           CONTAINER
+        ====================================================== */
+
+        .register-container {
+            width: 100%;
+            max-width: 1050px;
+
+            min-height: 650px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.05fr 0.95fr;
+
+            background: #ffffff;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.30);
+        }
+
+        /* =====================================================
+           LEFT SIDE
+        ====================================================== */
+
+        .register-visual {
+
+            position: relative;
+
+            padding: 55px;
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15, 23, 42, 0.97),
+                    rgba(30, 64, 175, 0.92)
+                );
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            overflow: hidden;
+        }
+
+        .register-visual::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(59, 130, 246, 0.18);
+
+            top: -150px;
+            right: -150px;
+        }
+
+        .register-visual::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(96, 165, 250, 0.12);
+
+            bottom: -120px;
+            left: -100px;
+        }
+
+        /* =====================================================
+           BRAND
+        ====================================================== */
+
+        .brand {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .brand-icon {
+
+            width: 54px;
+            height: 54px;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,0.14);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.18);
+
+            font-size: 28px;
+        }
+
+        .brand-text {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .brand-text strong {
+
+            font-size: 25px;
+
+            letter-spacing: 1px;
+        }
+
+        .brand-text span {
+
+            margin-top: 3px;
+
+            color: #bfdbfe;
+
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           VISUAL CONTENT
+        ====================================================== */
+
+        .visual-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .visual-content h1 {
+
+            max-width: 500px;
+
+            margin-bottom: 20px;
+
+            font-size: 43px;
+
+            line-height: 1.12;
+        }
+
+        .visual-content p {
+
+            max-width: 500px;
+
+            color: #cbd5e1;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           FEATURES
+        ====================================================== */
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 35px;
+        }
+
+        .feature {
+
+            padding: 16px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+        }
+
+        .feature-icon {
+
+            margin-bottom: 9px;
+
+            font-size: 22px;
+        }
+
+        .feature strong {
+
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .feature span {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: #cbd5e1;
+
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           RIGHT SIDE
+        ====================================================== */
+
+        .register-form-area {
+
+            padding: 42px 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .register-form {
+
+            width: 100%;
+
+            max-width: 410px;
+        }
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
+
+        .form-header {
+
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+
+            display: inline-block;
+
+            padding: 7px 12px;
+
+            margin-bottom: 13px;
+
+            border-radius: 999px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .form-header h2 {
+
+            margin-bottom: 8px;
+
+            color: #0f172a;
+
+            font-size: 30px;
+        }
+
+        .form-header p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        /* =====================================================
+           MESSAGES
+        ====================================================== */
+
+        .error-message,
+        .success-message {
+
+            display: none;
+
+            padding: 12px 14px;
+
+            margin-bottom: 17px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+        }
+
+        .error-message {
+
+            background: #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+            color: #b91c1c;
+        }
+
+        .success-message {
+
+            background: #f0fdf4;
+
+            border:
+                1px solid #bbf7d0;
+
+            color: #15803d;
+        }
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .form-group {
+
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #334155;
+
+            font-size: 12px;
+
+            font-weight: 650;
+        }
+
+        .input-wrapper {
+
+            position: relative;
+        }
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            z-index: 2;
+
+            font-size: 15px;
+
+            opacity: 0.7;
+        }
+
+        .form-control {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding:
+                0 14px 0 43px;
+
+            border:
+                1px solid #dbe3ee;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+
+            font-size: 13px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .form-control:focus {
+
+            background: #ffffff;
+
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(59,130,246,0.10);
+        }
+
+        .password-input {
+
+            padding-right: 45px;
+        }
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 12px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+        }
+
+        /* =====================================================
+           REGISTER BUTTON
+        ====================================================== */
+
+        .register-button {
+
+            width: 100%;
+
+            height: 51px;
+
+            margin-top: 3px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+
+            color: #ffffff;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .register-button:hover {
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(37,99,235,0.25);
+        }
+
+        .register-button:disabled {
+
+            opacity: 0.65;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+        /* =====================================================
+           LOGIN LINK
+        ====================================================== */
+
+        .login-link {
+
+            margin-top: 20px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .login-link a {
+
+            color: #2563eb;
+
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+        }
+
+        .footer-text {
+
+            margin-top: 18px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 850px) {
+
+            .register-container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+
+                min-height: auto;
+            }
+
+            .register-visual {
+
+                display: none;
+            }
+
+            .register-form-area {
+
+                padding: 42px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+
+                padding: 12px;
+            }
+
+            .register-container {
+
+                border-radius: 20px;
+            }
+
+            .register-form-area {
+
+                padding: 32px 20px;
+            }
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+            }
+
+            .form-header h2 {
+
+                font-size: 27px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-container">
+
+
+    <!-- =====================================================
+         LEFT
+    ====================================================== -->
+
+    <div class="register-visual">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🚗
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    GESTCAR
+                </strong>
+
+                <span>
+                    Smart Car Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="visual-content">
+
+            <h1>
+                Créez votre compte
+                et réservez votre voiture.
+            </h1>
+
+            <p>
+                Inscrivez-vous gratuitement sur GESTCAR
+                pour consulter les véhicules disponibles,
+                effectuer vos réservations et suivre
+                vos locations et paiements.
+            </p>
+
+
+            <div class="features">
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🚗
+                    </div>
+
+                    <strong>
+                        Véhicules
+                    </strong>
+
+                    <span>
+                        Découvrez notre flotte
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        📅
+                    </div>
+
+                    <strong>
+                        Réservation
+                    </strong>
+
+                    <span>
+                        Réservez facilement
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🔒
+                    </div>
+
+                    <strong>
+                        Sécurisé
+                    </strong>
+
+                    <span>
+                        Compte personnel
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <span
+                style="
+                    position:relative;
+                    z-index:2;
+                    color:#94a3b8;
+                    font-size:11px;
+                "
+            >
+                © 2026 GESTCAR — Smart Car Rental
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         FORM
+    ====================================================== -->
+
+    <div class="register-form-area">
+
+
+        <form
+            class="register-form"
+            id="registerForm"
+        >
+
+
+            <div class="form-header">
+
+                <span class="eyebrow">
+                    ESPACE CLIENT
+                </span>
+
+                <h2>
+                    Créer un compte 👋
+                </h2>
+
+                <p>
+                    Remplissez le formulaire pour
+                    créer votre compte client GESTCAR.
+                </p>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="errorMessage"
+                class="error-message"
+            ></div>
+
+
+            <!-- SUCCESS -->
+
+            <div
+                id="successMessage"
+                class="success-message"
+            ></div>
+
+
+            <!-- NOM / PRENOM -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="nom">
+                        Nom
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+                        <input
+                            type="text"
+                            id="nom"
+                            name="nom"
+                            class="form-control"
+                            placeholder="Votre nom"
+                            autocomplete="family-name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="prenom">
+                        Prénom
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+                        <input
+                            type="text"
+                            id="prenom"
+                            name="prenom"
+                            class="form-control"
+                            placeholder="Votre prénom"
+                            autocomplete="given-name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Adresse email
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        ✉️
+                    </span>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="exemple@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- TELEPHONE -->
+
+            <div class="form-group">
+
+                <label for="telephone">
+                    Téléphone
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        📱
+                    </span>
+
+                    <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        class="form-control"
+                        placeholder="06XXXXXXXX"
+                        autocomplete="tel"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Mot de passe
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        🔒
+                    </span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control password-input"
+                        placeholder="Minimum 6 caractères"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                    >
+                        👁️
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirmer le mot de passe
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        🔐
+                    </span>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="form-control password-input"
+                        placeholder="Confirmez votre mot de passe"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggleConfirmPassword"
+                    >
+                        👁️
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="register-button"
+                id="registerButton"
+            >
+                📝 Créer mon compte
+            </button>
+
+
+            <!-- LOGIN -->
+
+            <div class="login-link">
+
+                Vous avez déjà un compte ?
+
+                <a href="login.html">
+                    Se connecter
+                </a>
+
+            </div>
+
+
+            <div class="footer-text">
+
+                © 2026 GESTCAR — Smart Car Rental
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   API
+===================================================== */
+
+const API_REGISTER =
+    "http://localhost/location_voitures/backend/api/utilisateurs/";
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const registerForm =
+    document.getElementById(
+        "registerForm"
+    );
+
+const nomInput =
+    document.getElementById(
+        "nom"
+    );
+
+const prenomInput =
+    document.getElementById(
+        "prenom"
+    );
+
+const emailInput =
+    document.getElementById(
+        "email"
+    );
+
+const telephoneInput =
+    document.getElementById(
+        "telephone"
+    );
+
+const passwordInput =
+    document.getElementById(
+        "password"
+    );
+
+const confirmPasswordInput =
+    document.getElementById(
+        "confirmPassword"
+    );
+
+const registerButton =
+    document.getElementById(
+        "registerButton"
+    );
+
+const errorMessage =
+    document.getElementById(
+        "errorMessage"
+    );
+
+const successMessage =
+    document.getElementById(
+        "successMessage"
+    );
+
+
+/* =====================================================
+   PASSWORD TOGGLE
+===================================================== */
+
+document
+    .getElementById("togglePassword")
+    .addEventListener(
+        "click",
+        function () {
+
+            if (
+                passwordInput.type ===
+                "password"
+            ) {
+
+                passwordInput.type =
+                    "text";
+
+                this.textContent =
+                    "🙈";
+
+            } else {
+
+                passwordInput.type =
+                    "password";
+
+                this.textContent =
+                    "👁️";
+
+            }
+
+        }
+    );
+
+
+document
+    .getElementById("toggleConfirmPassword")
+    .addEventListener(
+        "click",
+        function () {
+
+            if (
+                confirmPasswordInput.type ===
+                "password"
+            ) {
+
+                confirmPasswordInput.type =
+                    "text";
+
+                this.textContent =
+                    "🙈";
+
+            } else {
+
+                confirmPasswordInput.type =
+                    "password";
+
+                this.textContent =
+                    "👁️";
+
+            }
+
+        }
+    );
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+function showError(message) {
+
+    successMessage.style.display =
+        "none";
+
+    errorMessage.textContent =
+        message;
+
+    errorMessage.style.display =
+        "block";
+}
+
+
+function showSuccess(message) {
+
+    errorMessage.style.display =
+        "none";
+
+    successMessage.textContent =
+        message;
+
+    successMessage.style.display =
+        "block";
+}
+
+
+function clearMessages() {
+
+    errorMessage.style.display =
+        "none";
+
+    successMessage.style.display =
+        "none";
+}
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+registerForm.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+        clearMessages();
+
+
+        const nom =
+            nomInput.value.trim();
+
+        const prenom =
+            prenomInput.value.trim();
+
+        const email =
+            emailInput.value.trim();
+
+        const telephone =
+            telephoneInput.value.trim();
+
+        const password =
+            passwordInput.value;
+
+        const confirmPassword =
+            confirmPasswordInput.value;
+
+
+        /* =============================================
+           VALIDATION
+        ============================================= */
+
+        if (
+            !nom ||
+            !prenom ||
+            !email ||
+            !password ||
+            !confirmPassword
+        ) {
+
+            showError(
+                "Veuillez remplir tous les champs obligatoires."
+            );
+
+            return;
+        }
+
+
+        if (
+            password.length < 6
+        ) {
+
+            showError(
+                "Le mot de passe doit contenir au moins 6 caractères."
+            );
+
+            return;
+        }
+
+
+        if (
+            password !==
+            confirmPassword
+        ) {
+
+            showError(
+                "Les mots de passe ne correspondent pas."
+            );
+
+            return;
+        }
+
+
+        registerButton.disabled =
+            true;
+
+        registerButton.textContent =
+            "Création du compte...";
+
+
+        try {
+
+
+            /* =========================================
+               FORMDATA
+            ========================================= */
+
+            const formData =
+                new FormData();
+
+
+            formData.append(
+                "nom",
+                nom
+            );
+
+            formData.append(
+                "prenom",
+                prenom
+            );
+
+            formData.append(
+                "email",
+                email
+            );
+
+            formData.append(
+                "password",
+                password
+            );
+
+            /*
+             * IMPORTANT :
+             * Le client ne choisit jamais son role.
+             */
+
+            formData.append(
+                "role",
+                "client"
+            );
+
+
+            formData.append(
+                "telephone",
+                telephone
+            );
+
+
+            formData.append(
+                "statut",
+                "actif"
+            );
+
+
+            /* =========================================
+               REQUEST
+            ========================================= */
+
+            const response =
+                await fetch(
+                    API_REGISTER,
+                    {
+                        method: "POST",
+
+                        body: formData,
+
+                        credentials: "include"
+                    }
+                );
+
+
+            let result;
+
+
+            try {
+
+                result =
+                    await response.json();
+
+            } catch (jsonError) {
+
+                throw new Error(
+                    "Le serveur a retourné une réponse invalide."
+                );
+
+            }
+
+
+            console.log(
+                "Réponse inscription :",
+                result
+            );
+
+
+            if (
+                !response.ok ||
+                !result.success
+            ) {
+
+                throw new Error(
+                    result.message ||
+                    "Impossible de créer le compte."
+                );
+
+            }
+
+
+            showSuccess(
+                "Compte créé avec succès ! Redirection vers la connexion..."
+            );
+
+
+            registerForm.reset();
+
+
+            /* =========================================
+               REDIRECTION LOGIN
+            ========================================= */
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+                1200
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Erreur inscription :",
+                error
+            );
+
+
+            showError(
+                error.message ||
+                "Impossible de contacter le serveur."
+            );
+
+
+            registerButton.disabled =
+                false;
+
+            registerButton.textContent =
+                "📝 Créer mon compte";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+nomInput.focus();
+
+</script>
+
+
+</body>
+
+</html>

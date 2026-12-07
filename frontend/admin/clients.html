@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clients | GESTCAR</title>
+
+    <link rel="stylesheet" href="../css/design-system.css">
+
+    <style>
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px 0 42px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            height: 45px;
+            min-width: 170px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            padding: 0 12px;
+            background: white;
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .client-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+        .client-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(15,23,42,.10);
+        }
+
+        .client-header {
+            padding: 20px;
+            background: linear-gradient(
+                135deg,
+                #eff6ff,
+                #f8fafc
+            );
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .client-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .client-main-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .client-main-info h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .client-email {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .client-status {
+            display: inline-block;
+            margin-top: 7px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-actif {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .status-inactif {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .status-autre {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .client-body {
+            padding: 18px;
+        }
+
+        .client-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .meta-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .fidelity-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #eff6ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fidelity-label {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .fidelity-value {
+            color: #2563eb;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .client-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .client-actions button {
+            flex: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,.60);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 25px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 9px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 45px;
+            box-sizing: border-box;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            padding: 0 13px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+        }
+
+        textarea.form-control {
+            height: 90px;
+            padding-top: 12px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 18px 25px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .error-box {
+            display: none;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            min-width: 280px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            color: white;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .25s;
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .detail-title {
+            margin: 0 0 5px;
+            font-size: 24px;
+            color: #0f172a;
+        }
+
+        .detail-subtitle {
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <div class="brand">
+
+            <div class="brand-icon">🚗</div>
+
+            <div class="brand-text">
+                <strong>GESTCAR</strong>
+                <span>Smart Car Rental</span>
+            </div>
+
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">Principal</div>
+
+        <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+        </a>
+
+        <div class="nav-section">Gestion</div>
+
+        <a href="vehicules.html" class="nav-link">
+            <span class="nav-icon">🚗</span>
+            <span>Véhicules</span>
+        </a>
+
+        <a href="categories.html" class="nav-link">
+            <span class="nav-icon">🏷️</span>
+            <span>Catégories</span>
+        </a>
+
+        <a href="clients.html" class="nav-link active">
+            <span class="nav-icon">👥</span>
+            <span>Clients</span>
+        </a>
+
+        <a href="reservations.html" class="nav-link">
+            <span class="nav-icon">📅</span>
+            <span>Réservations</span>
+        </a>
+
+        <a href="locations.html" class="nav-link">
+            <span class="nav-icon">🔑</span>
+            <span>Locations</span>
+        </a>
+
+        <div class="nav-section">Finance</div>
+
+        <a href="paiements.html" class="nav-link">
+            <span class="nav-icon">💳</span>
+            <span>Paiements</span>
+        </a>
+
+        <div class="nav-section">Maintenance</div>
+
+        <a href="entretiens.html" class="nav-link">
+            <span class="nav-icon">🔧</span>
+            <span>Entretiens</span>
+        </a>
+
+        <a href="assurances.html" class="nav-link">
+            <span class="nav-icon">🛡️</span>
+            <span>Assurances</span>
+        </a>
+
+        <a href="degats.html" class="nav-link">
+            <span class="nav-icon">⚠️</span>
+            <span>Dégâts</span>
+        </a>
+
+        <a href="photos.html" class="nav-link">
+            <span class="nav-icon">📷</span>
+            <span>Photos</span>
+        </a>
+
+        <div class="nav-section">Intelligence</div>
+
+        <a href="analyses.html" class="nav-link">
+            <span class="nav-icon">🤖</span>
+            <span>Analyses IA</span>
+        </a>
+
+        <div class="nav-section">Administration</div>
+
+        <a href="utilisateurs.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            <span>Utilisateurs</span>
+        </a>
+
+        <a href="profil.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>Mon profil</span>
+        </a>
+
+    </nav>
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <div class="page-title">
+                    Clients
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion de vos clients
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadClients()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Administrateur
+                    </strong>
+
+                    <span id="userRole">
+                        Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+        <div class="welcome">
+
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h1>
+                        Vos clients 👥
+                    </h1>
+
+                    <p>
+                        Ajoutez, modifiez et gérez vos clients.
+                    </p>
+
+                </div>
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openAddModal()"
+                    >
+                        ➕ Ajouter un client
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher nom, prénom, email, permis..."
+                    oninput="filterClients()"
+                >
+
+            </div>
+
+
+            <select
+                id="statusFilter"
+                class="filter-select"
+                onchange="filterClients()"
+            >
+
+                <option value="">
+                    Tous les statuts
+                </option>
+
+                <option value="actif">
+                    Actif
+                </option>
+
+                <option value="inactif">
+                    Inactif
+                </option>
+
+            </select>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()"
+            >
+                Réinitialiser
+            </button>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+            <span class="spinner"></span>
+            Chargement des clients...
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+        <!-- CLIENT GRID -->
+
+        <div
+            id="clientGrid"
+            class="client-grid"
+        ></div>
+
+
+        <!-- EMPTY -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;"
+        >
+
+            <div class="empty-icon">
+                👥
+            </div>
+
+            <h3>
+                Aucun client trouvé
+            </h3>
+
+            <p>
+                Aucun client ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     ADD / EDIT MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="clientModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Ajouter un client
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="clientForm">
+
+            <div class="modal-body">
+
+                <div
+                    id="formError"
+                    class="error-box"
+                ></div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Numéro de permis *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="num_permis"
+                            name="num_permis"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Utilisateur *
+                        </label>
+
+                        <select
+                            id="id_utilisateur"
+                            name="id_utilisateur"
+                            class="form-control"
+                            required
+                        >
+
+                            <option value="">
+                                Sélectionner
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date d'inscription
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date_inscription"
+                            name="date_inscription"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date de naissance
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date_naissance"
+                            name="date_naissance"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Ville
+                        </label>
+
+                        <input
+                            type="text"
+                            id="ville"
+                            name="ville"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Code postal
+                        </label>
+
+                        <input
+                            type="text"
+                            id="code_postal"
+                            name="code_postal"
+                            class="form-control"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Adresse
+                        </label>
+
+                        <textarea
+                            id="adresse"
+                            name="adresse"
+                            class="form-control"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Points fidélité
+                        </label>
+
+                        <input
+                            type="number"
+                            id="fidelite"
+                            name="fidelite"
+                            class="form-control"
+                            min="0"
+                            value="0"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveButton"
+                >
+                    Ajouter
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="detailsModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Détails du client
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeDetails()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="detailsContent"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE = "../../backend/api";
+const CLIENTS_API = API_BASE + "/clients";
+const UTILISATEURS_API = API_BASE + "/utilisateurs";
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let clients = [];
+let utilisateurs = [];
+let editingId = null;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const clientGrid =
+    document.getElementById("clientGrid");
+
+const loading =
+    document.getElementById("loading");
+
+const errorBox =
+    document.getElementById("error");
+
+const emptyState =
+    document.getElementById("emptyState");
+
+const clientModal =
+    document.getElementById("clientModal");
+
+const detailsModal =
+    document.getElementById("detailsModal");
+
+const clientForm =
+    document.getElementById("clientForm");
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, {
+
+        credentials: "include",
+
+        ...options,
+
+        headers: {
+
+            "Accept": "application/json",
+
+            ...(options.headers || {})
+
+        }
+
+    });
+
+
+    const text = await response.text();
+
+    let result;
+
+
+    try {
+
+        result = JSON.parse(text);
+
+    } catch {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   LOAD CLIENTS
+===================================================== */
+
+async function loadClients() {
+
+    loading.style.display = "block";
+
+    errorBox.style.display = "none";
+
+    emptyState.style.display = "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                CLIENTS_API + "/"
+            );
+
+
+        console.log(
+            "CLIENTS API:",
+            result
+        );
+
+
+        clients =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display = "none";
+
+        filterClients();
+
+
+    } catch (error) {
+
+        console.error(
+            "LOAD CLIENTS:",
+            error
+        );
+
+
+        loading.style.display = "none";
+
+        errorBox.textContent =
+            error.message;
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD UTILISATEURS
+===================================================== */
+
+async function loadUtilisateurs() {
+
+    const select =
+        document.getElementById(
+            "id_utilisateur"
+        );
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                UTILISATEURS_API + "/"
+            );
+
+
+        utilisateurs =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        select.innerHTML = `
+            <option value="">
+                Sélectionner
+            </option>
+        `;
+
+
+        utilisateurs.forEach(user => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                user.id_utilisateur;
+
+
+            const fullName =
+                [
+                    user.prenom,
+                    user.nom
+                ]
+                .filter(Boolean)
+                .join(" ");
+
+
+            option.textContent =
+                fullName
+                    ? `${fullName} — ${user.email || ""}`
+                    : (
+                        user.email ||
+                        "Utilisateur"
+                    );
+
+
+            select.appendChild(option);
+
+        });
+
+
+    } catch (error) {
+
+        console.warn(
+            "UTILISATEURS:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderClients(list) {
+
+    clientGrid.innerHTML = "";
+
+
+    if (!list.length) {
+
+        emptyState.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    emptyState.style.display =
+        "none";
+
+
+    list.forEach(client => {
+
+        clientGrid.appendChild(
+            createClientCard(client)
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   CLIENT CARD
+===================================================== */
+
+function createClientCard(client) {
+
+    const card =
+        document.createElement("div");
+
+
+    card.className =
+        "client-card";
+
+
+    const id =
+        Number(client.id_client);
+
+
+    const fullName =
+        [
+            client.prenom,
+            client.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() ||
+        "Client";
+
+
+    const initials =
+        getInitials(fullName);
+
+
+    const status =
+        normalizeStatus(
+            client.statut
+        );
+
+
+    card.innerHTML = `
+
+        <div class="client-header">
+
+            <div class="client-avatar">
+                ${escapeHtml(initials)}
+            </div>
+
+
+            <div class="client-main-info">
+
+                <h3>
+                    ${escapeHtml(fullName)}
+                </h3>
+
+                <div class="client-email">
+                    ${escapeHtml(
+                        client.email || "—"
+                    )}
+                </div>
+
+                <span class="
+                    client-status
+                    ${getStatusClass(status)}
+                ">
+                    ${escapeHtml(
+                        formatStatus(
+                            client.statut
+                        )
+                    )}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="client-body">
+
+            <div class="client-meta">
+
+                ${metaItem(
+                    "Permis",
+                    client.num_permis
+                )}
+
+                ${metaItem(
+                    "Téléphone",
+                    client.telephone
+                )}
+
+                ${metaItem(
+                    "Ville",
+                    client.ville
+                )}
+
+                ${metaItem(
+                    "Code postal",
+                    client.code_postal
+                )}
+
+            </div>
+
+
+            <div class="fidelity-box">
+
+                <span class="fidelity-label">
+                    ⭐ Points fidélité
+                </span>
+
+                <span class="fidelity-value">
+                    ${Number(
+                        client.fidelite || 0
+                    )}
+                </span>
+
+            </div>
+
+
+            <div class="client-actions">
+
+                <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="showDetails(${id})"
+                >
+                    👁️ Détails
+                </button>
+
+
+                <button
+                    class="btn btn-primary btn-sm"
+                    onclick="editClient(${id})"
+                >
+                    ✏️ Modifier
+                </button>
+
+
+                <button
+                    class="btn btn-danger btn-sm"
+                    onclick="deleteClient(${id})"
+                >
+                    🗑️
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   META ITEM
+===================================================== */
+
+function metaItem(label, value) {
+
+    return `
+
+        <div class="meta-item">
+
+            <span class="meta-label">
+                ${escapeHtml(label)}
+            </span>
+
+            <span class="meta-value">
+                ${escapeHtml(
+                    value == null ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SEARCH / FILTER
+===================================================== */
+
+function filterClients() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const status =
+        normalizeStatus(
+            document.getElementById(
+                "statusFilter"
+            ).value
+        );
+
+
+    const filtered =
+        clients.filter(client => {
+
+            const text = [
+
+                client.nom,
+                client.prenom,
+                client.email,
+                client.telephone,
+                client.num_permis,
+                client.ville,
+                client.adresse,
+                client.code_postal
+
+            ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+
+            const clientStatus =
+                normalizeStatus(
+                    client.statut
+                );
+
+
+            return (
+
+                text.includes(search)
+
+                &&
+
+                (
+                    !status ||
+                    clientStatus === status
+                )
+
+            );
+
+        });
+
+
+    renderClients(filtered);
+
+}
+
+
+/* =====================================================
+   RESET FILTERS
+===================================================== */
+
+function resetFilters() {
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "statusFilter"
+    ).value = "";
+
+
+    renderClients(clients);
+
+}
+
+
+/* =====================================================
+   ADD CLIENT
+===================================================== */
+
+async function openAddModal() {
+
+    editingId = null;
+
+
+    clientForm.reset();
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Ajouter un client";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Ajouter";
+
+
+    hideFormError();
+
+
+    await loadUtilisateurs();
+
+
+    clientModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   EDIT CLIENT
+===================================================== */
+
+async function editClient(id) {
+
+    const client =
+        clients.find(
+            item =>
+                Number(item.id_client)
+                === Number(id)
+        );
+
+
+    if (!client) {
+
+        showToast(
+            "Client introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    editingId =
+        Number(id);
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Modifier le client";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Enregistrer";
+
+
+    hideFormError();
+
+
+    await loadUtilisateurs();
+
+
+    setValue(
+        "num_permis",
+        client.num_permis
+    );
+
+
+    setValue(
+        "id_utilisateur",
+        client.id_utilisateur
+    );
+
+
+    setValue(
+        "date_inscription",
+        client.date_inscription
+    );
+
+
+    setValue(
+        "date_naissance",
+        client.date_naissance
+    );
+
+
+    setValue(
+        "adresse",
+        client.adresse
+    );
+
+
+    setValue(
+        "ville",
+        client.ville
+    );
+
+
+    setValue(
+        "code_postal",
+        client.code_postal
+    );
+
+
+    setValue(
+        "fidelite",
+        client.fidelite
+    );
+
+
+    clientModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+clientForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const saveButton = document.getElementById("saveButton");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Enregistrement...";
+
+    hideFormError();
+
+    try {
+
+        const formData = new FormData(clientForm);
+
+        let url = CLIENTS_API + "/";
+
+        // MODIFICATION
+        if (editingId !== null) {
+
+            url += "?id=" + encodeURIComponent(editingId);
+
+            formData.append("_method", "PUT");
+        }
+
+        // AJOUT
+        const result = await apiRequest(url, {
+            method: "POST",
+            body: formData
+        });
+
+        showToast(
+            result.message || "Client enregistré avec succès.",
+            "success"
+        );
+
+        closeModal();
+
+        await loadClients();
+
+    } catch (error) {
+
+        console.error("SAVE CLIENT:", error);
+
+        showFormError(error.message);
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent =
+            editingId !== null
+                ? "Enregistrer"
+                : "Ajouter";
+    }
+});
+
+
+/* =====================================================
+   DELETE CLIENT
+===================================================== */
+
+async function deleteClient(id) {
+
+    const client =
+        clients.find(
+            item =>
+                Number(item.id_client)
+                === Number(id)
+        );
+
+
+    if (!client) {
+
+        showToast(
+            "Client introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const fullName =
+        [
+            client.prenom,
+            client.nom
+        ]
+        .filter(Boolean)
+        .join(" ");
+
+
+    const confirmed =
+        confirm(
+            "Voulez-vous vraiment supprimer "
+            + (
+                fullName ||
+                "ce client"
+            )
+            + " ?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        /*
+        |--------------------------------------------------------------------------
+        | DELETE CLIENT
+        | On utilise POST car Apache refuse DELETE
+        |--------------------------------------------------------------------------
+        */
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "action",
+            "delete"
+        );
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                CLIENTS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Client supprimé avec succès.",
+            "success"
+        );
+
+
+        await loadClients();
+
+
+    } catch (error) {
+
+        console.error(
+            "DELETE CLIENT:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+function showDetails(id) {
+
+    const client =
+        clients.find(
+            item =>
+                Number(item.id_client)
+                === Number(id)
+        );
+
+
+    if (!client) {
+
+        showToast(
+            "Client introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const fullName =
+        [
+            client.prenom,
+            client.nom
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() ||
+        "Client";
+
+
+    const initials =
+        getInitials(fullName);
+
+
+    document.getElementById(
+        "detailsContent"
+    ).innerHTML = `
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:25px;
+        ">
+
+            <div class="client-avatar"
+                 style="
+                    width:70px;
+                    height:70px;
+                    font-size:22px;
+                 ">
+                ${escapeHtml(initials)}
+            </div>
+
+            <div>
+
+                <h2 class="detail-title">
+                    ${escapeHtml(fullName)}
+                </h2>
+
+                <div class="detail-subtitle">
+                    ${escapeHtml(
+                        client.email || "—"
+                    )}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="client-meta">
+
+            ${metaItem(
+                "Numéro de permis",
+                client.num_permis
+            )}
+
+            ${metaItem(
+                "Téléphone",
+                client.telephone
+            )}
+
+            ${metaItem(
+                "Date de naissance",
+                formatDate(
+                    client.date_naissance
+                )
+            )}
+
+            ${metaItem(
+                "Date d'inscription",
+                formatDate(
+                    client.date_inscription
+                )
+            )}
+
+            ${metaItem(
+                "Ville",
+                client.ville
+            )}
+
+            ${metaItem(
+                "Code postal",
+                client.code_postal
+            )}
+
+            ${metaItem(
+                "Statut",
+                formatStatus(
+                    client.statut
+                )
+            )}
+
+            ${metaItem(
+                "Utilisateur ID",
+                client.id_utilisateur
+            )}
+
+        </div>
+
+
+        <div class="meta-item"
+             style="margin-top:10px;">
+
+            <span class="meta-label">
+                Adresse
+            </span>
+
+            <span class="meta-value">
+                ${escapeHtml(
+                    client.adresse || "—"
+                )}
+            </span>
+
+        </div>
+
+
+        <div class="fidelity-box"
+             style="margin-top:15px;">
+
+            <span class="fidelity-label">
+                ⭐ Points fidélité
+            </span>
+
+            <span class="fidelity-value">
+                ${Number(
+                    client.fidelite || 0
+                )}
+            </span>
+
+        </div>
+
+    `;
+
+
+    detailsModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+function closeModal() {
+
+    clientModal.classList.remove(
+        "show"
+    );
+
+    hideFormError();
+
+}
+
+
+function closeDetails() {
+
+    detailsModal.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function setValue(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (element) {
+
+        element.value =
+            value ?? "";
+
+    }
+
+}
+
+
+function normalizeStatus(status) {
+
+    if (!status) {
+        return "";
+    }
+
+
+    return String(status)
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        );
+
+}
+
+
+function formatStatus(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    const map = {
+
+        actif: "Actif",
+
+        active: "Actif",
+
+        inactif: "Inactif",
+
+        inactive: "Inactif"
+
+    };
+
+
+    return map[value] ||
+        status ||
+        "—";
+
+}
+
+
+function getStatusClass(status) {
+
+    const value =
+        normalizeStatus(status);
+
+
+    if (
+        value === "actif" ||
+        value === "active"
+    ) {
+
+        return "status-actif";
+
+    }
+
+
+    if (
+        value === "inactif" ||
+        value === "inactive"
+    ) {
+
+        return "status-inactif";
+
+    }
+
+
+    return "status-autre";
+
+}
+
+
+function getInitials(name) {
+
+    if (!name) {
+        return "CL";
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+function formatDate(date) {
+
+    if (!date) {
+        return "—";
+    }
+
+
+    const parts =
+        String(date).split("-");
+
+
+    if (parts.length !== 3) {
+        return date;
+    }
+
+
+    return (
+        parts[2]
+        + "/"
+        + parts[1]
+        + "/"
+        + parts[0]
+    );
+
+}
+
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   FORM ERROR
+===================================================== */
+
+function showFormError(message) {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        message ||
+        "Une erreur est survenue.";
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function hideFormError() {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent = "";
+
+    box.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        + type
+        + " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE
+            + "/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =====================================================
+   SESSION
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                API_BASE
+                + "/auth/check_session.php"
+            );
+
+
+        const user =
+            result.data;
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role === "ADMIN"
+                ? "Administrateur"
+                : (
+                    user.role ||
+                    "Utilisateur"
+                );
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+
+    } catch (error) {
+
+        console.warn(
+            "SESSION:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   OUTSIDE CLICK
+===================================================== */
+
+clientModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            clientModal
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+detailsModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            detailsModal
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeModal();
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadClients();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GESTCAR | Location de voitures</title>
+
+    <link rel="stylesheet" href="../css/design-system.css">
+
+    <style>
+        /* =====================================================
+           GESTCAR - ACCUEIL CLIENT
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            height: 72px;
+
+            background: #ffffff;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 24px;
+            font-weight: 800;
+
+            color: #111827;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 15px;
+
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+
+            border-radius: 9px;
+
+            padding: 11px 18px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 430px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 70px 6%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff 0%,
+                    #ffffff 55%,
+                    #eef2ff 100%
+                );
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            background: #dbeafe;
+            color: #1d4ed8;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+
+            line-height: 1.08;
+
+            color: #111827;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            color: #6b7280;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* =====================================================
+           SEARCH / FILTER
+        ===================================================== */
+
+        .search-section {
+            padding: 35px 6% 10px;
+        }
+
+        .filter-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .filter-title {
+            font-size: 20px;
+            font-weight: 800;
+
+            margin-bottom: 18px;
+
+            color: #111827;
+        }
+
+        .filters {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+
+            color: #6b7280;
+
+            font-weight: 700;
+        }
+
+        .form-control {
+            width: 100%;
+
+            padding: 12px 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            background: white;
+
+            color: #111827;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            align-items: flex-end;
+
+            gap: 8px;
+        }
+
+        .filter-buttons .btn {
+            flex: 1;
+        }
+
+        /* =====================================================
+           VEHICLES
+        ===================================================== */
+
+        .vehicles-section {
+            padding: 45px 6% 70px;
+        }
+
+        .section-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+
+            color: #111827;
+
+            margin-bottom: 7px;
+        }
+
+        .section-title p {
+            color: #6b7280;
+        }
+
+        .vehicle-count {
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            padding: 9px 14px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+        .vehicles-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        /* =====================================================
+           VEHICLE CARD
+        ===================================================== */
+
+        .vehicle-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 6px 20px rgba(15, 23, 42, 0.06);
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 14px 30px rgba(15, 23, 42, 0.11);
+        }
+
+        .vehicle-image {
+            position: relative;
+
+            height: 220px;
+
+            background: #e5e7eb;
+
+            overflow: hidden;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        .available-badge {
+            position: absolute;
+
+            top: 14px;
+            right: 14px;
+
+            background: #dcfce7;
+            color: #15803d;
+
+            padding: 7px 11px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+        .vehicle-content {
+            padding: 20px;
+        }
+
+        .vehicle-category {
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            margin-bottom: 6px;
+        }
+
+        .vehicle-title {
+            font-size: 21px;
+
+            color: #111827;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+        .vehicle-info {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 18px;
+        }
+
+        .info-item {
+            background: #f9fafb;
+
+            border-radius: 8px;
+
+            padding: 9px 10px;
+
+            font-size: 13px;
+
+            color: #6b7280;
+        }
+
+        .info-item strong {
+            display: block;
+
+            color: #374151;
+
+            margin-top: 3px;
+        }
+
+        .vehicle-footer {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            padding-top: 16px;
+
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .price {
+            color: #111827;
+
+            font-weight: 800;
+
+            font-size: 21px;
+        }
+
+        .price span {
+            font-size: 12px;
+
+            color: #6b7280;
+
+            font-weight: 500;
+        }
+
+        .reserve-btn {
+            padding: 10px 15px;
+
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+            display: none;
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            background: white;
+
+            border: 1px dashed #d1d5db;
+
+            border-radius: 16px;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+
+            color: #111827;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+        }
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: #6b7280;
+        }
+
+        .spinner {
+            width: 38px;
+            height: 38px;
+
+            border: 4px solid #dbeafe;
+
+            border-top-color: #2563eb;
+
+            border-radius: 50%;
+
+            margin: 0 auto 15px;
+
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =====================================================
+           ALERT
+        ===================================================== */
+
+        .alert {
+            display: none;
+
+            margin: 20px 6% 0;
+
+            padding: 14px 16px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .alert.error {
+            display: block;
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border: 1px solid #fecaca;
+        }
+
+        /* =====================================================
+           LOGIN MODAL
+        ===================================================== */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 2000;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(15, 23, 42, 0.55);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 430px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.2);
+
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+
+            top: 15px;
+            right: 18px;
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            color: #6b7280;
+        }
+
+        .modal-card h3 {
+            font-size: 24px;
+
+            margin-bottom: 10px;
+
+            color: #111827;
+        }
+
+        .modal-card p {
+            color: #6b7280;
+
+            line-height: 1.6;
+
+            margin-bottom: 22px;
+        }
+
+        .modal-actions {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #111827;
+
+            color: white;
+
+            padding: 35px 6%;
+        }
+
+        .footer-content {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            align-items: center;
+        }
+
+        .footer-brand {
+            font-size: 20px;
+
+            font-weight: 800;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+
+            font-size: 14px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .vehicles-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .auth-buttons {
+                gap: 6px;
+            }
+
+            .auth-buttons .btn {
+                padding: 9px 11px;
+
+                font-size: 12px;
+            }
+
+            .hero {
+                padding:
+                    55px 20px;
+            }
+
+            .search-section,
+            .vehicles-section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .alert {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <a href="accueil.html" class="brand">
+
+        <span class="brand-icon">
+            🚗
+        </span>
+
+        <span>GESTCAR</span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a
+            href="accueil.html"
+            class="nav-link"
+        >
+            Accueil
+        </a>
+
+        <a
+            href="#vehicules"
+            class="nav-link"
+        >
+            Véhicules
+        </a>
+
+        <a
+            href="#about"
+            class="nav-link"
+        >
+            À propos
+        </a>
+
+    </nav>
+
+
+    <div
+        class="auth-buttons"
+        id="authButtons"
+    >
+
+        <button
+            type="button"
+            class="btn btn-outline"
+            onclick="goLogin()"
+        >
+            Se connecter
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="goRegister()"
+        >
+            S'inscrire
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            🚘 Location simple & rapide
+        </span>
+
+        <h1>
+            Trouvez la voiture
+            <span>parfaite</span>
+            pour votre trajet.
+        </h1>
+
+        <p>
+            Découvrez nos véhicules disponibles,
+            comparez les prix et réservez votre voiture
+            en quelques clics avec GESTCAR.
+        </p>
+
+        <div class="hero-actions">
+
+            <a
+                href="#vehicules"
+                class="btn btn-primary"
+            >
+                🚗 Voir les véhicules
+            </a>
+
+            <button
+                type="button"
+                class="btn btn-outline"
+                onclick="goRegister()"
+            >
+                Créer un compte
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ALERT
+===================================================== -->
+
+<div
+    id="globalAlert"
+    class="alert"
+></div>
+
+
+<!-- =====================================================
+     FILTER
+===================================================== -->
+
+<section class="search-section">
+
+    <div class="filter-card">
+
+        <div class="filter-title">
+            🔎 Rechercher un véhicule
+        </div>
+
+
+        <div class="filters">
+
+            <div class="form-group">
+
+                <label for="minPrice">
+                    Prix minimum / jour
+                </label>
+
+                <input
+                    type="number"
+                    id="minPrice"
+                    class="form-control"
+                    min="0"
+                    placeholder="Ex : 200"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="maxPrice">
+                    Prix maximum / jour
+                </label>
+
+                <input
+                    type="number"
+                    id="maxPrice"
+                    class="form-control"
+                    min="0"
+                    placeholder="Ex : 500"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="categoryFilter">
+                    Catégorie
+                </label>
+
+                <select
+                    id="categoryFilter"
+                    class="form-control"
+                >
+
+                    <option value="">
+                        Toutes les catégories
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="applyFilters()"
+                >
+                    🔎 Filtrer
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="resetFilters()"
+                >
+                    Réinitialiser
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     VEHICLES
+===================================================== -->
+
+<section
+    class="vehicles-section"
+    id="vehicules"
+>
+
+    <div class="section-header">
+
+        <div class="section-title">
+
+            <h2>
+                Nos véhicules disponibles
+            </h2>
+
+            <p>
+                Choisissez parmi nos voitures actuellement disponibles.
+            </p>
+
+        </div>
+
+
+        <span
+            class="vehicle-count"
+            id="vehicleCount"
+        >
+            0 véhicule
+        </span>
+
+    </div>
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="loading"
+    >
+
+        <div class="spinner"></div>
+
+        Chargement des véhicules...
+
+    </div>
+
+
+    <!-- GRID -->
+
+    <div
+        id="vehiclesGrid"
+        class="vehicles-grid"
+    ></div>
+
+
+    <!-- EMPTY -->
+
+    <div
+        id="emptyState"
+        class="empty-state"
+    >
+
+        <div class="empty-icon">
+            🚗
+        </div>
+
+        <h3>
+            Aucun véhicule trouvé
+        </h3>
+
+        <p>
+            Aucun véhicule disponible ne correspond
+            à vos critères.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section
+    id="about"
+    style="
+        padding: 50px 6%;
+        background: #ffffff;
+        border-top: 1px solid #e5e7eb;
+    "
+>
+
+    <div
+        style="
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        "
+    >
+
+        <h2
+            style="
+                font-size: 30px;
+                margin-bottom: 15px;
+                color: #111827;
+            "
+        >
+            Pourquoi choisir GESTCAR ?
+        </h2>
+
+        <p
+            style="
+                color: #6b7280;
+                line-height: 1.8;
+                font-size: 16px;
+            "
+        >
+            GESTCAR vous permet de trouver facilement
+            un véhicule disponible, de comparer les prix
+            et d'effectuer votre réservation en toute simplicité.
+            La réservation nécessite la création d'un compte
+            client ou la connexion à votre compte existant.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LOGIN REQUIRED MODAL
+===================================================== -->
+
+<div
+    id="loginModal"
+    class="modal"
+>
+
+    <div class="modal-card">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeLoginModal()"
+        >
+            ×
+        </button>
+
+        <h3>
+            Connexion nécessaire
+        </h3>
+
+        <p>
+            Pour réserver un véhicule, vous devez
+            être connecté à votre compte client.
+            Si vous n'avez pas encore de compte,
+            vous pouvez vous inscrire gratuitement.
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn btn-outline"
+                onclick="goLogin()"
+            >
+                Se connecter
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                onclick="goRegister()"
+            >
+                S'inscrire
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            🚗 GESTCAR
+        </div>
+
+        <div class="footer-text">
+            © 2026 GESTCAR — Location de voitures
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   API
+===================================================== */
+
+/*
+ * IMPORTANT:
+ *
+ * Page supposée située dans:
+ *
+ * frontend/client/accueil.html
+ *
+ * Donc:
+ *
+ * ../../backend/api/vehicules/index.php
+ */
+
+const VEHICLES_API =
+    "../../backend/api/vehicules/index.php";
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let allVehicles = [];
+
+let filteredVehicles = [];
+
+
+/* =====================================================
+   DEFAULT IMAGE
+===================================================== */
+
+const DEFAULT_IMAGE =
+    "../../backend/uploads/vehicules/default.jpg";
+
+
+/* =====================================================
+   GET STORED USER
+===================================================== */
+
+function getStoredUser() {
+
+    let user = null;
+
+
+    try {
+
+        const localUser =
+            localStorage.getItem("user");
+
+        if (localUser) {
+
+            user =
+                JSON.parse(localUser);
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Erreur localStorage:",
+            error
+        );
+
+    }
+
+
+    if (!user) {
+
+        try {
+
+            const sessionUser =
+                sessionStorage.getItem("user");
+
+            if (sessionUser) {
+
+                user =
+                    JSON.parse(sessionUser);
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Erreur sessionStorage:",
+                error
+            );
+
+        }
+
+    }
+
+
+    return user;
+}
+
+
+/* =====================================================
+   CHECK CLIENT
+===================================================== */
+
+function isClientConnected() {
+
+    const user =
+        getStoredUser();
+
+    if (!user) {
+        return false;
+    }
+
+
+    const role =
+        String(
+            user.role ||
+            user.user_role ||
+            ""
+        )
+        .toUpperCase();
+
+
+    return role === "CLIENT";
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function goLogin() {
+
+    window.location.href =
+        "../auth/login.html";
+}
+
+
+function goRegister() {
+
+    window.location.href =
+        "../auth/inscription.html";
+}
+
+
+/* =====================================================
+   ALERT
+===================================================== */
+
+function showAlert(message) {
+
+    const alert =
+        document.getElementById(
+            "globalAlert"
+        );
+
+    if (!alert) {
+        return;
+    }
+
+
+    alert.className =
+        "alert error";
+
+    alert.textContent =
+        message;
+
+
+    setTimeout(
+        function() {
+
+            alert.className =
+                "alert";
+
+            alert.textContent =
+                "";
+
+        },
+        5000
+    );
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+}
+
+
+/* =====================================================
+   GET VEHICLE IMAGE
+===================================================== */
+
+function getVehicleImage(vehicle) {
+
+    const photo =
+        vehicle.photo ||
+        vehicle.photo_url ||
+        vehicle.image ||
+        vehicle.nom_photo ||
+        "";
+
+
+    if (!photo) {
+        return DEFAULT_IMAGE;
+    }
+
+
+    /*
+     * Si backend retourne déjà une URL complète
+     */
+
+    if (
+        photo.startsWith("http://") ||
+        photo.startsWith("https://") ||
+        photo.startsWith("/")
+    ) {
+
+        return photo;
+    }
+
+
+    /*
+     * Si photo contient déjà vehicules/
+     */
+
+    if (
+        photo.includes("vehicules/")
+    ) {
+
+        return (
+            "../../backend/uploads/" +
+            photo
+        );
+
+    }
+
+
+    return (
+        "../../backend/uploads/vehicules/" +
+        photo
+    );
+}
+
+
+/* =====================================================
+   PRICE
+===================================================== */
+
+function getVehiclePrice(vehicle) {
+
+    const price =
+        vehicle.prix_jour ||
+        vehicle.prix_journalier ||
+        vehicle.prix_par_jour ||
+        vehicle.prix ||
+        0;
+
+
+    const numericPrice =
+        parseFloat(price);
+
+
+    return isNaN(numericPrice)
+        ? 0
+        : numericPrice;
+}
+
+
+/* =====================================================
+   CATEGORY
+===================================================== */
+
+function getVehicleCategory(vehicle) {
+
+    return (
+        vehicle.categorie ||
+        vehicle.nom_categorie ||
+        vehicle.category ||
+        "Véhicule"
+    );
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function isAvailable(vehicle) {
+
+    const status =
+        String(
+            vehicle.statut ||
+            vehicle.status ||
+            ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    return (
+        status === "disponible" ||
+        status === "available"
+    );
+}
+
+
+/* =====================================================
+   LOAD VEHICLES
+===================================================== */
+
+async function loadVehicles() {
+
+    const loading =
+        document.getElementById(
+            "loading"
+        );
+
+    const grid =
+        document.getElementById(
+            "vehiclesGrid"
+        );
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+
+    if (loading) {
+        loading.style.display =
+            "block";
+    }
+
+    if (grid) {
+        grid.innerHTML =
+            "";
+    }
+
+    if (empty) {
+        empty.style.display =
+            "none";
+    }
+
+
+    try {
+
+        console.log(
+            "GET VEHICLES:",
+            VEHICLES_API
+        );
+
+
+        const response =
+            await fetch(
+                VEHICLES_API,
+                {
+                    method: "GET",
+
+                    credentials: "include",
+
+                    headers: {
+                        "Accept":
+                            "application/json"
+                    }
+                }
+            );
+
+
+        const text =
+            await response.text();
+
+
+        console.log(
+            "VEHICLES HTTP:",
+            response.status
+        );
+
+        console.log(
+            "VEHICLES RESPONSE:",
+            text
+        );
+
+
+        let result;
+
+
+        try {
+
+            result =
+                JSON.parse(text);
+
+        } catch (error) {
+
+            throw new Error(
+                "L'API des véhicules ne retourne pas un JSON valide."
+            );
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                `Erreur HTTP ${response.status}`
+            );
+
+        }
+
+
+        if (
+            result.success === false
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Impossible de charger les véhicules."
+            );
+
+        }
+
+
+        let data =
+            result.data || [];
+
+
+        if (!Array.isArray(data)) {
+
+            if (
+                Array.isArray(
+                    data.vehicles
+                )
+            ) {
+
+                data =
+                    data.vehicles;
+
+            } else {
+
+                data = [];
+
+            }
+
+        }
+
+
+        /*
+         * IMPORTANT:
+         *
+         * On garde seulement
+         * les véhicules disponibles.
+         */
+
+        allVehicles =
+            data.filter(
+                isAvailable
+            );
+
+
+        filteredVehicles =
+            [...allVehicles];
+
+
+        populateCategories();
+
+        renderVehicles();
+
+
+    } catch (error) {
+
+        console.error(
+            "Erreur véhicules:",
+            error
+        );
+
+
+        showAlert(
+            "⚠️ " +
+            (
+                error.message ||
+                "Impossible de charger les véhicules."
+            )
+        );
+
+    } finally {
+
+        if (loading) {
+
+            loading.style.display =
+                "none";
+
+        }
+
+    }
+}
+
+
+/* =====================================================
+   CATEGORIES
+===================================================== */
+
+function populateCategories() {
+
+    const select =
+        document.getElementById(
+            "categoryFilter"
+        );
+
+
+    if (!select) {
+        return;
+    }
+
+
+    const categories =
+        [
+            ...new Set(
+                allVehicles
+                    .map(
+                        getVehicleCategory
+                    )
+                    .filter(Boolean)
+            )
+        ]
+        .sort();
+
+
+    select.innerHTML =
+        `
+        <option value="">
+            Toutes les catégories
+        </option>
+        `;
+
+
+    categories.forEach(
+        function(category) {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                category;
+
+            option.textContent =
+                category;
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+}
+
+
+/* =====================================================
+   APPLY FILTERS
+===================================================== */
+
+function applyFilters() {
+
+    const minPrice =
+        parseFloat(
+            document.getElementById(
+                "minPrice"
+            )?.value
+        );
+
+
+    const maxPrice =
+        parseFloat(
+            document.getElementById(
+                "maxPrice"
+            )?.value
+        );
+
+
+    const category =
+        document.getElementById(
+            "categoryFilter"
+        )?.value || "";
+
+
+    if (
+        !isNaN(minPrice) &&
+        !isNaN(maxPrice) &&
+        minPrice > maxPrice
+    ) {
+
+        showAlert(
+            "Le prix minimum ne peut pas être supérieur au prix maximum."
+        );
+
+        return;
+    }
+
+
+    filteredVehicles =
+        allVehicles.filter(
+            function(vehicle) {
+
+                const price =
+                    getVehiclePrice(
+                        vehicle
+                    );
+
+
+                const vehicleCategory =
+                    getVehicleCategory(
+                        vehicle
+                    );
+
+
+                if (
+                    !isNaN(minPrice) &&
+                    price < minPrice
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    !isNaN(maxPrice) &&
+                    price > maxPrice
+                ) {
+
+                    return false;
+
+                }
+
+
+                if (
+                    category &&
+                    vehicleCategory !== category
+                ) {
+
+                    return false;
+
+                }
+
+
+                return true;
+
+            }
+        );
+
+
+    renderVehicles();
+}
+
+
+/* =====================================================
+   RESET FILTERS
+===================================================== */
+
+function resetFilters() {
+
+    const min =
+        document.getElementById(
+            "minPrice"
+        );
+
+    const max =
+        document.getElementById(
+            "maxPrice"
+        );
+
+    const category =
+        document.getElementById(
+            "categoryFilter"
+        );
+
+
+    if (min) {
+        min.value = "";
+    }
+
+    if (max) {
+        max.value = "";
+    }
+
+    if (category) {
+        category.value = "";
+    }
+
+
+    filteredVehicles =
+        [...allVehicles];
+
+
+    renderVehicles();
+}
+
+
+/* =====================================================
+   RENDER VEHICLES
+===================================================== */
+
+function renderVehicles() {
+
+    const grid =
+        document.getElementById(
+            "vehiclesGrid"
+        );
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+    const count =
+        document.getElementById(
+            "vehicleCount"
+        );
+
+
+    if (!grid) {
+        return;
+    }
+
+
+    grid.innerHTML =
+        "";
+
+
+    if (count) {
+
+        count.textContent =
+            filteredVehicles.length +
+            (
+                filteredVehicles.length > 1
+                    ? " véhicules"
+                    : " véhicule"
+            );
+
+    }
+
+
+    if (
+        filteredVehicles.length === 0
+    ) {
+
+        if (empty) {
+            empty.style.display =
+                "block";
+        }
+
+        return;
+    }
+
+
+    if (empty) {
+        empty.style.display =
+            "none";
+    }
+
+
+    filteredVehicles.forEach(
+        function(vehicle) {
+
+            grid.appendChild(
+                createVehicleCard(
+                    vehicle
+                )
+            );
+
+        }
+    );
+}
+
+
+/* =====================================================
+   VEHICLE CARD
+===================================================== */
+
+function createVehicleCard(vehicle) {
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "vehicle-card";
+
+
+    const id =
+        vehicle.id_vehicule ||
+        vehicle.id ||
+        "";
+
+
+    const marque =
+        vehicle.marque ||
+        "";
+
+
+    const modele =
+        vehicle.modele ||
+        "";
+
+
+    const annee =
+        vehicle.annee ||
+        vehicle.year ||
+        "-";
+
+
+    const carburant =
+        vehicle.carburant ||
+        vehicle.type_carburant ||
+        "-";
+
+
+    const boite =
+        vehicle.boite_vitesse ||
+        vehicle.transmission ||
+        "-";
+
+
+    const places =
+        vehicle.nombre_place ||
+        vehicle.nombre_places ||
+        vehicle.places ||
+        "-";
+
+
+    const category =
+        getVehicleCategory(
+            vehicle
+        );
+
+
+    const price =
+        getVehiclePrice(
+            vehicle
+        );
+
+
+    const image =
+        getVehicleImage(
+            vehicle
+        );
+
+
+    card.innerHTML =
+        `
+        <div class="vehicle-image">
+
+            <img
+                src="${escapeHtml(image)}"
+                alt="${escapeHtml(
+                    marque + " " + modele
+                )}"
+                onerror="
+                    this.onerror=null;
+                    this.src='${DEFAULT_IMAGE}';
+                "
+            >
+
+            <span class="available-badge">
+                ✓ Disponible
+            </span>
+
+        </div>
+
+
+        <div class="vehicle-content">
+
+            <div class="vehicle-category">
+                ${escapeHtml(category)}
+            </div>
+
+
+            <h3 class="vehicle-title">
+                ${escapeHtml(marque)}
+                ${escapeHtml(modele)}
+            </h3>
+
+
+            <div class="vehicle-info">
+
+                <div class="info-item">
+                    Année
+                    <strong>
+                        ${escapeHtml(annee)}
+                    </strong>
+                </div>
+
+
+                <div class="info-item">
+                    Carburant
+                    <strong>
+                        ${escapeHtml(carburant)}
+                    </strong>
+                </div>
+
+
+                <div class="info-item">
+                    Boîte
+                    <strong>
+                        ${escapeHtml(boite)}
+                    </strong>
+                </div>
+
+
+                <div class="info-item">
+                    Places
+                    <strong>
+                        ${escapeHtml(places)}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-footer">
+
+                <div class="price">
+
+                    ${price.toFixed(2)} DH
+
+                    <span>
+                        / jour
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-primary reserve-btn"
+                    onclick="reserveVehicle(${Number(id)})"
+                >
+                    Réserver
+                </button>
+
+            </div>
+
+        </div>
+        `;
+
+
+    return card;
+}
+
+
+/* =====================================================
+   RESERVE VEHICLE
+===================================================== */
+
+function reserveVehicle(id) {
+
+    if (!id) {
+
+        showAlert(
+            "Véhicule invalide."
+        );
+
+        return;
+    }
+
+
+    /*
+     * IMPORTANT:
+     *
+     * réservation nécessite
+     * un compte CLIENT.
+     */
+
+    if (!isClientConnected()) {
+
+        const modal =
+            document.getElementById(
+                "loginModal"
+            );
+
+        if (modal) {
+
+            modal.classList.add(
+                "show"
+            );
+
+        }
+
+        return;
+    }
+
+
+    /*
+     * Client connecté:
+     * envoyer vers reservation.html
+     */
+
+    window.location.href =
+        "reservation.html?id_vehicule=" +
+        encodeURIComponent(id);
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function closeLoginModal() {
+
+    const modal =
+        document.getElementById(
+            "loginModal"
+        );
+
+    if (modal) {
+
+        modal.classList.remove(
+            "show"
+        );
+
+    }
+}
+
+
+/* =====================================================
+   CLOSE MODAL OUTSIDE
+===================================================== */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "loginModal"
+            );
+
+
+        if (
+            modal &&
+            event.target === modal
+        ) {
+
+            closeLoginModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        console.log(
+            "GESTCAR ACCUEIL INITIALIZED"
+        );
+
+
+        loadVehicles();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

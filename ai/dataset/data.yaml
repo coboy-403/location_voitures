@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 6
+names: ['crack', 'dent', 'glass shatter', 'lamp broken', 'scratch', 'tire flat']
+
+roboflow:
+  workspace: amine-el-jbary
+  project: car-exterior-damage-detection-gdwif
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/amine-el-jbary/car-exterior-damage-detection-gdwif/dataset/1

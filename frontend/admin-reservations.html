@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gestion des réservations</title>
+
+    <link
+        rel="stylesheet"
+        href="admin-reservations.css"
+    >
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <h1>Gestion des Réservations</h1>
+
+            <button
+                class="btn-refresh"
+                onclick="chargerReservations()"
+            >
+                🔄 Actualiser
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h3>Total</h3>
+
+                <span id="totalReservations">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>En attente</h3>
+
+                <span id="totalAttente">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Confirmées</h3>
+
+                <span id="totalConfirmees">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Refusées</h3>
+
+                <span id="totalRefusees">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Client</th>
+
+                        <th>Contact</th>
+
+                        <th>Voiture</th>
+
+                        <th>Période</th>
+
+                        <th>Montant</th>
+
+                        <th>Statut</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="reservationsTable">
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="loading"
+                        >
+                            Chargement...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+    <script src="admin-reservations.js"></script>
+
+</body>
+
+</html>

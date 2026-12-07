@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Test IA - Analyse des dommages</title>
+
+    <link rel="stylesheet" href="../css/design-system.css">
+
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .photo-box {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .photo-box h3 {
+            margin-top: 0;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .preview {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #f1f1f1;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        #loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #result {
+            display: none;
+        }
+
+        .score {
+            font-size: 40px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .danger {
+            color: #dc2626;
+        }
+
+        .success {
+            color: #16a34a;
+        }
+
+        .damage-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .damage {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .no-damage {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        @media(max-width: 700px) {
+            .photos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🤖 Test Analyse IA</h1>
+        <p>
+            Comparez une photo de départ avec une photo de retour
+            pour détecter les nouveaux dommages.
+        </p>
+    </div>
+
+    <!-- PHOTOS -->
+    <div class="card">
+
+        <div class="photos">
+
+            <!-- DEPART -->
+            <div class="photo-box">
+
+                <h3>📸 Photo départ</h3>
+
+                <select id="photoDepart">
+                    <option value="">-- Sélectionner --</option>
+                </select>
+
+                <img
+                    id="previewDepart"
+                    class="preview"
+                    alt="Photo départ"
+                >
+
+            </div>
+
+            <!-- RETOUR -->
+            <div class="photo-box">
+
+                <h3>📸 Photo retour</h3>
+
+                <select id="photoRetour">
+                    <option value="">-- Sélectionner --</option>
+                </select>
+
+                <img
+                    id="previewRetour"
+                    class="preview"
+                    alt="Photo retour"
+                >
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button
+            id="btnAnalyse"
+            class="btn"
+            disabled
+        >
+            🔍 Lancer l'analyse IA
+        </button>
+
+        <div id="loading">
+            ⏳ Analyse IA en cours...<br>
+            <small>Veuillez patienter.</small>
+        </div>
+
+    </div>
+
+
+    <!-- RESULTAT -->
+    <div id="result" class="card">
+
+        <h2>📊 Résultat de l'analyse</h2>
+
+        <hr>
+
+        <h3>Score de différence</h3>
+
+        <div
+            id="scoreDifference"
+            class="score danger"
+        >
+            -
+        </div>
+
+        <h3>SSIM</h3>
+
+        <div id="ssimScore">
+            -
+        </div>
+
+        <br>
+
+        <h3>🚨 Nouveaux dommages détectés</h3>
+
+        <div
+            id="newDamages"
+            class="damage-list"
+        ></div>
+
+        <br>
+
+        <h3>ℹ️ Dommages existants</h3>
+
+        <div
+            id="existingDamages"
+            class="damage-list"
+        ></div>
+
+        <br>
+
+        <p>
+            <strong>Statut :</strong>
+            <span id="status"></span>
+        </p>
+
+        <p>
+            <strong>Modèle :</strong>
+            <span id="model"></span>
+        </p>
+
+        <p>
+            <strong>ID Analyse :</strong>
+            <span id="analysisId"></span>
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API_URL =
+    "../../backend/api/analyses/";
+
+
+const photoDepart =
+    document.getElementById("photoDepart");
+
+const photoRetour =
+    document.getElementById("photoRetour");
+
+const previewDepart =
+    document.getElementById("previewDepart");
+
+const previewRetour =
+    document.getElementById("previewRetour");
+
+const btnAnalyse =
+    document.getElementById("btnAnalyse");
+
+const loading =
+    document.getElementById("loading");
+
+const result =
+    document.getElementById("result");
+
+
+// --------------------------------------------------
+// Charger les photos
+// --------------------------------------------------
+
+async function loadPhotos() {
+
+    try {
+
+        /*
+         * غادي نستعمل API ديال photos
+         */
+
+        const response = await fetch(
+            "../../backend/api/photos/"
+        );
+
+        const json = await response.json();
+
+        if (!json.success) {
+
+            throw new Error(
+                json.message || "Erreur chargement photos"
+            );
+        }
+
+        const photos = json.data || [];
+
+        photoDepart.innerHTML =
+            '<option value="">-- Sélectionner --</option>';
+
+        photoRetour.innerHTML =
+            '<option value="">-- Sélectionner --</option>';
+
+        photos.forEach(photo => {
+
+            const option =
+                document.createElement("option");
+
+            option.value =
+                photo.id_photo;
+
+            option.textContent =
+                `${photo.nom_fichier} — ${photo.type_photo}`;
+
+            option.dataset.path =
+                photo.chemin;
+
+            if (photo.type_photo === "depart") {
+
+                photoDepart.appendChild(option);
+
+            }
+
+            if (photo.type_photo === "retour") {
+
+                photoRetour.appendChild(option);
+
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Erreur lors du chargement des photos : "
+            + error.message
+        );
+    }
+}
+
+
+// --------------------------------------------------
+// Preview départ
+// --------------------------------------------------
+
+photoDepart.addEventListener(
+    "change",
+    function () {
+
+        const option =
+            this.options[this.selectedIndex];
+
+        if (!option.value) {
+
+            previewDepart.style.display =
+                "none";
+
+            return;
+        }
+
+        const path =
+            option.dataset.path;
+
+        previewDepart.src =
+            "../../backend/" + path;
+
+        previewDepart.style.display =
+            "block";
+
+        checkButton();
+    }
+);
+
+
+// --------------------------------------------------
+// Preview retour
+// --------------------------------------------------
+
+photoRetour.addEventListener(
+    "change",
+    function () {
+
+        const option =
+            this.options[this.selectedIndex];
+
+        if (!option.value) {
+
+            previewRetour.style.display =
+                "none";
+
+            return;
+        }
+
+        const path =
+            option.dataset.path;
+
+        previewRetour.src =
+            "../../backend/" + path;
+
+        previewRetour.style.display =
+            "block";
+
+        checkButton();
+    }
+);
+
+
+// --------------------------------------------------
+// Vérifier bouton
+// --------------------------------------------------
+
+function checkButton() {
+
+    btnAnalyse.disabled =
+        !photoDepart.value ||
+        !photoRetour.value;
+}
+
+
+// --------------------------------------------------
+// Lancer analyse
+// --------------------------------------------------
+
+btnAnalyse.addEventListener(
+    "click",
+    async function () {
+
+        const idDepart =
+            photoDepart.value;
+
+        const idRetour =
+            photoRetour.value;
+
+        if (!idDepart || !idRetour) {
+
+            alert(
+                "Sélectionnez les deux photos."
+            );
+
+            return;
+        }
+
+        btnAnalyse.disabled = true;
+
+        loading.style.display =
+            "block";
+
+        result.style.display =
+            "none";
+
+        try {
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "action",
+                "analyse"
+            );
+
+            formData.append(
+                "id_photo_depart",
+                idDepart
+            );
+
+            formData.append(
+                "id_photo_retour",
+                idRetour
+            );
+
+
+            const response =
+                await fetch(
+                    API_URL,
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+
+            const json =
+                await response.json();
+
+
+            console.log(
+                "Réponse IA :",
+                json
+            );
+
+
+            if (!json.success) {
+
+                throw new Error(
+                    json.message ||
+                    "Erreur analyse IA"
+                );
+            }
+
+
+            showResult(
+                json.data
+            );
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Erreur : "
+                + error.message
+            );
+
+        } finally {
+
+            btnAnalyse.disabled =
+                false;
+
+            loading.style.display =
+                "none";
+        }
+    }
+);
+
+
+// --------------------------------------------------
+// Afficher résultat
+// --------------------------------------------------
+
+function showResult(data) {
+
+    result.style.display =
+        "block";
+
+
+    document.getElementById(
+        "scoreDifference"
+    ).textContent =
+        data.score_difference !== null
+            ? data.score_difference
+            : "-";
+
+
+    document.getElementById(
+        "ssimScore"
+    ).textContent =
+        data.ssim_score !== null
+            ? data.ssim_score
+            : "-";
+
+
+    // Nouveaux dommages
+
+    const newDamages =
+        document.getElementById(
+            "newDamages"
+        );
+
+    newDamages.innerHTML =
+        "";
+
+    if (
+        data.nouveaux_dommages &&
+        data.nouveaux_dommages.length
+    ) {
+
+        data.nouveaux_dommages.forEach(
+            damage => {
+
+                const span =
+                    document.createElement(
+                        "span"
+                    );
+
+                span.className =
+                    "damage";
+
+                span.textContent =
+                    damage;
+
+                newDamages.appendChild(
+                    span
+                );
+            }
+        );
+
+    } else {
+
+        newDamages.innerHTML =
+            '<span class="no-damage">✓ Aucun nouveau dommage</span>';
+    }
+
+
+    // Dommages existants
+
+    const existingDamages =
+        document.getElementById(
+            "existingDamages"
+        );
+
+    existingDamages.innerHTML =
+        "";
+
+    if (
+        data.dommages_existants &&
+        data.dommages_existants.length
+    ) {
+
+        data.dommages_existants.forEach(
+            damage => {
+
+                const span =
+                    document.createElement(
+                        "span"
+                    );
+
+                span.className =
+                    "damage";
+
+                span.textContent =
+                    damage;
+
+                existingDamages.appendChild(
+                    span
+                );
+            }
+        );
+
+    } else {
+
+        existingDamages.innerHTML =
+            '<span class="no-damage">✓ Aucun dommage existant</span>';
+    }
+
+
+    document.getElementById(
+        "status"
+    ).textContent =
+        data.statut_analyse || "-";
+
+
+    document.getElementById(
+        "model"
+    ).textContent =
+        data.version_modele || "-";
+
+
+    document.getElementById(
+        "analysisId"
+    ).textContent =
+        data.id_analyse || "-";
+
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// --------------------------------------------------
+// START
+// --------------------------------------------------
+
+loadPhotos();
+
+</script>
+
+</body>
+</html>

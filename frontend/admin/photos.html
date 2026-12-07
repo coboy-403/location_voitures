@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Photos | GESTCAR</title>
+
+    <link rel="stylesheet" href="../css/design-system.css">
+
+    <style>
+        .page-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px 0 42px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            height: 45px;
+            min-width: 170px;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            padding: 0 12px;
+            background: white;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .2s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(15,23,42,.10);
+        }
+
+        .photo-preview {
+            height: 210px;
+            background: #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-type {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,.80);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .photo-body {
+            padding: 18px;
+        }
+
+        .photo-title {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: #0f172a;
+            word-break: break-word;
+        }
+
+        .photo-subtitle {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .photo-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .meta-label {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .photo-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .photo-actions button {
+            flex: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,.60);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 25px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 9px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 45px;
+            box-sizing: border-box;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            padding: 0 13px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+        }
+
+        input[type="file"].form-control {
+            padding: 10px;
+        }
+
+        .image-preview-box {
+            margin-top: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f1f5f9;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-preview-box img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            display: none;
+        }
+
+        .image-preview-placeholder {
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 18px 25px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .error-box {
+            display: none;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            min-width: 280px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            color: white;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .25s;
+            z-index: 10000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #16a34a;
+        }
+
+        .toast.error {
+            background: #dc2626;
+        }
+
+        .detail-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 15px;
+            background: #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .page-actions {
+                width: 100%;
+            }
+
+            .page-actions button {
+                width: 100%;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="brand">
+
+            <div class="brand-icon">🚗</div>
+
+            <div class="brand-text">
+                <strong>GESTCAR</strong>
+                <span>Smart Car Rental</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">
+            Principal
+        </div>
+
+        <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+        </a>
+
+
+        <div class="nav-section">
+            Gestion
+        </div>
+
+        <a href="vehicules.html" class="nav-link">
+            <span class="nav-icon">🚗</span>
+            <span>Véhicules</span>
+        </a>
+
+        <a href="categories.html" class="nav-link">
+            <span class="nav-icon">🏷️</span>
+            <span>Catégories</span>
+        </a>
+
+        <a href="clients.html" class="nav-link">
+            <span class="nav-icon">👥</span>
+            <span>Clients</span>
+        </a>
+
+        <a href="reservations.html" class="nav-link">
+            <span class="nav-icon">📅</span>
+            <span>Réservations</span>
+        </a>
+
+        <a href="locations.html" class="nav-link">
+            <span class="nav-icon">🔑</span>
+            <span>Locations</span>
+        </a>
+
+
+        <div class="nav-section">
+            Finance
+        </div>
+
+        <a href="paiements.html" class="nav-link">
+            <span class="nav-icon">💳</span>
+            <span>Paiements</span>
+        </a>
+
+
+        <div class="nav-section">
+            Maintenance
+        </div>
+
+        <a href="entretiens.html" class="nav-link">
+            <span class="nav-icon">🔧</span>
+            <span>Entretiens</span>
+        </a>
+
+        <a href="assurances.html" class="nav-link">
+            <span class="nav-icon">🛡️</span>
+            <span>Assurances</span>
+        </a>
+
+        <a href="degats.html" class="nav-link">
+            <span class="nav-icon">⚠️</span>
+            <span>Dégâts</span>
+        </a>
+
+        <a href="photos.html" class="nav-link active">
+            <span class="nav-icon">📷</span>
+            <span>Photos</span>
+        </a>
+
+
+        <div class="nav-section">
+            Intelligence
+        </div>
+
+        <a href="analyses.html" class="nav-link">
+            <span class="nav-icon">🤖</span>
+            <span>Analyses IA</span>
+        </a>
+
+
+        <div class="nav-section">
+            Administration
+        </div>
+
+        <a href="utilisateurs.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            <span>Utilisateurs</span>
+        </a>
+
+        <a href="profil.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>Mon profil</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="icon-button mobile-menu"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <div class="page-title">
+                    Photos
+                </div>
+
+                <div class="page-subtitle">
+                    Gestion des photos des locations
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                onclick="loadPhotos()"
+                title="Actualiser"
+            >
+                🔄
+            </button>
+
+            <div class="user-menu">
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Administrateur
+                    </strong>
+
+                    <span id="userRole">
+                        Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-secondary btn-sm"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+        <div class="welcome">
+
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h1>
+                        Vos photos 📷
+                    </h1>
+
+                    <p>
+                        Gérez les photos associées aux locations.
+                    </p>
+
+                </div>
+
+                <div class="page-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openAddModal()"
+                    >
+                        ➕ Ajouter une photo
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher fichier, location..."
+                    oninput="filterPhotos()"
+                >
+
+            </div>
+
+
+            <select id="typeFilter" class="filter-select" onchange="filterPhotos()"
+            >
+                <option value="">Tous les types</option>
+                <option value="depart">Départ</option>
+                <option value="retour">Retour</option>
+            </select>
+
+
+            <button
+                class="btn btn-secondary"
+                onclick="resetFilters()"
+            >
+                Réinitialiser
+            </button>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+            <span class="spinner"></span>
+            Chargement des photos...
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error-state"
+            style="display:none;"
+        ></div>
+
+
+        <!-- PHOTO GRID -->
+
+        <div
+            id="photoGrid"
+            class="photo-grid"
+        ></div>
+
+
+        <!-- EMPTY -->
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;"
+        >
+
+            <div class="empty-icon">
+                📷
+            </div>
+
+            <h3>
+                Aucune photo trouvée
+            </h3>
+
+            <p>
+                Aucune photo ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     ADD / EDIT MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="photoModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Ajouter une photo
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="photoForm">
+
+            <div class="modal-body">
+
+                <div
+                    id="formError"
+                    class="error-box"
+                ></div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Location *
+                        </label>
+
+                        <select
+                            id="id_location"
+                            name="id_location"
+                            class="form-control"
+                            required
+                        >
+
+                            <option value="">
+                                Sélectionner une location
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Type de photo *
+                        </label>
+
+                        <select id="type_photo" name="type_photo" class="form-control" required >
+                            <option value="depart">Départ</option>
+                            <option value="retour">Retour</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Photo *
+                        </label>
+
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            class="form-control"
+                            accept="image/*"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <div class="image-preview-box">
+
+                            <img
+                                id="imagePreview"
+                                alt="Preview"
+                            >
+
+                            <div
+                                id="imagePlaceholder"
+                                class="image-preview-placeholder"
+                            >
+                                📷 Sélectionnez une image pour voir l'aperçu
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="saveButton"
+                >
+                    Ajouter
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     DETAILS MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="detailsModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Détails de la photo
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeDetails()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="detailsContent"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const API_BASE =
+    "../../backend/api";
+
+const PHOTOS_API =
+    API_BASE + "/photos";
+
+const LOCATIONS_API =
+    API_BASE + "/locations";
+
+
+/*
+|--------------------------------------------------------------------------
+| Dossier images
+|--------------------------------------------------------------------------
+|
+| Le backend stocke:
+|
+| uploads/photos/filename.jpg
+|
+| Depuis:
+|
+| admin/photos.html
+|
+| le chemin correct devient:
+|
+| ../../backend/uploads/photos/filename.jpg
+|
+*/
+
+const PHOTO_UPLOAD_BASE =
+    "../../backend/uploads/photos/";
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let photos = [];
+
+let locations = [];
+
+let editingId = null;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const photoGrid =
+    document.getElementById("photoGrid");
+
+const loading =
+    document.getElementById("loading");
+
+const errorBox =
+    document.getElementById("error");
+
+const emptyState =
+    document.getElementById("emptyState");
+
+const photoModal =
+    document.getElementById("photoModal");
+
+const detailsModal =
+    document.getElementById("detailsModal");
+
+const photoForm =
+    document.getElementById("photoForm");
+
+const imageInput =
+    document.getElementById("photo");
+
+const imagePreview =
+    document.getElementById("imagePreview");
+
+const imagePlaceholder =
+    document.getElementById("imagePlaceholder");
+
+
+/* =====================================================
+   API REQUEST
+===================================================== */
+
+async function apiRequest(url, options = {}) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                credentials: "include",
+
+                ...options,
+
+                headers: {
+                    "Accept":
+                        "application/json",
+
+                    ...(options.headers || {})
+                }
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result;
+
+
+    try {
+
+        result =
+            JSON.parse(text);
+
+    } catch {
+
+        console.error(
+            "SERVER RESPONSE:",
+            text
+        );
+
+        throw new Error(
+            "Réponse serveur invalide."
+        );
+
+    }
+
+
+    if (
+        !response.ok ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.message ||
+            "Erreur serveur."
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   LOAD PHOTOS
+===================================================== */
+
+async function loadPhotos() {
+
+    loading.style.display =
+        "block";
+
+    errorBox.style.display =
+        "none";
+
+    emptyState.style.display =
+        "none";
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                PHOTOS_API + "/"
+            );
+
+
+        console.log(
+            "PHOTOS API:",
+            result
+        );
+
+
+        photos =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        loading.style.display =
+            "none";
+
+
+        filterPhotos();
+
+
+    } catch (error) {
+
+        console.error(
+            "LOAD PHOTOS:",
+            error
+        );
+
+
+        loading.style.display =
+            "none";
+
+
+        errorBox.textContent =
+            error.message;
+
+
+        errorBox.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD LOCATIONS
+===================================================== */
+
+async function loadLocations() {
+
+    const select =
+        document.getElementById(
+            "id_location"
+        );
+
+
+    try {
+
+        const result =
+            await apiRequest(
+                LOCATIONS_API + "/"
+            );
+
+
+        console.log(
+            "LOCATIONS API:",
+            result
+        );
+
+
+        locations =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        select.innerHTML = `
+            <option value="">
+                Sélectionner une location
+            </option>
+        `;
+
+
+        locations.forEach(location => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                location.id_location;
+
+
+            const id =
+                location.id_location;
+
+
+            const reservation =
+                location.id_reservation
+                    ? " — Réservation "
+                      + location.id_reservation
+                    : "";
+
+
+            option.textContent =
+                "Location #"
+                + id
+                + reservation;
+
+
+            select.appendChild(
+                option
+            );
+
+        });
+
+
+    } catch (error) {
+
+        console.warn(
+            "LOCATIONS:",
+            error.message
+        );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Même si Location API ne marche pas,
+        | on garde le select utilisable manuellement.
+        |--------------------------------------------------------------------------
+        */
+
+        select.innerHTML = `
+            <option value="">
+                Impossible de charger les locations
+            </option>
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function renderPhotos(list) {
+
+    photoGrid.innerHTML =
+        "";
+
+
+    if (!list.length) {
+
+        emptyState.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    emptyState.style.display =
+        "none";
+
+
+    list.forEach(photo => {
+
+        photoGrid.appendChild(
+            createPhotoCard(photo)
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   PHOTO CARD
+===================================================== */
+
+function createPhotoCard(photo) {
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "photo-card";
+
+
+    const id =
+        Number(
+            photo.id_photo
+        );
+
+
+    const filename =
+        photo.nom_fichier ||
+        "";
+
+
+    const imageUrl =
+        getPhotoUrl(
+            photo
+        );
+
+
+    const type =
+        formatPhotoType(
+            photo.type_photo
+        );
+
+
+    card.innerHTML = `
+
+        <div class="photo-preview">
+
+            <img
+                src="${escapeHtml(imageUrl)}"
+                alt="${escapeHtml(filename)}"
+                onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-size:40px;&quot;>📷</div>';"
+            >
+
+            <span class="photo-type">
+                ${escapeHtml(type)}
+            </span>
+
+        </div>
+
+
+        <div class="photo-body">
+
+            <h3 class="photo-title">
+                ${escapeHtml(
+                    filename ||
+                    "Photo"
+                )}
+            </h3>
+
+
+            <div class="photo-subtitle">
+                📍 Location #${escapeHtml(
+                    photo.id_location ||
+                    "—"
+                )}
+            </div>
+
+
+            <div class="photo-meta">
+
+                ${metaItem(
+                    "ID Photo",
+                    photo.id_photo
+                )}
+
+                ${metaItem(
+                    "Location",
+                    photo.id_location
+                )}
+
+                ${metaItem(
+                    "Type",
+                    type
+                )}
+
+                ${metaItem(
+                    "Date",
+                    formatDateTime(
+                        photo.date_photo
+                    )
+                )}
+
+            </div>
+
+
+            <div class="photo-actions">
+
+                <button
+                    class="btn btn-secondary btn-sm"
+                    onclick="showDetails(${id})"
+                >
+                    👁️
+                </button>
+
+
+                <button
+                    class="btn btn-primary btn-sm"
+                    onclick="editPhoto(${id})"
+                >
+                    ✏️
+                </button>
+
+
+                <button
+                    class="btn btn-danger btn-sm"
+                    onclick="deletePhoto(${id})"
+                >
+                    🗑️
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   META
+===================================================== */
+
+function metaItem(
+    label,
+    value
+) {
+
+    return `
+
+        <div class="meta-item">
+
+            <span class="meta-label">
+                ${escapeHtml(label)}
+            </span>
+
+            <span class="meta-value">
+                ${escapeHtml(
+                    value === null ||
+                    value === undefined ||
+                    value === ""
+                        ? "—"
+                        : value
+                )}
+            </span>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SEARCH / FILTER
+===================================================== */
+
+function filterPhotos() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const type =
+        document.getElementById(
+            "typeFilter"
+        )
+        .value
+        .toLowerCase();
+
+
+    const filtered =
+        photos.filter(photo => {
+
+            const text = [
+
+                photo.nom_fichier,
+
+                photo.chemin,
+
+                photo.id_photo,
+
+                photo.id_location,
+
+                photo.type_photo
+
+            ]
+            .filter(
+                value =>
+                    value !== null &&
+                    value !== undefined
+            )
+            .join(" ")
+            .toLowerCase();
+
+
+            const photoType =
+                String(
+                    photo.type_photo ||
+                    ""
+                )
+                .trim()
+                .toLowerCase();
+
+
+            return (
+
+                text.includes(
+                    search
+                )
+
+                &&
+
+                (
+                    !type ||
+                    photoType === type
+                )
+
+            );
+
+        });
+
+
+    renderPhotos(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetFilters() {
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "typeFilter"
+    ).value = "";
+
+
+    renderPhotos(
+        photos
+    );
+
+}
+
+
+/* =====================================================
+   ADD
+===================================================== */
+
+async function openAddModal() {
+
+    editingId = null;
+
+
+    photoForm.reset();
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Ajouter une photo";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Ajouter";
+
+
+    hideFormError();
+
+
+    resetImagePreview();
+
+
+    await loadLocations();
+
+
+    photoModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   EDIT
+===================================================== */
+
+async function editPhoto(id) {
+
+    const photo =
+        photos.find(
+            item =>
+                Number(
+                    item.id_photo
+                ) === Number(id)
+        );
+
+
+    if (!photo) {
+
+        showToast(
+            "Photo introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    editingId =
+        Number(id);
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Modifier la photo";
+
+
+    document.getElementById(
+        "saveButton"
+    ).textContent =
+        "Enregistrer";
+
+
+    hideFormError();
+
+
+    await loadLocations();
+
+
+    setValue(
+        "id_location",
+        photo.id_location
+    );
+
+
+    setValue(
+        "type_photo",
+        photo.type_photo ||
+        "GENERAL"
+    );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | File input cannot be filled programmatically.
+    | On montre simplement l'ancienne photo.
+    |--------------------------------------------------------------------------
+    */
+
+    imageInput.value =
+        "";
+
+
+    const imageUrl =
+        getPhotoUrl(
+            photo
+        );
+
+
+    if (imageUrl) {
+
+        imagePreview.src =
+            imageUrl;
+
+        imagePreview.style.display =
+            "block";
+
+        imagePlaceholder.style.display =
+            "none";
+
+    }
+
+
+    photoModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+photoForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const saveButton =
+            document.getElementById(
+                "saveButton"
+            );
+
+
+        saveButton.disabled =
+            true;
+
+
+        saveButton.textContent =
+            "Enregistrement...";
+
+
+        hideFormError();
+
+
+        try {
+
+            const formData =
+                new FormData(
+                    photoForm
+                );
+
+
+            let url =
+                PHOTOS_API + "/";
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | EDIT
+            |--------------------------------------------------------------------------
+            */
+
+            if (
+                editingId !== null
+            ) {
+
+                formData.append(
+                    "_method",
+                    "PUT"
+                );
+
+
+                formData.append(
+                    "id",
+                    editingId
+                );
+
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | ADD
+            |--------------------------------------------------------------------------
+            */
+
+            if (
+                editingId === null &&
+                !imageInput.files.length
+            ) {
+
+                throw new Error(
+                    "La photo est obligatoire."
+                );
+
+            }
+
+
+            const result =
+                await apiRequest(
+                    url,
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+
+            showToast(
+                result.message ||
+                "Photo enregistrée avec succès.",
+                "success"
+            );
+
+
+            closeModal();
+
+
+            await loadPhotos();
+
+
+        } catch (error) {
+
+            console.error(
+                "SAVE PHOTO:",
+                error
+            );
+
+
+            showFormError(
+                error.message
+            );
+
+        } finally {
+
+            saveButton.disabled =
+                false;
+
+
+            saveButton.textContent =
+                editingId !== null
+                    ? "Enregistrer"
+                    : "Ajouter";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+async function deletePhoto(id) {
+
+    const photo =
+        photos.find(
+            item =>
+                Number(
+                    item.id_photo
+                ) === Number(id)
+        );
+
+
+    if (!photo) {
+
+        showToast(
+            "Photo introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Voulez-vous vraiment supprimer cette photo ?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+        /*
+        |--------------------------------------------------------------------------
+        | POST + _method=DELETE
+        |--------------------------------------------------------------------------
+        */
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "_method",
+            "DELETE"
+        );
+
+
+        formData.append(
+            "id",
+            id
+        );
+
+
+        const result =
+            await apiRequest(
+                PHOTOS_API + "/",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        showToast(
+            result.message ||
+            "Photo supprimée avec succès.",
+            "success"
+        );
+
+
+        await loadPhotos();
+
+
+    } catch (error) {
+
+        console.error(
+            "DELETE PHOTO:",
+            error
+        );
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+function showDetails(id) {
+
+    const photo =
+        photos.find(
+            item =>
+                Number(
+                    item.id_photo
+                ) === Number(id)
+        );
+
+
+    if (!photo) {
+
+        showToast(
+            "Photo introuvable.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const imageUrl =
+        getPhotoUrl(
+            photo
+        );
+
+
+    document.getElementById(
+        "detailsContent"
+    ).innerHTML = `
+
+        ${
+            imageUrl
+                ? `
+                    <img
+                        src="${escapeHtml(imageUrl)}"
+                        class="detail-image"
+                        alt="Photo"
+                    >
+                  `
+                : ""
+        }
+
+
+        <div class="photo-meta">
+
+            ${metaItem(
+                "ID Photo",
+                photo.id_photo
+            )}
+
+            ${metaItem(
+                "Nom fichier",
+                photo.nom_fichier
+            )}
+
+            ${metaItem(
+                "Chemin",
+                photo.chemin
+            )}
+
+            ${metaItem(
+                "Type",
+                formatPhotoType(
+                    photo.type_photo
+                )
+            )}
+
+            ${metaItem(
+                "Location",
+                photo.id_location
+            )}
+
+            ${metaItem(
+                "Date",
+                formatDateTime(
+                    photo.date_photo
+                )
+            )}
+
+        </div>
+
+    `;
+
+
+    detailsModal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   PHOTO URL
+===================================================== */
+
+function getPhotoUrl(photo) {
+
+    if (!photo) {
+        return "";
+    }
+
+    if (
+        photo.chemin &&
+        (
+            photo.chemin.startsWith("http://") ||
+            photo.chemin.startsWith("https://")
+        )
+    ) {
+        return photo.chemin;
+    }
+
+    if (photo.chemin) {
+
+        const chemin =
+            String(photo.chemin)
+                .replace(/^\/+/, "");
+
+        if (chemin.startsWith("uploads/photos/")) {
+            return "../../backend/" + chemin;
+        }
+    }
+
+    if (photo.nom_fichier) {
+        return PHOTO_UPLOAD_BASE +
+            encodeURIComponent(photo.nom_fichier);
+    }
+
+    return "";
+}
+
+
+/* =====================================================
+   IMAGE PREVIEW
+===================================================== */
+
+imageInput.addEventListener(
+    "change",
+    function() {
+
+        const file =
+            this.files[0];
+
+
+        if (!file) {
+
+            return;
+
+        }
+
+
+        if (
+            !file.type.startsWith(
+                "image/"
+            )
+        ) {
+
+            showFormError(
+                "Veuillez sélectionner une image valide."
+            );
+
+            this.value = "";
+
+            resetImagePreview();
+
+            return;
+
+        }
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(event) {
+
+                imagePreview.src =
+                    event.target.result;
+
+
+                imagePreview.style.display =
+                    "block";
+
+
+                imagePlaceholder.style.display =
+                    "none";
+
+            };
+
+
+        reader.readAsDataURL(
+            file
+        );
+
+    }
+);
+
+
+/* =====================================================
+   RESET IMAGE
+===================================================== */
+
+function resetImagePreview() {
+
+    imagePreview.src =
+        "";
+
+
+    imagePreview.style.display =
+        "none";
+
+
+    imagePlaceholder.style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function setValue(
+    id,
+    value
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (element) {
+
+        element.value =
+            value ?? "";
+
+    }
+
+}
+
+
+function formatPhotoType(type) {
+
+    if (!type) {
+        return "—";
+    }
+
+    const value =
+        String(type)
+            .trim()
+            .toLowerCase();
+
+    const map = {
+        depart: "Départ",
+        retour: "Retour"
+    };
+
+    return map[value] || type;
+}
+
+
+function formatDateTime(
+    value
+) {
+
+    if (!value) {
+        return "—";
+    }
+
+
+    return String(
+        value
+    );
+
+}
+
+
+function escapeHtml(
+    value
+) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   FORM ERROR
+===================================================== */
+
+function showFormError(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        message ||
+        "Une erreur est survenue.";
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+function hideFormError() {
+
+    const box =
+        document.getElementById(
+            "formError"
+        );
+
+
+    box.textContent =
+        "";
+
+
+    box.style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.className =
+        "toast "
+        + type
+        + " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function() {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+function closeModal() {
+
+    photoModal.classList.remove(
+        "show"
+    );
+
+
+    hideFormError();
+
+}
+
+
+function closeDetails() {
+
+    detailsModal.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.querySelector(
+            ".sidebar"
+        );
+
+
+    if (sidebar) {
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout() {
+
+    try {
+
+        await fetch(
+            API_BASE
+            + "/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Logout:",
+            error
+        );
+
+    }
+
+
+    window.location.href =
+        "../auth/login.html";
+
+}
+
+
+/* =====================================================
+   SESSION
+===================================================== */
+
+async function loadUser() {
+
+    try {
+
+        const result =
+            await apiRequest(
+                API_BASE
+                + "/auth/check_session.php"
+            );
+
+
+        const user =
+            result.data;
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const fullName =
+            [
+                user.prenom,
+                user.nom
+            ]
+            .filter(Boolean)
+            .join(" ");
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            fullName ||
+            "Administrateur";
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role === "ADMIN"
+                ? "Administrateur"
+                : (
+                    user.role ||
+                    "Utilisateur"
+                );
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            getInitials(
+                fullName
+            );
+
+    } catch (error) {
+
+        console.warn(
+            "SESSION:",
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(
+    name
+) {
+
+    if (!name) {
+        return "AD";
+    }
+
+
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(
+            part =>
+                part
+                    .charAt(0)
+                    .toUpperCase()
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   OUTSIDE CLICK
+===================================================== */
+
+photoModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            photoModal
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+detailsModal.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            detailsModal
+        ) {
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeModal();
+
+            closeDetails();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        await loadUser();
+
+        await loadLocations();
+
+        await loadPhotos();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
