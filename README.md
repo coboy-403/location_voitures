@@ -24,6 +24,17 @@ A web-based car-rental management application with separate client and administr
 
 The optional Python service accepts a pair of images (departure and return). It uses a YOLO model to detect damage and the Structural Similarity Index (SSIM) to compare the images. Results include detected damage classes, newly detected classes, a similarity score, and a percentage difference. Treat these results as assistance for review, not as a substitute for a human inspection.
 
+## Programming languages
+
+The repository contains source code in:
+
+- **PHP** — backend API, controllers, and data models
+- **JavaScript** — frontend interactions and API requests
+- **HTML** — public, client, and administrator pages
+- **CSS** — page layouts, components, and responsive styles
+- **Python** — the optional Flask-based vehicle damage-analysis service
+
+The application uses **MySQL/MariaDB** for data storage; SQL is the database layer rather than a source language currently represented by schema files in this repository.
 ## Technology
 
 - **Frontend:** HTML, CSS, and vanilla JavaScript
